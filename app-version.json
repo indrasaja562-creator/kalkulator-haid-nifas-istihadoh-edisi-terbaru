@@ -1,6 +1,6 @@
 {
-  "versionCode": 8,
-  "versionName": "1.1.6",
-  "downloadUrl": "https://drive.google.com/file/d/1v078GNpKQp4_31ODdbVVCYEmJsXvEpM7/view?usp=drivesdk",
-  "notes": "Versi 1.1.6: tombol Tambah Fase kini membuka editor draf; widget layar utama pas mengikuti isi; baris durasi adat nifas disembunyikan bila dilupakan; tampilan dikunci terang; perhitungan nifas disesuaikan dengan Tuhfatun Niswah (kasus kuat-lemah-terlemah dan qadha hari istihadhah)."
+  "versionCode": 9,
+  "versionName": "1.1.7",
+  "downloadUrl": "https://drive.google.com/file/d/1T-7AcMZs4JzyKhN-InlIgpxsJ749UJ-a/view?usp=drivesdk",
+  "notes": "Versi 1.1.7: shalat qadha kini otomatis dari kalender; widget baru Catat Darah Suara untuk mencatat lewat suara; tombol Periksa Pembaruan di menu; perbaikan tampilan widget dan kartu tips harian."
 }
