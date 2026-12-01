@@ -33,7 +33,7 @@
         --accent:#134e3f; --accent-strong:#0d3d32; --accent-soft:#e2ede6; --gold:#c5a059;
         --line:#ebe5dc; --outline:#c9c1b6; --card2:#fcf9f5; --danger:#9e2a2b; --warn-bg:#f9f1df; --warn-line:#c5a059;
         --rose:#b86b77; --rose-soft:#f7e9ec; --gold-soft:#f9f3e5;
-        --st-haid:#9e2a2b; --st-nifas:#882944; --st-istihadhah:#b46522; --st-suci:#266e52;
+        --st-haid:#9e2a2b; --st-nifas:#882944; --st-istihadhah:#8a4d15; --st-suci:#266e52;
         --st-ihtiyath:#38618c; --st-fasad:#66707a;
         --radius:14px;
         --serif:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -63,22 +63,8 @@
       .tabs button.on{background:transparent;color:var(--accent-strong);border-bottom-color:var(--gold)}
       .tabs button + button{border-right:0}
 
-      /* ===== pengantar singkat (ringan, tidak menutupi alat) ===== */
-      .hero{display:flex;flex-direction:column;gap:0;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--radius);padding:20px 20px 22px;margin:22px 0 0;box-shadow:none}
-      .hero-main{flex:1;min-width:0;display:flex;flex-direction:column}
-      .hero-rule{display:none}
-      .hero-tag{margin:0 0 10px;font-family:var(--serif);font-size:clamp(24px,6.4vw,34px);line-height:1.12;font-weight:500;letter-spacing:-.015em;color:var(--accent-strong)}
-      .hero-sub{margin:0 0 18px;font-size:16px;line-height:1.65;color:var(--muted)}
-      .hero-chips{display:flex;flex-wrap:wrap;gap:8px;order:2}
-      .hero-chip{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--ink);line-height:1.4}
-      .hero-cta{order:1;display:flex;align-items:center;justify-content:center;min-height:54px;margin:0 0 20px;background:var(--accent);color:#fff;font-weight:700;font-size:17px;padding:12px 22px;border-radius:12px;text-decoration:none;border-bottom:3px solid var(--gold)}
-      .hero-cta:hover{background:var(--accent-strong)}
-      .hero-hide{order:-1;align-self:flex-end;margin:-10px -8px 0 0;flex-shrink:0;background:none;border:0;padding:12px 6px;min-height:44px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
-      .hero-show{display:block;margin:20px 0 0;background:none;border:0;padding:12px 0;min-height:44px;font:inherit;font-size:15px;font-weight:700;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
       /* ===== 2. ALAT: formulir & hasil ===== */
-      .layout{display:grid;gap:40px;margin-top:32px}
-      @media (min-width:980px){.layout{grid-template-columns:5fr 7fr;align-items:start;gap:48px}}
       .layout>div{min-width:0}
       .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:0 1px 2px rgba(13,61,50,.05),0 10px 28px rgba(13,61,50,.06)}
       .card + .card{margin-top:28px}
@@ -108,8 +94,6 @@
       @media (min-width:700px){
         :root{--gutter:32px}
         .card{padding:32px 30px}
-        .hero{padding:32px 32px 30px}
-        .hero-cta{display:inline-flex}
       }
       .phase{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--card2)}
       .phase-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
@@ -186,7 +170,7 @@
       .cal-cell.sel{outline:3px solid var(--gold);outline-offset:1px}
       .cal-cell.blood{background:color-mix(in srgb, var(--blood) 14%, transparent);border-color:color-mix(in srgb, var(--blood) 45%, transparent);color:var(--blood)}
       .cal-cell.suci{background:color-mix(in srgb, var(--st-suci) 10%, transparent);border-color:color-mix(in srgb, var(--st-suci) 40%, transparent);color:var(--st-suci)}
-      .cal-cell.pred{background:rgba(240,98,146,.12);border-color:rgba(240,98,146,.4);color:#c2185b}
+      .cal-cell.pred{background:rgba(158,42,43,.12);border-color:rgba(158,42,43,.4);color:#9e2a2b}
       .cal-cell.psuci{background:rgba(38,110,82,.10);border-color:rgba(38,110,82,.35);color:#266e52}
       .cal-dot{width:6px;height:6px;border-radius:50%;display:block}
       .cal-pred{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card2);margin:16px 0}
@@ -280,22 +264,13 @@
       <div id="remindBox" aria-live="polite"></div>
 
       <div id="viewCalc">
-      <button type="button" class="hero-show hidden" id="heroShow">Tentang kalkulator ini</button>
-      <section class="hero" id="hero" aria-label="Tentang kalkulator ini">
-        <img class="app-splashimg" src="assets/img-muslimah-splash.jpg" alt="Muslimah berdoa" />
-        <div class="hero-main">
-          <span class="hero-rule" aria-hidden="true"></span>
-          <p class="hero-tag">Alat bantu memahami hukum haid, nifas, dan istihadhah.</p>
-          <p class="hero-sub">Menurut Mazhab Syafi'i, berdasarkan kitab Tuhfatun Niswah dan 'Uyunul Masa-il.</p>
-          <div class="hero-chips">
-            <span class="hero-chip">Hasil + daftar qadha</span>
-            <span class="hero-chip">Ketentuan shalat &amp; puasa</span>
-            <span class="hero-chip">Kasus rumit? Konsultasikan ke ustadz/ustadzah</span>
-          </div>
-          <a class="hero-cta" href="#alatHitung">Mulai menghitung ↓</a>
-        </div>
-        <button type="button" class="hero-hide" id="heroHide" aria-label="Sembunyikan pengantar">Sembunyikan ✕</button>
-      </section>
+      <div class="app-stepper hidden" id="appStepper" aria-label="Langkah perhitungan">
+        <div class="app-step done" data-step="1"><span class="app-dot">✓</span><span class="app-steplabel">Kasus</span></div>
+        <div class="app-step now" data-step="2"><span class="app-dot">2</span><span class="app-steplabel">Input Data</span></div>
+        <div class="app-step" data-step="3"><span class="app-dot">3</span><span class="app-steplabel">Hasil</span></div>
+      </div>
+      <!-- ============ LAYAR 1 — Pilih Jenis Kasus (hub, seperti aplikasi) ============ -->
+      <section class="calc-screen" id="calcScreenHub" aria-label="Pilih jenis kasus">
       <div class="app-greet" id="greetingCard">
         <div class="app-avatar"><img id="hubAvatarImg" src="assets/avatar/avatar-arabesque-star.jpg" alt="Foto profil" /></div>
         <div style="flex:1;min-width:0">
@@ -336,193 +311,280 @@
         <p class="sub" id="tipText"></p>
         <div class="app-tipsrc"><span class="pill plain" id="tipSource"></span></div>
       </div>
-      <div class="app-stepper" id="appStepper" aria-label="Langkah perhitungan">
-        <div class="app-step done" data-step="1"><span class="app-dot">✓</span><span class="app-steplabel">Kasus</span></div>
-        <div class="app-step now" data-step="2"><span class="app-dot">2</span><span class="app-steplabel">Input Data</span></div>
-        <div class="app-step" data-step="3"><span class="app-dot">3</span><span class="app-steplabel">Hasil</span></div>
+      <!-- Pemilih jenis kasus (ctHaid/ctNifas) tetap ada sebagai backing
+           tersembunyi: kartu hub + syncCaseCards + calAnalyzeEpisode
+           memakainya; di aplikasi pilihan kasus memang hanya di Beranda. -->
+      <div class="hidden" id="caseToggleBacking" aria-hidden="true">
+        <div class="seg-toggle" role="group" aria-label="Jenis kasus">
+          <button type="button" id="ctHaid" class="on">Haid (Menstruasi)</button>
+          <button type="button" id="ctNifas">Nifas (Pasca Melahirkan)</button>
+        </div>
       </div>
-      <div class="layout">
-        <!-- ================= FORM ================= -->
-        <div class="form-col" id="alatHitung">
-          <div class="card">
-            <h2>Data Perhitungan</h2>
-            <div class="warnbox hidden" id="bridgeNote" style="margin-bottom:12px"></div>
-            <p class="sub">Cukup isi dua langkah pokok — jenis kasus dan fase darah — lalu tekan Hitung. Data lanjutan di bagian bawah hanya dibuka bila kasusnya memerlukan.</p>
-
-            <fieldset id="tourCalcType">
-              <legend>Langkah 1 — Jenis kasus</legend>
-              <div class="seg-toggle" role="group" aria-label="Jenis kasus">
-                <button type="button" id="ctHaid" class="on">Haid (Menstruasi)</button>
-                <button type="button" id="ctNifas">Nifas (Pasca Melahirkan)</button>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Langkah 2 — Fase keluarnya darah</legend>
-              <div id="phases"></div>
-              <button type="button" class="btn small" id="addPhase">+ Tambah fase darah</button>
-              <p class="hint" style="margin-top:8px">Satu fase = satu rentang darah dengan warna yang sama. Bila darah berhenti lalu keluar lagi, buat fase terpisah — jeda bersih di antaranya terdeteksi otomatis. Warna menentukan kekuatan: Hitam (5) &gt; Merah (4) &gt; Coklat (3) &gt; Kuning (2) &gt; Keruh (1). Darah kuat (qawi) = skor ≥ 4.</p>
-              <div class="warnbox hidden" id="smartHint" style="margin-top:10px"></div>
-            </fieldset>
-
-            <fieldset id="nifasSection" class="hidden">
-              <legend>Langkah 3 — Data persalinan (nifas)</legend>
-              <label class="f" for="deliveryTime">Waktu persalinan</label>
-              <input type="datetime-local" id="deliveryTime" />
-              <label class="f" for="deliveryType">Jenis persalinan</label>
-              <select id="deliveryType">
-                <option value="TUNGGAL">Tunggal — normal / sesar</option>
-                <option value="KEMBAR">Bayi kembar (nifas dihitung pasca bayi terakhir)</option>
-                <option value="KEGUGURAN">Keguguran (mudhghah/'alaqah — darah sesudahnya tetap nifas)</option>
-              </select>
-              <div id="twinBox" class="hidden">
-                <label class="f" for="twinTime">Waktu lahir bayi terakhir</label>
-                <input type="datetime-local" id="twinTime" />
-              </div>
-              <label class="f" for="nifasCategory">Golongan mustahadhah fin-nifas</label>
-              <select id="nifasCategory">
-                <option value="">Deteksi otomatis</option>
-                <option value="1">1. Mubtadi'ah Mumayyizah fin-Nifas</option>
-                <option value="2">2. Mubtadi'ah Ghairu Mumayyizah fin-Nifas</option>
-                <option value="3">3. Mu'tadah Mumayyizah fin-Nifas</option>
-                <option value="4">4. Mu'tadah Ghairu Mumayyizah Dzakirah fin-Nifas</option>
-                <option value="5">5. Mu'tadah Nasiyah (Mutahayyirah) fin-Nifas</option>
-                <option value="6">Catatan: Dzakirah Qadran Lupa Waqtan fin-Nifas</option>
-                <option value="7">Catatan: Dzakirah Waqtan Lupa Qadran fin-Nifas</option>
-              </select>
-              <label class="check"><input type="checkbox" id="hasPrevHaidNifas" /> Sudah pernah haid &amp; suci sebelum nifas ini</label>
-            </fieldset>
-
-            <button type="button" class="btn primary" id="calcBtn">Hitung</button>
-            <div class="err" id="formError" role="alert"></div>
-
-            <button type="button" class="btn adv-toggle" id="advToggle" aria-expanded="false" aria-controls="advBox">
-              <span>Data lanjutan — adat, takmilah, golongan khusus, qadha shalat</span>
-              <span class="chev" aria-hidden="true">▾</span>
-            </button>
-            <p class="hint" style="margin:6px 0 0">Untuk kebanyakan kasus, langkah pokok di atas sudah cukup. Buka bagian ini hanya bila kasusnya memerlukan — misalnya punya kebiasaan (adat), darahnya terputus-putus dalam satu masa, atau ingin rincian qadha shalat di awal/akhir darah.</p>
-            <div id="advBox" class="hidden">
-
-            <fieldset>
-              <legend>Jeda berhenti darah (naqa') manual</legend>
-              <label class="check"><input type="checkbox" id="hasPause" /> Ada jeda berhenti darah (naqa') yang dicatat manual</label>
-              <div id="pauseBox" class="hidden">
-                <label class="f" for="pauseDays">Lama jeda berhenti (hari, boleh desimal)</label>
-                <input type="number" id="pauseDays" min="0" step="0.5" value="0" />
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Data adat (kebiasaan)</legend>
-              <label class="f" for="hasAdat">Sudah pernah haid/nifas sebelumnya (punya adat)?</label>
-              <select id="hasAdat">
-                <option value="tidak">Belum pernah (mubtadi'ah / pemula)</option>
-                <option value="ya">Sudah pernah (mu'tadah)</option>
-              </select>
-              <div id="adatBox" class="hidden">
-                <div class="row3">
-                  <div><label class="f" for="adatDays">Adat haid/nifas (hari)</label><input type="number" id="adatDays" min="0" max="60" value="7" /></div>
-                  <div><label class="f" for="adatCycle">Siklus haid (hari)</label><input type="number" id="adatCycle" min="0" max="90" value="28" /></div>
-                  <div><label class="f" for="adatOffset">Geser posisi adat (hari)</label><input type="number" id="adatOffset" min="-14" max="14" value="0" /></div>
-                </div>
-                <label class="f" for="adatMemory">Ingatan terhadap adat</label>
-                <select id="adatMemory">
-                  <option value="LENGKAP">Ingat lengkap — kadar (qadran) &amp; waktu (waqtan)</option>
-                  <option value="QADRAN">Ingat kadarnya, lupa waktunya</option>
-                  <option value="WAQTAN">Ingat waktunya, lupa kadarnya</option>
-                  <option value="LUPA">Lupa semuanya (mutahayyirah)</option>
-                </select>
-                <div id="prevHaidBox" class="hidden">
-                  <label class="f" for="prevHaidAdat">Adat haid sebelum nifas (hari)</label>
-                  <input type="number" id="prevHaidAdat" min="1" max="15" value="7" />
-                </div>
-              </div>
-              <div id="haidCatBox">
-                <label class="f" for="haidCategory">Golongan mustahadhah (haid)</label>
-                <select id="haidCategory">
-                  <option value="">Deteksi otomatis</option>
-                  <option value="1">1. Mubtadi'ah Mumayyizah</option>
-                  <option value="2">2. Mubtadi'ah Ghairu Mumayyizah</option>
-                  <option value="3">3. Mu'tadah Mumayyizah</option>
-                  <option value="4">4. Mu'tadah Ghairu Mumayyizah Dzakirah</option>
-                  <option value="5">5. Mu'tadah Nasiyah (Mutahayyirah)</option>
-                  <option value="6">6. Mu'tadah Dzakirah Qadran dunan Waqt</option>
-                  <option value="7">7. Mu'tadah Dzakirah Waqtan dunan Qadr</option>
-                </select>
-              </div>
-            </fieldset>
-
-            <fieldset id="cat67Section" class="hidden">
-              <legend>Data khusus golongan 6 &amp; 7</legend>
-              <div class="row3">
-                <div><label class="f" for="c6Month">Hari dalam sebulan</label><input type="number" id="c6Month" min="1" max="31" value="30" /></div>
-                <div><label class="f" for="c6WinStart">Rentang posisi: dari hari</label><input type="number" id="c6WinStart" min="1" max="31" value="1" /></div>
-                <div><label class="f" for="c6WinEnd">s/d hari</label><input type="number" id="c6WinEnd" min="1" max="31" value="10" /></div>
-              </div>
-              <label class="f" for="c6Pure">Tanggal yang diyakini suci <span class="hint">(pisahkan koma, cth: 3, 17)</span></label>
-              <input type="text" id="c6Pure" inputmode="numeric" placeholder="—" />
-              <label class="f" for="c6Haid">Tanggal yang diyakini haid <span class="hint">(pisahkan koma)</span></label>
-              <input type="text" id="c6Haid" inputmode="numeric" placeholder="—" />
-              <div class="row2">
-                <div><label class="f" for="remPureDay">Satu tanggal yakin suci</label><input type="number" id="remPureDay" min="1" max="31" placeholder="—" /></div>
-                <div><label class="f" for="remHaidDay">Tanggal mulai haid yang diingat (gol. 7)</label><input type="number" id="remHaidDay" min="1" max="31" placeholder="—" /></div>
-              </div>
-            </fieldset>
-
-            <fieldset id="remStopBox" class="hidden">
-              <legend>Waktu berhenti haid yang diingat (gol. 5 mutahayyirah)</legend>
-              <label class="f" for="remStopPrayer">Waktu shalat saat haid berhenti (bila diingat)</label>
-              <select id="remStopPrayer">
-                <option value="">— tidak ingat —</option>
-                <option value="SUBUH">Subuh</option><option value="DZUHUR">Dzuhur</option>
-                <option value="ASHAR">Ashar</option><option value="MAGHRIB">Maghrib</option><option value="ISYA">Isya</option>
-              </select>
-              <p class="hint">Bila waktu berhenti haid diingat (Tuhfatun Niswah): cukup berwudhu setiap masuk waktu shalat fardhu, dan wajib mandi hanya di waktu tersebut.</p>
-            </fieldset>
-
-            <fieldset>
-              <legend>Takmilah (menyempurnakan masa suci)</legend>
-              <label class="check"><input type="checkbox" id="takmilahOn" /> Aktifkan perhitungan takmilah</label>
-              <div id="takmilahBox" class="hidden">
-                <div class="row2">
-                  <div><label class="f" for="prevSuci">Suci sebelumnya (hari)</label><input type="number" id="prevSuci" min="0" max="60" value="15" /></div>
-                  <div><label class="f" for="prevHaidTak">Haid sebelumnya (hari)</label><input type="number" id="prevHaidTak" min="0" max="15" placeholder="—" /></div>
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend>Shalat di awal &amp; akhir darah</legend>
-              <label class="f" for="prayerStart">Saat darah mulai keluar, sedang masuk waktu shalat</label>
-              <select id="prayerStart">
-                <option value="">— tidak ada / tidak tahu —</option>
-                <option value="SUBUH">Subuh</option><option value="DZUHUR">Dzuhur</option>
-                <option value="ASHAR">Ashar</option><option value="MAGHRIB">Maghrib</option><option value="ISYA">Isya</option>
-              </select>
-              <label class="check"><input type="checkbox" id="hadPrayed" /> Shalat tersebut sudah dikerjakan sebelum darah keluar</label>
-              <label class="f" for="prayerStop">Saat darah berhenti, sedang masuk waktu shalat</label>
-              <select id="prayerStop">
-                <option value="">— tidak ada / tidak tahu —</option>
-                <option value="SUBUH">Subuh</option><option value="DZUHUR">Dzuhur</option>
-                <option value="ASHAR">Ashar</option><option value="MAGHRIB">Maghrib</option><option value="ISYA">Isya</option>
-              </select>
-              <p class="hint">Dipakai untuk menentukan shalat yang wajib diqadha, termasuk kaidah jamak takhir Syafi'i (suci di waktu Ashar → Dzuhur diqadha; suci di waktu Isya → Maghrib diqadha).</p>
-            </fieldset>
-
-              <button type="button" class="btn primary" id="calcBtn2">Hitung dengan data lanjutan</button>
+      </section>
+      <!-- ============ LAYAR 2 — Input Data (STEP_1_INPUT aplikasi) ============ -->
+      <section class="calc-screen hidden" id="calcScreenData" aria-label="Input data">
+        <div class="calc-backrow">
+          <button type="button" class="calc-back" id="dataBackBtn" aria-label="Kembali ke beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h2 class="calc-backtitle">Kalkulator Fiqih Wanita</h2>
+        </div>
+        <div class="card" id="riwayatCard">
+          <h3 class="calc-cardtitle">Riwayat</h3>
+          <p class="calc-cardlabel" id="riwayatLabel">Riwayat Haid:</p>
+          <div class="opt-row" id="riwayatChips">
+            <button type="button" class="opt-chip sel" id="riwayatYaBtn" data-has-adat="ya">Pernah Haid (Mu'tadah)</button>
+            <button type="button" class="opt-chip" id="riwayatTidakBtn" data-has-adat="tidak">Pertama Kali (Mubtadi'ah)</button>
+          </div>
+        </div>
+        <p class="calc-note" id="catNote">Kategori haid ditetapkan dari ingatan adat di atas + warna darah (tamyiz); tidak ada pemilih kategori haid terpisah.</p>
+        <div class="card hidden" id="adatMemoryCard">
+          <h3 class="calc-cardtitle" id="adatMemoryTitle">Status Ingatan Adat Haid</h3>
+          <p class="calc-cardsub">Pilih kondisi ingatan kebiasaan haid Anda:</p>
+          <div class="mem-grid" id="memGrid">
+            <button type="button" class="mem-opt sel" data-mem="LENGKAP"><b>Ingat Semua</b><span>Ingat durasi &amp; waktu mulai</span></button>
+            <button type="button" class="mem-opt" data-mem="LUPA"><b>Lupa Total</b><span>Mutahayyirah Mahdhah</span></button>
+            <button type="button" class="mem-opt" data-mem="QADRAN"><b>Ingat Durasi</b><span>Lupa waktu mulai</span></button>
+            <button type="button" class="mem-opt" data-mem="WAQTAN"><b>Ingat Waktu Mulai</b><span>Lupa durasi</span></button>
+          </div>
+          <p class="calc-infobar" id="memDesc">Mengetahui berapa hari haid dan waktu siklusnya.</p>
+          <div id="durasiRow" class="stepper-ctl">
+            <div><div class="stepper-lbl" id="durasiLabel">Durasi Kebiasaan Haid</div><div class="stepper-val" id="durasiVal">7 hari</div></div>
+            <div class="stepper-btns">
+              <button type="button" class="step-btn" id="durasiMinus" aria-label="Kurangi durasi">−</button>
+              <button type="button" class="step-btn" id="durasiPlus" aria-label="Tambah durasi">+</button>
             </div>
           </div>
-
-        </div>
-
-        <!-- ================= HASIL ================= -->
-        <div class="res-col">
-          <div class="card" id="resultCard">
-            <div class="empty-note" id="emptyNote">Hasil perhitungan akan tampil di sini:<br />status darah per periode, ketentuan shalat &amp; puasa, kewajiban mandi, daftar qadha, rincian fase, dan referensi kitabnya.</div>
-            <div id="resultBody" class="hidden"></div>
+          <div id="onsetRow" class="onset-box">
+            <p class="stepper-lbl" style="margin:0 0 8px">Pendarahan kali ini mulai tepat waktu seperti biasa?</p>
+            <div class="opt-row" id="onsetChips">
+              <button type="button" class="opt-chip" id="onsetMundurBtn" data-onset="mundur">Mundur 1 hari</button>
+              <button type="button" class="opt-chip sel" id="onsetTepatBtn" data-onset="tepat">Tepat Waktu</button>
+              <button type="button" class="opt-chip" id="onsetMajuBtn" data-onset="maju">Maju 1 hari</button>
+            </div>
+            <div id="onsetAdjust" class="stepper-ctl hidden" style="margin-top:8px">
+              <div class="stepper-lbl" id="onsetAdjustLabel">Sesuaikan hari mundur:</div>
+              <div class="stepper-btns">
+                <button type="button" class="step-btn" id="onsetMinus" aria-label="Kurangi geseran">−</button>
+                <span class="stepper-val" id="onsetVal">1 hari</span>
+                <button type="button" class="step-btn" id="onsetPlus" aria-label="Tambah geseran">+</button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+        <div class="card hidden" id="cat67Section">
+          <h3 class="calc-cardtitle">Data khusus golongan 6 &amp; 7</h3>
+          <div class="row3">
+            <div><label class="f" for="c6Month">Hari dalam sebulan</label><input type="number" id="c6Month" min="1" max="31" value="30" /></div>
+            <div><label class="f" for="c6WinStart">Rentang posisi: dari hari</label><input type="number" id="c6WinStart" min="1" max="31" value="1" /></div>
+            <div><label class="f" for="c6WinEnd">s/d hari</label><input type="number" id="c6WinEnd" min="1" max="31" value="10" /></div>
+          </div>
+          <label class="f" for="c6Pure">Tanggal yang diyakini suci <span class="hint">(pisahkan koma, cth: 3, 17)</span></label>
+          <input type="text" id="c6Pure" inputmode="numeric" placeholder="—" />
+          <label class="f" for="c6Haid">Tanggal yang diyakini haid <span class="hint">(pisahkan koma)</span></label>
+          <input type="text" id="c6Haid" inputmode="numeric" placeholder="—" />
+          <div class="row2">
+            <div><label class="f" for="remPureDay">Satu tanggal yakin suci</label><input type="number" id="remPureDay" min="1" max="31" placeholder="—" /></div>
+            <div><label class="f" for="remHaidDay">Tanggal mulai haid yang diingat (gol. 7)</label><input type="number" id="remHaidDay" min="1" max="31" placeholder="—" /></div>
+          </div>
+        </div>
+        <div class="card hidden" id="remStopBox">
+          <h3 class="calc-cardtitle">Waktu berhenti haid yang diingat (gol. 5 mutahayyirah)</h3>
+          <label class="f" for="remStopPrayer">Waktu shalat saat haid berhenti (bila diingat)</label>
+          <select id="remStopPrayer">
+            <option value="">— tidak ingat —</option>
+            <option value="SUBUH">Subuh</option><option value="DZUHUR">Dzuhur</option>
+            <option value="ASHAR">Ashar</option><option value="MAGHRIB">Maghrib</option><option value="ISYA">Isya</option>
+          </select>
+          <p class="hint">Bila waktu berhenti haid diingat (Tuhfatun Niswah): cukup berwudhu setiap masuk waktu shalat fardhu, dan wajib mandi hanya di waktu tersebut.</p>
+        </div>
+        <div class="card hidden" id="nifasSection">
+          <h3 class="calc-cardtitle">Data persalinan (nifas)</h3>
+          <label class="f" for="deliveryTime">Waktu persalinan</label>
+          <input type="datetime-local" id="deliveryTime" />
+          <label class="f" for="deliveryType">Jenis persalinan</label>
+          <select id="deliveryType">
+            <option value="TUNGGAL">Tunggal — normal / sesar</option>
+            <option value="KEMBAR">Bayi kembar (nifas dihitung pasca bayi terakhir)</option>
+            <option value="KEGUGURAN">Keguguran (mudhghah/'alaqah — darah sesudahnya tetap nifas)</option>
+          </select>
+          <div id="twinBox" class="hidden">
+            <label class="f" for="twinTime">Waktu lahir bayi terakhir</label>
+            <input type="datetime-local" id="twinTime" />
+          </div>
+          <label class="f" for="nifasCategory">Golongan mustahadhah fin-nifas</label>
+          <select id="nifasCategory">
+            <option value="">Deteksi otomatis</option>
+            <option value="1">1. Mubtadi'ah Mumayyizah fin-Nifas</option>
+            <option value="2">2. Mubtadi'ah Ghairu Mumayyizah fin-Nifas</option>
+            <option value="3">3. Mu'tadah Mumayyizah fin-Nifas</option>
+            <option value="4">4. Mu'tadah Ghairu Mumayyizah Dzakirah fin-Nifas</option>
+            <option value="5">5. Mu'tadah Nasiyah (Mutahayyirah) fin-Nifas</option>
+            <option value="6">Catatan: Dzakirah Qadran Lupa Waqtan fin-Nifas</option>
+            <option value="7">Catatan: Dzakirah Waqtan Lupa Qadran fin-Nifas</option>
+          </select>
+          <label class="check"><input type="checkbox" id="hasPrevHaidNifas" /> Sudah pernah haid &amp; suci sebelum nifas ini</label>
+          <div id="prevHaidBox" class="hidden">
+            <label class="f" for="prevHaidAdat">Adat haid sebelum nifas (hari)</label>
+            <input type="number" id="prevHaidAdat" min="1" max="15" value="7" />
+          </div>
+        </div>
+        <button type="button" class="btn adv-toggle" id="advToggle" aria-expanded="false" aria-controls="advBox">
+          <span>Data lanjutan — jeda naqa', takmilah, siklus &amp; golongan</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <p class="hint" style="margin:6px 0 0">Untuk kebanyakan kasus, langkah pokok di atas sudah cukup. Buka bagian ini hanya bila kasusnya memerlukan — misalnya darahnya terputus-putus dalam satu masa, atau ingin rincian qadha shalat di awal/akhir darah.</p>
+        <div id="advBox" class="hidden">
+          <fieldset>
+            <legend>Jeda berhenti darah (naqa') manual</legend>
+            <label class="check"><input type="checkbox" id="hasPause" /> Ada jeda berhenti darah (naqa') yang dicatat manual</label>
+            <div id="pauseBox" class="hidden">
+              <label class="f" for="pauseDays">Lama jeda berhenti (hari, boleh desimal)</label>
+              <input type="number" id="pauseDays" min="0" step="0.5" value="0" />
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Takmilah (menyempurnakan masa suci)</legend>
+            <label class="check"><input type="checkbox" id="takmilahOn" /> Aktifkan perhitungan takmilah</label>
+            <div id="takmilahBox" class="hidden">
+              <div class="row2">
+                <div><label class="f" for="prevSuci">Suci sebelumnya (hari)</label><input type="number" id="prevSuci" min="0" max="60" value="15" /></div>
+                <div><label class="f" for="prevHaidTak">Haid sebelumnya (hari)</label><input type="number" id="prevHaidTak" min="0" max="15" placeholder="—" /></div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Siklus &amp; golongan (opsional)</legend>
+            <label class="f" for="adatCycle">Siklus haid (hari)</label>
+            <input type="number" id="adatCycle" min="0" max="90" value="28" />
+            <div id="haidCatBox">
+              <label class="f" for="haidCategory">Golongan mustahadhah (haid)</label>
+              <select id="haidCategory">
+                <option value="">Deteksi otomatis</option>
+                <option value="1">1. Mubtadi'ah Mumayyizah</option>
+                <option value="2">2. Mubtadi'ah Ghairu Mumayyizah</option>
+                <option value="3">3. Mu'tadah Mumayyizah</option>
+                <option value="4">4. Mu'tadah Ghairu Mumayyizah Dzakirah</option>
+                <option value="5">5. Mu'tadah Nasiyah (Mutahayyirah)</option>
+                <option value="6">6. Mu'tadah Dzakirah Qadran dunan Waqt</option>
+                <option value="7">7. Mu'tadah Dzakirah Waqtan dunan Qadr</option>
+              </select>
+            </div>
+            <p class="hint">Golongan ditetapkan otomatis dari ingatan adat + warna darah; pemilih di atas hanya pengesamping manual bila diperlukan.</p>
+          </fieldset>
+        </div>
+        <!-- Kolom backing tersembunyi: kontrol gaya aplikasi di atas menulis
+             ke elemen-elemen ini; readInput()/syncVisibility() tidak berubah. -->
+        <div class="hidden" id="calcBacking" aria-hidden="true">
+          <label class="f" for="hasAdat">Sudah pernah haid/nifas sebelumnya (punya adat)?</label>
+          <select id="hasAdat">
+            <option value="tidak">Belum pernah (mubtadi'ah / pemula)</option>
+            <option value="ya">Sudah pernah (mu'tadah)</option>
+          </select>
+          <label class="f" for="adatDays">Adat haid/nifas (hari)</label>
+          <input type="number" id="adatDays" min="0" max="60" value="7" />
+          <label class="f" for="adatOffset">Geser posisi adat (hari)</label>
+          <input type="number" id="adatOffset" min="-14" max="14" value="0" />
+          <label class="f" for="adatMemory">Ingatan terhadap adat</label>
+          <select id="adatMemory">
+            <option value="LENGKAP">Ingat lengkap — kadar (qadran) &amp; waktu (waqtan)</option>
+            <option value="QADRAN">Ingat kadarnya, lupa waktunya</option>
+            <option value="WAQTAN">Ingat waktunya, lupa kadarnya</option>
+            <option value="LUPA">Lupa semuanya (mutahayyirah)</option>
+          </select>
+        </div>
+        <div class="err" id="dataError" role="alert"></div>
+        <button type="button" class="btn reset-btn" id="resetCalcBtn">↺ Reset Formulir</button>
+        <button type="button" class="btn primary" id="dataContinueBtn">Lanjutkan ke Input Darah →</button>
+      </section>
+      <!-- ============ LAYAR 3 — Input Fase Darah (STEP_2_TIMELINE aplikasi) ============ -->
+      <section class="calc-screen hidden" id="calcScreenPhase" aria-label="Input fase darah">
+        <div class="calc-backrow">
+          <button type="button" class="calc-back" id="phaseBackBtn" aria-label="Kembali ke input data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h2 class="calc-backtitle">Input Fase Darah</h2>
+        </div>
+        <div class="warnbox hidden" id="phaseEmptyBanner" role="alert" style="margin-top:12px">Fase darah belum diisi. Silakan isi fase darah terlebih dahulu menggunakan tombol Tambah Fase Darah.</div>
+        <div class="card">
+          <button type="button" class="btn app-voicebtn" id="phaseVoiceBtn"><svg viewBox="0 0 24 24"><path d="M12,14c1.66,0 3,-1.34 3,-3V5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v6c0,1.66 1.34,3 3,3zM17.91,11c-0.49,0 -0.9,0.36 -0.98,0.85C16.52,14.2 14.47,16 12,16s-4.52,-1.8 -4.93,-4.15c-0.08,-0.49 -0.49,-0.85 -0.98,-0.85 -0.61,0 -1.09,0.54 -1,1.14 0.49,3 2.89,5.35 5.91,5.78V20c0,0.55 0.45,1 1,1s1,-0.45 1,-1v-2.08c3.02,-0.43 5.42,-2.78 5.91,-5.78 0.09,-0.6 -0.39,-1.14 -1,-1.14z" fill="#134E3F"/></svg>Isi dengan suara</button>
+          <span class="hint" id="phaseVoiceState" aria-live="polite"></span>
+          <p class="hint" id="phaseVoiceMsg" role="alert"></p>
+          <label class="f" for="phaseVoiceText">Atau ketik ucapan</label>
+          <input type="text" id="phaseVoiceText" placeholder="cth: dari tanggal 1 Oktober sampai tanggal 5 Oktober, darah merah jam 8 pagi sampai jam 2 siang" />
+          <p class="hint">Ketik ucapan seperti saat berbicara — parser yang sama memprosesnya. Berjalan di semua browser, termasuk Safari di iPhone.</p>
+          <button type="button" class="btn" id="phaseVoiceParseBtn">Proses ucapan</button>
+          <div id="phaseVoiceConfirm"></div>
+        </div>
+        <div class="card" id="phaseTimelineCard">
+          <div class="calc-tlhead"><h3 class="calc-cardtitle" style="margin:0">Visualisasi Kronologi</h3><span class="app-chip sage" id="phaseCountChip">1 fase</span></div>
+          <div class="phase-timeline" id="phaseTimeline"></div>
+          <p class="hint" id="phaseTimelineNote" style="margin:8px 0 0"></p>
+        </div>
+        <div class="card">
+          <h3 class="calc-cardtitle">Daftar Fase Darah</h3>
+          <div id="phases"></div>
+          <p class="hint" style="margin-top:8px">Satu fase = satu rentang darah dengan warna yang sama. Bila darah berhenti lalu keluar lagi, buat fase terpisah — jeda bersih di antaranya terdeteksi otomatis. Warna menentukan kekuatan: Hitam (5) &gt; Merah (4) &gt; Coklat (3) &gt; Kuning (2) &gt; Keruh (1). Darah kuat (qawi) = skor ≥ 4.</p>
+          <div class="warnbox hidden" id="smartHint" style="margin-top:10px"></div>
+        </div>
+        <button type="button" class="btn primary" id="addPhaseBtn">+ Tambah Fase Darah</button>
+        <div class="card hidden" id="phaseDraft">
+          <h3 class="calc-cardtitle">Fase baru (draf — belum masuk daftar)</h3>
+          <label class="f">Pilih warna darah</label>
+          <div class="app-colordots" id="draftDots">
+            <button type="button" class="app-colordot" data-color="HITAM"><span class="dot" style="background:#26221f"></span>Hitam</button>
+            <button type="button" class="app-colordot sel" data-color="MERAH"><span class="dot" style="background:#b3364a"></span>Merah</button>
+            <button type="button" class="app-colordot" data-color="COKLAT"><span class="dot" style="background:#8a5a33"></span>Coklat</button>
+            <button type="button" class="app-colordot" data-color="KUNING"><span class="dot" style="background:#c9a227"></span>Kuning</button>
+            <button type="button" class="app-colordot" data-color="KERUH"><span class="dot" style="background:#b9b3a4"></span>Keruh</button>
+          </div>
+          <div class="row2">
+            <div><label class="f" for="draftStart">Mulai Keluar</label><input type="datetime-local" id="draftStart" /></div>
+            <div><label class="f" for="draftEnd">Selesai / Berhenti</label><input type="datetime-local" id="draftEnd" /></div>
+          </div>
+          <div class="err" id="phaseDraftErr" role="alert"></div>
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button type="button" class="btn primary" id="draftAddBtn" style="flex:1;margin-top:0">Tambah fase ini</button>
+            <button type="button" class="btn" id="draftCancelBtn" style="flex:1">Batal</button>
+          </div>
+        </div>
+        <div class="card" id="asharCard">
+          <h3 class="calc-cardtitle">Shalat di Awal &amp; Akhir Darah</h3>
+          <label class="f" for="prayerStart">Saat darah mulai keluar, sedang masuk waktu shalat</label>
+          <select id="prayerStart">
+            <option value="">— tidak ada / tidak tahu —</option>
+            <option value="SUBUH">Subuh</option><option value="DZUHUR">Dzuhur</option>
+            <option value="ASHAR">Ashar</option><option value="MAGHRIB">Maghrib</option><option value="ISYA">Isya</option>
+          </select>
+          <div id="asharQuestion" class="hidden">
+            <p class="ashar-q" id="asharQTitle">Sudah shalat Ashar belum?</p>
+            <p class="hint" id="asharQDesc">Darah mulai keluar pada waktu Ashar. Jika belum sempat shalat saat waktu sudah masuk, shalat ini wajib diqadha setelah suci.</p>
+            <p class="ashar-unanswered" id="asharUnanswered">Belum dijawab — pilih Sudah/Belum di bawah.</p>
+            <div class="opt-row">
+              <button type="button" class="opt-chip" id="asharYesBtn">Sudah</button>
+              <button type="button" class="opt-chip" id="asharNoBtn">Belum</button>
+            </div>
+          </div>
+          <label class="f" for="prayerStop">Saat darah berhenti, sedang masuk waktu shalat</label>
+          <select id="prayerStop">
+            <option value="">— tidak ada / tidak tahu —</option>
+            <option value="SUBUH">Subuh</option><option value="DZUHUR">Dzuhur</option>
+            <option value="ASHAR">Ashar</option><option value="MAGHRIB">Maghrib</option><option value="ISYA">Isya</option>
+          </select>
+          <p class="hint">Dipakai untuk menentukan shalat yang wajib diqadha, termasuk kaidah jamak takhir Syafi'i (suci di waktu Ashar → Dzuhur diqadha; suci di waktu Isya → Maghrib diqadha).</p>
+          <input type="checkbox" id="hadPrayed" class="hidden" aria-hidden="true" />
+        </div>
+        <div class="err" id="formError" role="alert"></div>
+        <button type="button" class="btn primary" id="calcBtn">Hitung Kepastian Fiqih →</button>
+      </section>
+      <!-- ============ LAYAR 4 — Hasil (STEP_3_RESULT aplikasi) ============ -->
+      <section class="calc-screen hidden" id="calcScreenResult" aria-label="Hasil perhitungan">
+        <div class="calc-backrow">
+          <button type="button" class="calc-back" id="resultBackBtn" aria-label="Kembali ke input fase darah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h2 class="calc-backtitle">Hasil Perhitungan</h2>
+        </div>
+        <div class="warnbox hidden" id="bridgeNote" style="margin-bottom:12px"></div>
+        <div class="card" id="resultCard">
+          <div class="empty-note" id="emptyNote">Hasil perhitungan akan tampil di sini:<br />status darah per periode, ketentuan shalat &amp; puasa, kewajiban mandi, daftar qadha, rincian fase, dan referensi kitabnya.</div>
+          <div id="resultBody" class="hidden"></div>
+        </div>
+      </section>
       </div>
 
       <div id="viewCal" class="hidden">
@@ -553,7 +615,7 @@
           </div>
           <h3 class="cal-month" id="calMonthTitle"></h3>
           <div class="cal-grid" id="calGrid"></div>
-          <p class="hint cal-legend"><span class="swatch" style="background:var(--st-haid)"></span>darah (warna titik = warna darah) · <span class="swatch" style="background:#f06292"></span>prediksi haid · <span class="swatch" style="background:var(--st-suci)"></span>suci tercatat · <span class="swatch" style="background:#66bb6a"></span>masa suci prediksi · garis hijau = hari ini · bingkai emas = tanggal terpilih</p>
+          <p class="hint cal-legend"><span class="swatch" style="background:var(--st-haid)"></span>darah (warna titik = warna darah) · <span class="swatch" style="background:var(--st-haid)"></span>prediksi haid · <span class="swatch" style="background:var(--st-suci)"></span>suci tercatat · <span class="swatch" style="background:var(--st-suci)"></span>masa suci prediksi · garis hijau = hari ini · bingkai emas = tanggal terpilih</p>
         </div>
         <div class="card">
           <h2 id="calEditorTitle">Pilih tanggal</h2>
@@ -2546,7 +2608,8 @@ function render(r){
   if (rcl) rcl.addEventListener("click", function(ev){ if (ev) ev.preventDefault(); if (typeof openRincianDialog === "function") openRincianDialog(); });
   var qsb = $("qadhaSaveBtn");
   if (qsb){ qsb.addEventListener("click", function(){ qadhaSaveFromResult(r, qsb); }); }
-  $("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (typeof showCalcScreen === "function") showCalcScreen(4);
+  else $("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function doCalculate(){
@@ -2566,7 +2629,6 @@ function doCalculate(){
   return r;
 }
 $("calcBtn").addEventListener("click", function(){ doCalculate(); });
-$("calcBtn2").addEventListener("click", function(){ doCalculate(); });
 
 /* ---- panel data lanjutan (dibuka hanya bila perlu) ---- */
 $("advToggle").addEventListener("click", function(){
@@ -2590,11 +2652,12 @@ function updateHints(){
     var spanD = (mx - mn) / DAY;
     var lim = state.caseType === "NIFAS" ? 60 : 15;
     if (spanD > lim)
-      msgs.push("Darah berlangsung ±" + Math.round(spanD) + " hari — melebihi batas maksimal " + lim + " hari, jadi penentuannya memakai adat dan tamyiz (pembedaan warna darah). Bila Anda punya kebiasaan (adat), buka <b>Data lanjutan</b> di bawah dan isi data adatnya agar hasilnya mengikuti kebiasaan Anda.");
+      msgs.push("Darah berlangsung ±" + Math.round(spanD) + " hari — melebihi batas maksimal " + lim + " hari, jadi penentuannya memakai adat dan tamyiz (pembedaan warna darah). Bila Anda punya kebiasaan (adat), kembali ke layar <b>Input Data</b> dan isi data adatnya agar hasilnya mengikuti kebiasaan Anda.");
   }
   var box = $("smartHint");
   box.innerHTML = msgs.join("<br/>");
   box.classList.toggle("hidden", !msgs.length);
+  if (typeof renderPhaseTimeline === "function") renderPhaseTimeline();
 }
 $("phases").addEventListener("input", updateHints);
 $("phases").addEventListener("change", updateHints);
@@ -2606,7 +2669,6 @@ function syncVisibility(){
   $("nifasSection").classList.toggle("hidden", !isNifas);
   $("haidCatBox").classList.toggle("hidden", isNifas);
   $("prevHaidBox").classList.toggle("hidden", !isNifas);
-  $("adatBox").classList.toggle("hidden", $("hasAdat").value !== "ya");
   $("pauseBox").classList.toggle("hidden", !$("hasPause").checked);
   $("takmilahBox").classList.toggle("hidden", !$("takmilahOn").checked);
   $("twinBox").classList.toggle("hidden", $("deliveryType").value !== "KEMBAR");
@@ -2616,17 +2678,17 @@ function syncVisibility(){
   /* BLI-1: waktu berhenti haid yang diingat hanya relevan bagi mutahayyirah (gol. 5). */
   var showRemStop = mem === "LUPA" || cat === "5";
   $("remStopBox").classList.toggle("hidden", !showRemStop);
+  /* Layar bertahap (1 Des 2026): kartu ingatan hanya bila punya adat;
+     stepper durasi + geser waktu hanya bila ingat lengkap. */
+  $("adatMemoryCard").classList.toggle("hidden", $("hasAdat").value !== "ya");
+  $("durasiRow").classList.toggle("hidden", mem !== "LENGKAP");
+  $("onsetRow").classList.toggle("hidden", mem !== "LENGKAP");
+  if (typeof syncCalcControls === "function") syncCalcControls();
 }
 $("ctHaid").addEventListener("click", function(){ state.caseType = "HAID"; $("ctHaid").classList.add("on"); $("ctNifas").classList.remove("on"); syncVisibility(); updateHints(); });
 $("ctNifas").addEventListener("click", function(){ state.caseType = "NIFAS"; $("ctNifas").classList.add("on"); $("ctHaid").classList.remove("on"); syncVisibility(); updateHints(); });
 ["hasAdat", "hasPause", "takmilahOn", "deliveryType", "adatMemory", "haidCategory", "nifasCategory"].forEach(function(id){
   $(id).addEventListener("change", syncVisibility);
-});
-$("addPhase").addEventListener("click", function(){
-  var rows = document.querySelectorAll(".phase");
-  var lastEnd = rows.length ? rows[rows.length - 1].querySelector(".p-end").value : "";
-  addPhase(lastEnd || "", "", "MERAH");
-  updateHints();
 });
 
 /* Pembantu tanggal (dipakai fase awal bawaan) */
@@ -3330,6 +3392,7 @@ function calShowView(v){
   $("tabQadha").classList.toggle("on", v === "qadha");
   $("tabRiwayat").classList.toggle("on", v === "riwayat");
   $("tabPanduan").classList.toggle("on", v === "panduan");
+  if (v === "calc" && typeof showCalcScreen === "function") showCalcScreen(1);
   /* Merge visual: sinkronkan bottom nav + judul app bar per tab. */
   var navMap = { calc: "navCalc", cal: "navCal", qadha: "navQadha", panduan: "navPanduan", riwayat: "navProfil" };
   Object.keys(navMap).forEach(function(k){
@@ -3416,10 +3479,10 @@ function calRender(){
     else if (fl.predSuci) cls += " psuci";
     var dot = "";
     if (hasBlood) dot = '<span class="cal-dot" style="background:' + COLORS[e.color].css + '"></span>';
-    else if (fl.predStop) dot = '<span class="cal-dot" style="background:#d81b60"></span>';
-    else if (fl.predHaid) dot = '<span class="cal-dot" style="background:#f06292"></span>';
+    else if (fl.predStop) dot = '<span class="cal-dot" style="background:#5c4300"></span>';
+    else if (fl.predHaid) dot = '<span class="cal-dot" style="background:#9e2a2b"></span>';
     else if (recordedSuci) dot = '<span class="cal-dot" style="background:var(--st-suci)"></span>';
-    else if (fl.predSuci) dot = '<span class="cal-dot" style="background:#66bb6a"></span>';
+    else if (fl.predSuci) dot = '<span class="cal-dot" style="background:#266e52"></span>';
     g += '<button type="button" class="' + cls + '" data-iso="' + iso + '"' +
       (hasBlood ? ' style="--blood:' + COLORS[e.color].css + '"' : '') +
       '><span>' + c.d + '</span>' + dot + '</button>';
@@ -3680,7 +3743,7 @@ function calAnalyzeEpisode(idx){
   $("hasPrevHaidNifas").checked = false;
   $("c6Pure").value = ""; $("c6Haid").value = ""; $("remPureDay").value = ""; $("remHaidDay").value = "";
   syncVisibility(); updateHints();
-  var note = "Data darah dari kalender dimuat (" + ep.length + " hari tercatat). Kategori adat diasumsikan Ingat Lengkap (Golongan 4); ubah di Data lanjutan bila darah Anda bertamyiz atau ingatan Anda berbeda.";
+  var note = "Data darah dari kalender dimuat (" + ep.length + " hari tercatat). Kategori adat diasumsikan Ingat Lengkap (Golongan 4); ubah di layar Input Data bila darah Anda bertamyiz atau ingatan Anda berbeda.";
   if (conv.dropped.length) note += " Hari yang tidak masuk perhitungan karena warnanya tidak dikenali: " + conv.dropped.join(", ") + ".";
   calShowBridgeNote(note);
   calShowView("calc");
@@ -3714,19 +3777,6 @@ function calInit(){
   calRender();
 }
 calInit();
-</script>
-<script>
-/* Hero: sembunyikan/tampilkan pengantar (blok terpisah; logika lama tidak diubah) */
-(function(){
-  try{
-    var hero=document.getElementById("hero"),show=document.getElementById("heroShow"),hide=document.getElementById("heroHide");
-    if(!hero||!show||!hide) return;
-    function apply(){var h=false;try{h=localStorage.getItem("kfw_hero_hidden")==="1";}catch(e){}hero.classList.toggle("hidden",h);show.classList.toggle("hidden",!h);}
-    hide.addEventListener("click",function(){try{localStorage.setItem("kfw_hero_hidden","1");}catch(e){}apply();});
-    show.addEventListener("click",function(){try{localStorage.removeItem("kfw_hero_hidden");}catch(e){}apply();});
-    apply();
-  }catch(e){}
-})();
 </script>
 <script>
 /* ============================================================
@@ -5331,13 +5381,13 @@ function backupImportFile(file){
    (web tidak punya tab Profil terpisah — langkah 7 menargetkan
    kartu Profil di dalam tab Riwayat). */
 var TOUR_STEPS = [
-  { id: "calc_type", view: "calc", target: "tourCalcType",
+  { id: "calc_type", view: "calc", screen: 1, target: "hubCaseHaid",
     title: "Pilih Jenis Perhitungan",
     desc: "Tentukan jenis kasus: Haid / Istihadhah atau Nifas pasca bersalin untuk mengaktifkan batas hukum fiqih yang tepat." },
-  { id: "blood_chronology", view: "calc", target: "phases",
+  { id: "blood_chronology", view: "calc", screen: 3, target: "phases",
     title: "Kronologi & Warna Darah",
     desc: "Catat rentang waktu dan tingkatan warna darah (hitam, merah, cokelat, dsb.). Sistem otomatis menguji syarat Tamyiz kuat dan lemah." },
-  { id: "calc_button", view: "calc", target: "calcBtn",
+  { id: "calc_button", view: "calc", screen: 3, target: "calcBtn",
     title: "Hitung Kepastian Fiqih",
     desc: "Tekan tombol ini untuk menganalisis darah sesuai 7 golongan istihadhah Mazhab Syafi'i, menentukan kewajiban mandi, shalat, dan qadha." },
   { id: "calendar_tab", view: "cal", target: "calGrid",
@@ -5376,6 +5426,7 @@ function tourShowStep(i){
   var step = TOUR_STEPS[i];
   tourClearHighlight();
   if (typeof calShowView === "function") calShowView(step.view);
+  if (step.view === "calc" && step.screen && typeof showCalcScreen === "function") showCalcScreen(step.screen);
   var el = $(step.target);
   if (el){
     try{ if (el.scrollIntoView) el.scrollIntoView({ block: "center" }); }catch(e){}
@@ -6002,7 +6053,11 @@ function remInit(){
           setTimeout(function(){ var n = $("bellNote"); if (n) n.remove(); }, 4000);
         }
       });
-      /* ----- stepper 3 langkah ----- */
+      /* ----- layar bertahap Kalkulator (1 Des 2026): hub -> input data ->
+         input fase -> hasil. Satu layar tampil dalam satu waktu; state
+         form tetap di DOM yang sama (tanpa reload). ----- */
+      var CALC_SCREEN_IDS = { 1: "calcScreenHub", 2: "calcScreenData", 3: "calcScreenPhase", 4: "calcScreenResult" };
+      var calcScreen = 1;
       function setStep(n){
         var steps = document.querySelectorAll("#appStepper .app-step");
         steps.forEach(function(st, i){
@@ -6012,21 +6067,372 @@ function remInit(){
           var dot = st.querySelector(".app-dot");
           if (dot) dot.textContent = num < n ? "✓" : String(num);
         });
+        var sp = $("appStepper");
+        if (sp) sp.classList.toggle("hidden", n === 1);
       }
+      window.showCalcScreen = function(n){
+        if (!CALC_SCREEN_IDS[n]) n = 1;
+        calcScreen = n;
+        Object.keys(CALC_SCREEN_IDS).forEach(function(k){
+          var s = $(CALC_SCREEN_IDS[k]);
+          if (s) s.classList.toggle("hidden", Number(k) !== n);
+        });
+        /* Stepper ikut ke dalam layar aktif, di bawah baris kembali —
+           seperti urutan LazyColumn aplikasi (judul, lalu stepper). */
+        var sp2 = $("appStepper");
+        if (sp2 && n !== 1){
+          var scr = $(CALC_SCREEN_IDS[n]);
+          var backrow = scr ? scr.querySelector(".calc-backrow") : null;
+          if (scr && backrow && backrow.nextSibling !== sp2) scr.insertBefore(sp2, backrow.nextSibling);
+        }
+        setStep(n === 4 ? 3 : (n === 1 ? 1 : 2));
+        if (n === 2) syncCalcControls();
+        if (n === 3){ syncAsharCard(); renderPhaseTimeline(); }
+        if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0);
+      };
+      function calcGo(n){ window.showCalcScreen(n); }
       var cont = $("hubContinueBtn");
-      if (cont) cont.addEventListener("click", function(){
-        var f = $("alatHitung");
-        if (f) f.scrollIntoView({ behavior: "smooth", block: "start" });
-        setStep(2);
+      if (cont) cont.addEventListener("click", function(){ calcGo(2); });
+      function bindBack(id, n){ var b = $(id); if (b) b.addEventListener("click", function(){ calcGo(n); }); }
+      bindBack("dataBackBtn", 1);
+      bindBack("phaseBackBtn", 2);
+      bindBack("resultBackBtn", 3);
+      /* Layar 2: lanjut hanya bila data persalinan (nifas) sudah diisi —
+         padanan toast aplikasi bila deliveryIsDefault. */
+      var dc = $("dataContinueBtn");
+      if (dc) dc.addEventListener("click", function(){
+        var err = $("dataError");
+        if (err){ err.textContent = ""; err.classList.remove("show"); }
+        var isNifas = $("ctNifas") && $("ctNifas").classList.contains("on");
+        var dt = $("deliveryTime");
+        if (isNifas && dt && !dt.value){
+          if (err){ err.textContent = "Ubah dulu tanggal persalinan sesuai tanggal melahirkan Anda."; err.classList.add("show"); }
+          return;
+        }
+        calcGo(3);
       });
-      var form = $("alatHitung");
-      if (form) form.addEventListener("click", function(){ setStep(2); }, true);
-      var rb = $("resultBody");
-      if (rb && typeof MutationObserver !== "undefined"){
-        new MutationObserver(function(){
-          if (!rb.classList.contains("hidden")) setStep(3);
-        }).observe(rb, { attributes: true, attributeFilter: ["class"] });
+      /* ----- Layar 2: kontrol gaya aplikasi -> kolom backing yang sama ----- */
+      var MEM_DESC = {
+        LENGKAP: "Mengetahui berapa hari haid dan waktu siklusnya.",
+        LUPA: "Kaidah Fiqih: Karena durasi & waktu adat dilupakan, aplikasi tidak meminta nilai adat dan tidak mengarang hari haid. Seluruh masa pendarahan dihukumi Ihtiyath.",
+        QADRAN: "Ingat berapa hari haidnya, tetapi lupa tanggal mulainya.",
+        WAQTAN: "Ingat tanggal/waktu mulai haid, tetapi lupa berapa hari durasinya."
+      };
+      function isNifasCase(){ var b = $("ctNifas"); return !!(b && b.classList.contains("on")); }
+      window.syncCalcControls = function(){
+        var nifas = isNifasCase();
+        var hasAd = $("hasAdat") ? $("hasAdat").value === "ya" : false;
+        var mem = $("adatMemory") ? $("adatMemory").value : "LENGKAP";
+        var days = $("adatDays") ? parseInt($("adatDays").value, 10) : 7;
+        if (isNaN(days)) days = 7;
+        var off = $("adatOffset") ? parseInt($("adatOffset").value, 10) : 0;
+        if (isNaN(off)) off = 0;
+        var rl = $("riwayatLabel");
+        if (rl) rl.textContent = nifas ? "Riwayat Nifas:" : "Riwayat Haid:";
+        var yb = $("riwayatYaBtn"), nb = $("riwayatTidakBtn");
+        if (yb) yb.textContent = nifas ? "Pernah Nifas" : "Pernah Haid (Mu'tadah)";
+        if (nb) nb.textContent = nifas ? "Kelahiran Pertama" : "Pertama Kali (Mubtadi'ah)";
+        if (yb) yb.classList.toggle("sel", hasAd);
+        if (nb) nb.classList.toggle("sel", !hasAd);
+        var cn = $("catNote");
+        if (cn) cn.textContent = nifas ?
+          "Kategori nifas ditetapkan dari ingatan adat di atas + warna darah (tamyiz); tidak ada pemilih kategori nifas terpisah." :
+          "Kategori haid ditetapkan dari ingatan adat di atas + warna darah (tamyiz); tidak ada pemilih kategori haid terpisah.";
+        var mt = $("adatMemoryTitle");
+        if (mt) mt.textContent = nifas ? "Status Ingatan Adat Nifas" : "Status Ingatan Adat Haid";
+        document.querySelectorAll("#memGrid .mem-opt").forEach(function(b){
+          b.classList.toggle("sel", b.getAttribute("data-mem") === mem);
+        });
+        var md = $("memDesc");
+        if (md) md.textContent = MEM_DESC[mem] || "";
+        var dl = $("durasiLabel");
+        if (dl) dl.textContent = nifas ? "Durasi Kebiasaan Nifas" : "Durasi Kebiasaan Haid";
+        var dv = $("durasiVal");
+        if (dv) dv.textContent = days + " hari";
+        var mu = $("onsetMundurBtn"), tp = $("onsetTepatBtn"), mj = $("onsetMajuBtn");
+        if (mu) mu.textContent = off < 0 ? "Mundur " + Math.abs(off) + " hari" : "Mundur 1 hari";
+        if (mj) mj.textContent = off > 0 ? "Maju " + off + " hari" : "Maju 1 hari";
+        if (mu) mu.classList.toggle("sel", off < 0);
+        if (tp) tp.classList.toggle("sel", off === 0);
+        if (mj) mj.classList.toggle("sel", off > 0);
+        var oa = $("onsetAdjust");
+        if (oa) oa.classList.toggle("hidden", off === 0);
+        var ol = $("onsetAdjustLabel");
+        if (ol) ol.textContent = off > 0 ? "Sesuaikan hari maju:" : "Sesuaikan hari mundur:";
+        var ov = $("onsetVal");
+        if (ov) ov.textContent = Math.abs(off) + " hari";
+      };
+      function setBacking(id, val){
+        var el = $(id);
+        if (!el) return;
+        el.value = val;
+        try{ el.dispatchEvent(new Event("change", { bubbles: true })); }catch(e){}
       }
+      document.querySelectorAll("#riwayatChips .opt-chip").forEach(function(b){
+        b.addEventListener("click", function(){
+          setBacking("hasAdat", b.getAttribute("data-has-adat"));
+          syncVisibility(); syncCalcControls();
+        });
+      });
+      document.querySelectorAll("#memGrid .mem-opt").forEach(function(b){
+        b.addEventListener("click", function(){
+          setBacking("adatMemory", b.getAttribute("data-mem"));
+          syncVisibility(); syncCalcControls();
+        });
+      });
+      function setAdatDays(v){
+        var max = isNifasCase() ? 60 : 15;
+        v = Math.max(1, Math.min(max, v));
+        setBacking("adatDays", String(v));
+        syncCalcControls();
+      }
+      var dm = $("durasiMinus"), dp = $("durasiPlus");
+      if (dm) dm.addEventListener("click", function(){ var d = parseInt($("adatDays").value, 10) || 7; setAdatDays(d - 1); });
+      if (dp) dp.addEventListener("click", function(){ var d = parseInt($("adatDays").value, 10) || 7; setAdatDays(d + 1); });
+      function setAdatOffset(v){
+        v = Math.max(-14, Math.min(14, v));
+        setBacking("adatOffset", String(v));
+        syncCalcControls();
+      }
+      var om = $("onsetMundurBtn"), ot = $("onsetTepatBtn"), oj = $("onsetMajuBtn");
+      if (om) om.addEventListener("click", function(){ var o = parseInt($("adatOffset").value, 10) || 0; setAdatOffset(o < 0 ? o : -1); });
+      if (ot) ot.addEventListener("click", function(){ setAdatOffset(0); });
+      if (oj) oj.addEventListener("click", function(){ var o = parseInt($("adatOffset").value, 10) || 0; setAdatOffset(o > 0 ? o : 1); });
+      var onm = $("onsetMinus"), onp = $("onsetPlus");
+      if (onm) onm.addEventListener("click", function(){
+        var o = parseInt($("adatOffset").value, 10) || 0;
+        if (o > 0) setAdatOffset(o - 1); else setAdatOffset(-(Math.abs(o) - 1));
+      });
+      if (onp) onp.addEventListener("click", function(){
+        var o = parseInt($("adatOffset").value, 10) || 0;
+        if (o > 0) setAdatOffset(o + 1); else setAdatOffset(-(Math.abs(o) + 1));
+      });
+      /* ----- Layar 2: Reset Formulir (padanan resetCalculatorForm) ----- */
+      function resetCalcForm(){
+        var ct = $("ctHaid"); if (ct) ct.click();
+        setBacking("hasAdat", "tidak");
+        setBacking("adatMemory", "LENGKAP");
+        setBacking("adatDays", "7");
+        setBacking("adatCycle", "28");
+        setBacking("adatOffset", "0");
+        setBacking("haidCategory", "");
+        setBacking("nifasCategory", "");
+        var dt = $("deliveryTime"); if (dt) dt.value = "";
+        setBacking("deliveryType", "TUNGGAL");
+        var tw = $("twinTime"); if (tw) tw.value = "";
+        var hph = $("hasPrevHaidNifas"); if (hph) hph.checked = false;
+        setBacking("prevHaidAdat", "7");
+        var hp = $("hasPause"); if (hp) hp.checked = false;
+        setBacking("pauseDays", "0");
+        var tk = $("takmilahOn"); if (tk) tk.checked = false;
+        setBacking("prevSuci", "15");
+        var pht = $("prevHaidTak"); if (pht) pht.value = "";
+        setBacking("prayerStart", "");
+        setBacking("prayerStop", "");
+        var hpr = $("hadPrayed"); if (hpr) hpr.checked = false;
+        setBacking("c6Month", "30");
+        setBacking("c6WinStart", "1");
+        setBacking("c6WinEnd", "10");
+        var cp = $("c6Pure"); if (cp) cp.value = "";
+        var ch = $("c6Haid"); if (ch) ch.value = "";
+        var rp = $("remPureDay"); if (rp) rp.value = "";
+        var rh = $("remHaidDay"); if (rh) rh.value = "";
+        setBacking("remStopPrayer", "");
+        var ph = $("phases");
+        if (ph){ ph.innerHTML = ""; addPhase(toLocalInput(D(2026,10,8)), toLocalInput(D(2026,10,15)), "MERAH"); }
+        var fe = $("formError"); if (fe){ fe.textContent = ""; fe.classList.remove("show"); }
+        var de = $("dataError"); if (de){ de.textContent = ""; de.classList.remove("show"); }
+        var bn = $("bridgeNote"); if (bn) bn.classList.add("hidden");
+        closePhaseDraft(); clearPhaseVoice();
+        phaseHadPrayedAnswered = false;
+        syncVisibility(); updateHints(); syncCalcControls(); syncAsharCard();
+      }
+      var rcb = $("resetCalcBtn");
+      if (rcb) rcb.addEventListener("click", resetCalcForm);
+      /* ----- Layar 3: Visualisasi Kronologi (padanan BloodTimelineVisualizer) ----- */
+      window.renderPhaseTimeline = function(){
+        var wrap = $("phaseTimeline");
+        if (!wrap) return;
+        var rows = [];
+        document.querySelectorAll(".phase").forEach(function(ph){
+          var s = parseDT(ph.querySelector(".p-start").value);
+          var e = parseDT(ph.querySelector(".p-end").value);
+          var c = ph.querySelector(".p-color").value;
+          if (s !== null && e !== null && e > s) rows.push({ start: s, end: e, color: c });
+        });
+        rows.sort(function(a, b){ return a.start - b.start; });
+        var chip = $("phaseCountChip");
+        if (chip) chip.textContent = rows.length + " fase";
+        var ban = $("phaseEmptyBanner");
+        if (ban) ban.classList.toggle("hidden", rows.length > 0);
+        var note = $("phaseTimelineNote");
+        if (!rows.length){
+          wrap.innerHTML = "";
+          if (note) note.textContent = "Belum ada fase darah.";
+          return;
+        }
+        var t0 = rows[0].start, t1 = rows[rows.length - 1].end, span = t1 - t0;
+        var h = "";
+        for (var i = 0; i < rows.length; i++){
+          if (i > 0 && rows[i].start > rows[i - 1].end){
+            var gw = Math.max(4, Math.round((rows[i].start - rows[i - 1].end) / span * 100));
+            h += '<div class="seg gap" style="width:' + gw + '%">Suci</div>';
+          }
+          var w = Math.max(8, Math.round((rows[i].end - rows[i].start) / span * 100));
+          /* Label gelap di segmen terang (Kuning/Keruh): putih di atasnya
+             hanya 2,1–2,4:1; ink 6,7–7,8:1. */
+          var darkLabel = rows[i].color === "KUNING" || rows[i].color === "KERUH";
+          h += '<div class="seg" style="width:' + w + '%;background:' + COLORS[rows[i].color].css + (darkLabel ? ';color:#1e211f' : '') + '">F' + (i + 1) + '</div>';
+        }
+        wrap.innerHTML = h;
+        if (note){
+          var days = Math.max(1, Math.ceil(span / DAY));
+          note.textContent = "Rentang " + days + " hari · " + rows.length + " fase.";
+        }
+      };
+      /* ----- Layar 3: draf fase baru (padanan BloodPhaseTimelineView) ----- */
+      var draftColor = "MERAH";
+      function openPhaseDraft(){
+        var d = $("phaseDraft");
+        if (!d) return;
+        var rows = document.querySelectorAll(".phase");
+        var lastEnd = rows.length ? rows[rows.length - 1].querySelector(".p-end").value : "";
+        var ds = $("draftStart"), de = $("draftEnd");
+        if (ds) ds.value = lastEnd || "";
+        if (de) de.value = "";
+        draftColor = "MERAH";
+        document.querySelectorAll("#draftDots .app-colordot").forEach(function(b){
+          b.classList.toggle("sel", b.getAttribute("data-color") === "MERAH");
+        });
+        var er = $("phaseDraftErr"); if (er){ er.textContent = ""; er.classList.remove("show"); }
+        d.classList.remove("hidden");
+        var ab = $("addPhaseBtn"); if (ab) ab.classList.add("hidden");
+        if (ds) ds.focus();
+      }
+      function closePhaseDraft(){
+        var d = $("phaseDraft"); if (d) d.classList.add("hidden");
+        var ab = $("addPhaseBtn"); if (ab) ab.classList.remove("hidden");
+      }
+      var apb = $("addPhaseBtn");
+      if (apb) apb.addEventListener("click", openPhaseDraft);
+      document.querySelectorAll("#draftDots .app-colordot").forEach(function(b){
+        b.addEventListener("click", function(){
+          draftColor = b.getAttribute("data-color");
+          document.querySelectorAll("#draftDots .app-colordot").forEach(function(x){ x.classList.toggle("sel", x === b); });
+        });
+      });
+      var dab = $("draftAddBtn");
+      if (dab) dab.addEventListener("click", function(){
+        var er = $("phaseDraftErr");
+        var s = parseDT($("draftStart").value), e = parseDT($("draftEnd").value);
+        if (s === null || e === null){
+          if (er){ er.textContent = "Isi tanggal mulai dan berhenti fase ini."; er.classList.add("show"); }
+          return;
+        }
+        if (e <= s){
+          if (er){ er.textContent = "Waktu berhenti harus setelah waktu mulai."; er.classList.add("show"); }
+          return;
+        }
+        addPhase($("draftStart").value, $("draftEnd").value, draftColor);
+        closePhaseDraft();
+        updateHints();
+        var phs = document.querySelectorAll(".phase");
+        var last = phs[phs.length - 1];
+        if (last && last.scrollIntoView) last.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      var dcb = $("draftCancelBtn");
+      if (dcb) dcb.addEventListener("click", closePhaseDraft);
+      /* ----- Layar 3: Isi dengan suara (padanan VoiceInputButton) ----- */
+      var phaseVoicePending = null;
+      function clearPhaseVoice(){
+        phaseVoicePending = null;
+        var c = $("phaseVoiceConfirm"); if (c) c.innerHTML = "";
+        var m = $("phaseVoiceMsg"); if (m) m.textContent = "";
+        var s = $("phaseVoiceState"); if (s) s.textContent = "";
+        var t = $("phaseVoiceText"); if (t) t.value = "";
+      }
+      function phaseVoiceHandleText(text){
+        var msg = $("phaseVoiceMsg");
+        var staged = voiceParsePhase(text, new Date());
+        if (staged.error){
+          if (msg) msg.textContent = staged.error;
+          phaseVoicePending = null;
+          var c0 = $("phaseVoiceConfirm"); if (c0) c0.innerHTML = "";
+          return;
+        }
+        if (msg) msg.textContent = "";
+        phaseVoicePending = staged;
+        var c = $("phaseVoiceConfirm");
+        if (!c) return;
+        c.innerHTML = '<div class="voice-confirm"><p class="sub">Didengar: &ldquo;' + escHtml(staged.heardText) + '&rdquo;</p>' +
+          '<p><b>Ditangkap:</b> ' + escHtml(staged.summary) + '</p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button type="button" class="btn primary" id="phaseVoiceAddBtn">Tambah fase ini</button>' +
+          '<button type="button" class="btn" id="phaseVoiceCancelBtn">Batal</button></div></div>';
+        var ab = $("phaseVoiceAddBtn");
+        if (ab) ab.addEventListener("click", function(){
+          var p = phaseVoicePending;
+          if (!p) return;
+          addPhase(toLocalInput(p.startMillis), toLocalInput(p.endMillis), p.colorId || "MERAH");
+          clearPhaseVoice();
+          updateHints();
+        });
+        var cb = $("phaseVoiceCancelBtn");
+        if (cb) cb.addEventListener("click", clearPhaseVoice);
+      }
+      var pvb = $("phaseVoiceBtn");
+      if (pvb) pvb.addEventListener("click", function(){
+        var msg = $("phaseVoiceMsg");
+        if (!voiceSupported()){
+          if (msg) msg.textContent = "Perekaman suara tidak didukung di browser ini. Safari di iPhone belum mendukung pengenalan suara web — ketik ucapan di kolom di bawah, lalu tekan “Proses ucapan”.";
+          var t = $("phaseVoiceText"); if (t) t.focus();
+          return;
+        }
+        if (msg) msg.textContent = "";
+        var st = $("phaseVoiceState");
+        if (st) st.textContent = "Mendengarkan… sebut tanggal, jam, dan warna darah.";
+        voiceStartRecognition(
+          function(heard){ var s2 = $("phaseVoiceState"); if (s2) s2.textContent = ""; phaseVoiceHandleText(heard); },
+          function(err){ var s3 = $("phaseVoiceState"); if (s3) s3.textContent = ""; if (msg) msg.textContent = err; }
+        );
+      });
+      var pvp = $("phaseVoiceParseBtn");
+      if (pvp) pvp.addEventListener("click", function(){
+        var t = $("phaseVoiceText");
+        var v = t ? (t.value || "").trim() : "";
+        if (!v){ var m = $("phaseVoiceMsg"); if (m) m.textContent = "Tulis dulu ucapannya, misalnya: “dari tanggal 1 Oktober sampai tanggal 5 Oktober, darah merah jam 8 pagi sampai jam 2 siang”."; return; }
+        phaseVoiceHandleText(v);
+      });
+      /* ----- Layar 3: pertanyaan shalat Ashar (padanan STEP_2_TIMELINE) ----- */
+      var phaseHadPrayedAnswered = false;
+      window.syncAsharCard = function(){
+        var ps = $("prayerStart");
+        var q = $("asharQuestion");
+        if (!ps || !q) return;
+        var v = ps.value || "";
+        q.classList.toggle("hidden", !v);
+        if (!v) return;
+        var lbl = PRAYER_LABEL[v] || v;
+        var t = $("asharQTitle");
+        if (t) t.textContent = "Sudah shalat " + lbl + " belum?";
+        var d = $("asharQDesc");
+        if (d) d.textContent = "Darah mulai keluar pada waktu " + lbl + ". Jika belum sempat shalat saat waktu sudah masuk, shalat ini wajib diqadha setelah suci.";
+        var un = $("asharUnanswered");
+        if (un) un.classList.toggle("hidden", phaseHadPrayedAnswered);
+        var hp = $("hadPrayed") ? $("hadPrayed").checked : false;
+        var yb = $("asharYesBtn"), nb = $("asharNoBtn");
+        if (yb) yb.classList.toggle("sel", phaseHadPrayedAnswered && hp);
+        if (nb) nb.classList.toggle("sel", phaseHadPrayedAnswered && !hp);
+      };
+      var psEl = $("prayerStart");
+      if (psEl) psEl.addEventListener("change", function(){ phaseHadPrayedAnswered = false; syncAsharCard(); });
+      var ayb = $("asharYesBtn");
+      if (ayb) ayb.addEventListener("click", function(){ var h = $("hadPrayed"); if (h) h.checked = true; phaseHadPrayedAnswered = true; syncAsharCard(); });
+      var anb = $("asharNoBtn");
+      if (anb) anb.addEventListener("click", function(){ var h = $("hadPrayed"); if (h) h.checked = false; phaseHadPrayedAnswered = true; syncAsharCard(); });
+      /* Keadaan awal: hub (layar 1), stepper sembunyi, kontrol tersinkron. */
+      syncVisibility(); syncCalcControls(); syncAsharCard(); renderPhaseTimeline();
+      showCalcScreen(1);
       /* ----- dialog: buka/tutup ----- */
       function closeOverlays(){
         ["whyOverlay", "rincianOverlay"].forEach(function(id){ var o = $(id); if (o) o.classList.add("hidden"); });
@@ -6101,11 +6507,11 @@ function remInit(){
           periods.forEach(function(p){ if (p.start < dayEnd && p.end > dayStart) st = p.status; });
           var cls = "cell" + ((st === "HAID" || st === "NIFAS") ? " haid" : "");
           if (endDay && endDay.getFullYear() === y && endDay.getMonth() === m && endDay.getDate() === dd) cls += " today";
-          var dotBg = (st === "HAID" || st === "NIFAS") ? "#9e2a2b" : st === "ISTIHADHAH" ? "#b46522" : st ? "#266e52" : "";
+          var dotBg = (st === "HAID" || st === "NIFAS") ? "#9e2a2b" : st === "ISTIHADHAH" ? "#8a4d15" : st ? "#266e52" : "";
           cells += '<div class="' + cls + '">' + dd + (dotBg ? '<span class="cdot" style="background:' + dotBg + '"></span>' : "") + '</div>';
         }
         h += '<div class="app-minical">' + cells + '</div>';
-        h += '<div class="app-legend"><span><i style="background:#9e2a2b"></i>Haid</span><span><i style="background:#b46522"></i>Istihadhah</span><span><i style="background:#266e52"></i>Suci</span></div>';
+        h += '<div class="app-legend"><span><i style="background:#9e2a2b"></i>Haid</span><span><i style="background:#8a4d15"></i>Istihadhah</span><span><i style="background:#266e52"></i>Suci</span></div>';
         var last = periods[periods.length - 1];
         if (last){
           var longDate = "";
