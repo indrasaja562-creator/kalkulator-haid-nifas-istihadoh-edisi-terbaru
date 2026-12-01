@@ -44,11 +44,11 @@ body.app-theme{
   /* Krem / permukaan */
   --bg:#faf7f2; --surface:#ffffff; --card:#fcf9f5; --surface2:#f0ece6;
   --line:#ebe5dc; --outline:#d3ccc3; --track:#e6efea;
-  --ink:#1e211f; --muted:#535a55; --muted-2:#7a807b; --muted-3:#8a908a;
+  --ink:#1e211f; --muted:#535a55; --muted-2:#7a807b; --muted-3:#535a55;
   /* Status fiqih */
   --st-haid:#9e2a2b; --st-haid-bg:#f9ecee; --st-haid-soft:#fadbd8; --st-haid-text:#7a1a14;
   --st-nifas:#882944; --st-nifas-bg:#f7ebf0;
-  --st-istihadhah:#b46522; --st-istihadhah-bg:#faf0e6;
+  --st-istihadhah:#8a4d15; --st-istihadhah-bg:#faf0e6;
   --st-suci:#266e52; --st-suci-bg:#e8f4ee; --st-suci-soft:#d9ede3;
   --st-dekat-bg:#fbefd0; --st-dekat-text:#5c4300;
   --danger:#9e2a2b; --danger-bright:#d35400;
@@ -313,7 +313,7 @@ body.app-theme .warnbox{
 
 /* ---------- 10. Kartu hasil (CalculatorScreen.kt, langkah Hasil) ---------- */
 .app-resultdate{font-size:14px;color:var(--muted);margin:4px 0}
-.app-mazhab{font-size:16px;font-weight:700;color:var(--gold);margin:6px 0 18px}
+.app-mazhab{font-size:16px;font-weight:700;color:#5c4300;margin:6px 0 18px}
 .app-resulthead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .app-resulthead h2{font-size:20px;font-weight:700;margin:0}
 .app-resulthead a{font-size:15px;font-weight:600;color:var(--emerald);text-decoration:none;white-space:nowrap}
@@ -470,21 +470,7 @@ body.app-theme #panduanSearch,body.app-theme input[type="search"]{border-radius:
 .app-refcard b{color:var(--emerald-deep)}
 .app-refcard .arabic{font-size:18px;margin:6px 0}
 
-/* ---------- 16. Hero / splash (pengganti hero web) ---------- */
-body.app-theme .hero{
-  background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--gold);
-  border-radius:var(--r-l); padding:20px; margin:20px 0 0; box-shadow:none;
-}
-body.app-theme .hero-tag{font-family:var(--font);font-size:24px;font-weight:600;line-height:1.25;color:var(--emerald-deep)}
-body.app-theme .hero-cta{background:var(--emerald-deep);border-bottom:3px solid var(--gold);border-radius:var(--r-xl);font-family:var(--font)}
-body.app-theme .hero-cta:hover{background:var(--emerald)}
-
-/* Ilustrasi splash muslimah (img-muslimah-splash.jpg) untuk hero */
-.app-splashimg{width:100%;border-radius:var(--r-l);display:block;object-fit:cover;aspect-ratio:3/4;max-height:420px}
-
 /* ---------- 17. Penutup & footer ---------- */
-body.app-theme .closing{background:var(--surface2);border-top:1px solid var(--line)}
-body.app-theme .closing-in{max-width:480px;margin:0 auto;padding:28px var(--sp-xl)}
 body.app-theme .site-footer{background:var(--surface);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 body.app-theme .site-footer a{color:var(--emerald)}
 
@@ -539,3 +525,41 @@ body.app-theme .app-chiprow{flex-wrap:nowrap}
 /* Meta kartu panduan: sumber dipotong elipsis, bukan membungkus kolom */
 .app-guidecard .app-guidemeta{flex-wrap:nowrap}
 .app-guidecard .app-guidemeta span:last-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- 20. Layar bertahap Kalkulator (1 Des 2026) ---------- */
+.calc-screen{margin-top:0}
+.calc-backrow{display:flex;align-items:center;gap:12px;margin:20px 0 4px}
+.calc-back{width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);flex:none;padding:0}
+.calc-back svg{width:20px;height:20px;display:block}
+.calc-backtitle{font-size:18px;font-weight:700;margin:0;line-height:1.3}
+body.app-theme .calc-screen .card{margin-top:12px}
+.calc-cardtitle{font-size:16px;font-weight:700;margin:0 0 4px}
+.calc-cardlabel{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 8px}
+.calc-cardsub{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.calc-note{font-size:13px;color:var(--muted);line-height:1.55;margin:12px 2px 0}
+.calc-infobar{font-size:13px;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:10px 12px;margin:12px 0 0;color:var(--ink)}
+.opt-row{display:flex;gap:8px}
+.opt-row .opt-chip{flex:1}
+.opt-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);font-family:var(--font);font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:center;line-height:1.3}
+.opt-chip.sel{background:var(--emerald-container);border-color:var(--emerald);color:var(--emerald-deep)}
+.mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mem-opt{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;min-height:64px;cursor:pointer;font-family:var(--font);color:var(--ink)}
+.mem-opt b{font-size:14px;font-weight:700}
+.mem-opt span{font-size:12px;color:var(--muted);line-height:1.35}
+.mem-opt.sel{background:var(--emerald-container);border-color:var(--emerald)}
+.mem-opt.sel b{color:var(--emerald-deep)}
+.mem-opt.sel span{color:var(--emerald-deep)}
+.stepper-ctl{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:8px 8px 8px 12px;margin-top:12px}
+.stepper-lbl{font-size:13px;font-weight:600;color:var(--muted)}
+.stepper-val{font-size:15px;font-weight:700;color:var(--ink);margin-top:2px}
+.stepper-btns{display:flex;align-items:center;gap:6px}
+.step-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:20px;line-height:1;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-family:var(--font)}
+.onset-box{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;margin-top:12px}
+.onset-box .stepper-ctl{margin-top:8px;background:var(--surface)}
+.reset-btn{width:100%;margin-top:16px;border-color:rgba(158,42,43,.5);color:#9e2a2b;min-height:48px}
+.calc-tlhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.phase-timeline{display:flex;gap:2px;min-height:34px;border-radius:var(--r-s);overflow:hidden;margin:8px 0 4px}
+.phase-timeline .seg{height:34px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700}
+.phase-timeline .seg.gap{background:#e8f4ee;color:#266e52}
+.ashar-q{font-size:16px;font-weight:700;color:var(--emerald);margin:12px 0 6px}
+.ashar-unanswered{font-size:13px;font-weight:600;color:#9e2a2b;margin:0 0 10px}
