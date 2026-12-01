@@ -35,7 +35,7 @@
         --rose:#b86b77; --rose-soft:#f7e9ec; --gold-soft:#f9f3e5;
         --st-haid:#9e2a2b; --st-nifas:#882944; --st-istihadhah:#8a4d15; --st-suci:#266e52;
         --st-ihtiyath:#38618c; --st-fasad:#66707a;
-        --radius:14px;
+        --radius:16px;
         --serif:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
         --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
         --gutter:20px;
@@ -48,7 +48,7 @@
 
       /* ===== 1. PEMBUKA: judul besar bergaya serif ===== */
       header.top{padding:32px 0 22px;background:none;color:var(--ink);border:0;box-shadow:none;border-radius:0}
-      header.top::before{content:"";display:block;width:56px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:18px}
+      header.top::before{content:"";display:block;width:56px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:20px}
       header.top h1{font-family:var(--serif);font-weight:500;font-size:clamp(42px,12.5vw,76px);line-height:1;letter-spacing:-.025em;margin:0 0 16px;color:var(--accent-strong);max-width:12ch}
       header.top p{margin:0;color:var(--muted);max-width:58ch;font-size:16px;line-height:1.7}
       .badge-mazhab{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--accent-strong);background:var(--accent-soft);border:1px solid rgba(19,78,63,.25);padding:8px 14px;border-radius:999px;line-height:1.4}
@@ -67,14 +67,14 @@
       /* ===== 2. ALAT: formulir & hasil ===== */
       .layout>div{min-width:0}
       .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:0 1px 2px rgba(13,61,50,.05),0 10px 28px rgba(13,61,50,.06)}
-      .card + .card{margin-top:28px}
+      .card + .card{margin-top:20px}
       #resultCard{border-top:3px solid var(--gold)}
       .card h2{font-family:var(--serif);font-size:clamp(26px,7vw,32px);font-weight:500;letter-spacing:-.015em;margin:0 0 10px;line-height:1.1;color:var(--accent-strong)}
       .card .sub{color:var(--muted);font-size:15.5px;margin:0 0 22px;line-height:1.65}
       fieldset{border:0;margin:0 0 30px;padding:0;min-width:0}
       fieldset:last-child{margin-bottom:0}
       legend{font-weight:700;font-size:16px;padding:0;margin-bottom:12px;color:var(--accent-strong)}
-      label.f{display:block;font-size:14.5px;font-weight:600;margin:16px 0 6px}
+      label.f{display:block;font-size:14.5px;font-weight:600;margin:16px 0 8px}
       label.f:first-of-type{margin-top:0}
       .hint{font-size:13.5px;color:var(--muted);font-weight:400;line-height:1.6}
       input[type="datetime-local"],input[type="number"],input[type="text"],input[type="time"],select{
@@ -95,76 +95,80 @@
         :root{--gutter:32px}
         .card{padding:32px 30px}
       }
-      .phase{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--card2)}
+      .phase{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;background:var(--card2)}
       .phase-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-      .phase-head b{font-size:14.5px}
+      .phase-head b{font-size:15px}
       .btn{font:inherit;font-weight:700;font-size:16px;border-radius:12px;border:1px solid var(--outline);background:var(--surface);color:var(--ink);padding:12px 18px;min-height:50px;cursor:pointer}
       .btn:hover{border-color:var(--accent);background:var(--accent-soft)}
       .btn.small{padding:10px 14px;font-size:15px;min-height:46px}
       .btn.danger{color:var(--danger)}
       .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;width:100%;padding:14px;font-size:17px;min-height:56px;margin-top:8px;border-bottom:3px solid var(--gold)}
       .btn.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
-      .check{display:flex;gap:12px;align-items:flex-start;margin:14px 0;font-size:15.5px;font-weight:500;cursor:pointer;line-height:1.5}
+      .check{display:flex;gap:12px;align-items:flex-start;margin:16px 0;font-size:15.5px;font-weight:500;cursor:pointer;line-height:1.5}
       .check input{width:22px;height:22px;margin-top:1px;accent-color:var(--accent);flex:none}
-      .swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-      .err{display:none;background:#f9ecee;border:1px solid #e8a598;color:#9e2a2b;border-radius:12px;padding:14px 16px;font-size:15px;margin-top:14px}
+      .swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+      .err{display:none;background:#f9ecee;border:1px solid #e8a598;color:#9e2a2b;border-radius:12px;padding:16px;font-size:15px;margin-top:16px}
       .err.show{display:block}
 
       /* ===== hasil ===== */
       .result-head h2{font-family:var(--serif);font-size:clamp(26px,7vw,32px);font-weight:500;letter-spacing:-.015em;margin:0 0 8px;line-height:1.1;color:var(--accent-strong)}
-      .cat-chip{display:inline-block;font-weight:700;font-size:14px;background:var(--accent-soft);color:var(--accent-strong);border-radius:999px;padding:6px 14px;margin-bottom:10px}
+      .cat-chip{display:inline-block;font-weight:700;font-size:14px;background:var(--accent-soft);color:var(--accent-strong);border-radius:999px;padding:8px 16px;margin-bottom:12px}
       .detect{color:var(--muted);font-size:15px;margin:8px 0 0}
-      .tamyiz-box{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;background:var(--card2)}
+      .tamyiz-box{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px;background:var(--card2)}
       .tamyiz-box b{display:block;margin-bottom:4px}
       .ok{color:var(--st-suci);font-weight:700}.no{color:var(--danger);font-weight:700}
       h3.sec{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.01em;margin:36px 0 10px;line-height:1.15;color:var(--accent-strong);padding-top:18px;border-top:1px solid var(--line)}
       h3.sec:first-of-type{margin-top:20px}
-      .segitem{display:flex;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+      .segitem{display:flex;gap:12px;padding:16px 0;border-bottom:1px dashed var(--line)}
       .segitem:last-child{border-bottom:0}
-      .dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:6px}
+      .dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:8px}
       .segitem .t{font-weight:700;font-size:16px}
       .segitem .r{font-size:14px;color:var(--muted)}
       .segitem .d{font-size:15px;margin-top:3px}
-      .st{font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+      .st{font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:3px 8px;border-radius:999px;color:#fff;white-space:nowrap}
       .st-HAID{background:var(--st-haid)}.st-NIFAS{background:var(--st-nifas)}.st-ISTIHADHAH{background:var(--st-istihadhah)}
       .st-SUCI{background:var(--st-suci)}.st-IHTIYATH{background:var(--st-ihtiyath)}.st-FASAD{background:var(--st-fasad)}
       .st-BUKAN{background:var(--st-fasad)}
-      .kv{font-size:15.5px}
-      .kv p{margin:0 0 14px}
+      .kv{font-size:16px}
+      .kv p{margin:0 0 16px}
       .kv p:last-child{margin-bottom:0}
       .kv .lbl{font-weight:700;display:block;font-size:14px;color:var(--accent-strong);margin-bottom:3px}
-      ul.qadha{margin:6px 0 0;padding-left:22px}
-      ul.qadha li{margin-bottom:6px}
-      .period{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--card2)}
+      ul.qadha{margin:8px 0 0;padding-left:20px}
+      ul.qadha li{margin-bottom:8px}
+      .period{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--card2)}
       .period .ph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
       .period .pr{font-size:14px;color:var(--muted);margin-top:4px}
-      .period .rs{font-size:15px;margin-top:6px}
-      .need{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--line);background:var(--surface2)}
+      .period .rs{font-size:15px;margin-top:8px}
+      .need{font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px;border:1px solid var(--line);background:var(--surface2)}
       .need.yes{border-color:var(--danger);color:var(--danger)}
-      .ref{border-bottom:1px dashed var(--line);padding:14px 0}
+      .ref{border-bottom:1px dashed var(--line);padding:16px 0}
       .ref:last-child{border-bottom:0}
       .ref .k{font-weight:700}
       .ref .p{color:var(--muted);font-size:14px}
       .arab{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",Georgia,serif;font-size:21px;direction:rtl;text-align:right;line-height:2;margin:8px 0}
-      .guide{white-space:pre-line;font-size:15px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;line-height:1.65}
+      .guide{white-space:pre-line;font-size:15px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px;line-height:1.65}
       .warnbox{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.6}
-      .phase-list{font-size:14.5px;color:var(--muted);margin:0;padding-left:20px}
+      .phase-list{font-size:15px;color:var(--muted);margin:0;padding-left:20px}
       .phase-list li{margin-bottom:4px}
-      .empty-note{color:var(--muted);font-size:16px;text-align:center;padding:44px 14px;line-height:1.7}
+      .empty-note{color:var(--muted);font-size:16px;text-align:center;padding:40px 16px;line-height:1.7}
       .hidden{display:none !important}
-      .adv-toggle{width:100%;margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font-size:16px}
+      .adv-toggle{width:100%;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-size:16px}
       .adv-toggle .chev{font-size:18px;line-height:1;color:var(--accent-strong)}
-      #advBox{border:1px dashed var(--outline);border-radius:12px;padding:18px 16px;margin-top:14px}
+      #advBox{border:1px dashed var(--outline);border-radius:12px;padding:16px;margin-top:16px}
       #advBox fieldset:last-of-type{margin-bottom:8px}
 
       /* ===== kalender ===== */
       #viewCal{margin-top:36px}
-      .cal-nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+      .cal-nav{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
       .cal-nav .btn{flex:1;padding:12px 8px;font-size:15px}
-      .cal-month{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:-.01em;margin:22px 0 12px;text-align:center;line-height:1.1;color:var(--accent-strong)}
+      .cal-month{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:-.01em;margin:20px 0 12px;text-align:center;line-height:1.1;color:var(--accent-strong)}
       .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
       .cal-dow{text-align:center;font-size:13px;font-weight:700;color:var(--muted);padding:8px 0}
-      .cal-cell{aspect-ratio:1;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;min-height:44px}
+      /* S2 + overflow Kalender: aspect-ratio:1 + min-height:52px memaksa sel
+         selebar 52px, padahal 7 kolom + gap hanya muat 308px — kolom ke-7
+         meluber 51px ke luar viewport (scrollWidth 441 di 390px). Tanpa
+         aspect-ratio, sel mengikuti lebar trek grid (39px) x tinggi 52px. */
+      .cal-cell{border-radius:12px;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;min-height:44px}
       .cal-cell.out{opacity:.35}
       .cal-cell.today{border-color:var(--accent);border-width:2px}
       .cal-cell.sel{outline:3px solid var(--gold);outline-offset:1px}
@@ -173,69 +177,79 @@
       .cal-cell.pred{background:rgba(158,42,43,.12);border-color:rgba(158,42,43,.4);color:#9e2a2b}
       .cal-cell.psuci{background:rgba(38,110,82,.10);border-color:rgba(38,110,82,.35);color:#266e52}
       .cal-dot{width:6px;height:6px;border-radius:50%;display:block}
-      .cal-pred{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card2);margin:16px 0}
-      .cal-pred p{margin:6px 0 0}
-      .cal-ep{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--card2)}
+      .cal-pred{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card2);margin:16px 0}
+      .cal-pred p{margin:8px 0 0}
+      .cal-ep{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--card2)}
       .cal-ep.sel{border-color:var(--gold);border-width:2px}
-      .cal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+      .cal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
       .cal-actions .btn{flex:1}
-      .voice-box{margin-top:16px;border:1px dashed var(--outline);border-radius:12px;padding:14px 16px;background:var(--card2)}
+      .voice-box{margin-top:16px;border:1px dashed var(--outline);border-radius:12px;padding:16px;background:var(--card2)}
       .voice-box .btn{margin-bottom:8px}
       .voice-confirm{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
       .voice-confirm p{margin:0 0 8px}
       .cal-legend{margin-top:16px}
 
-.qchips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .qchip{padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .qchip.on{background:var(--accent);color:#fff;border-color:var(--gold)}
 .qsum .lbl{font-size:13px;font-weight:700;color:var(--muted)}
 .qsum .bignum{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--danger)}
 .qsum .bignum span{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--muted)}
-.qstats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.qstats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700}
 .pill.red{background:#f9ecee;color:var(--danger)}
 .pill.green{background:#e8f4ee;color:var(--accent)}
 .pill.plain{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
-.qitem{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:10px}
+.qitem{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);margin-bottom:12px}
 .qitem.done{background:var(--card2)}
 .qcheck{width:30px;height:30px;min-width:30px;border-radius:50%;border:1.5px solid var(--outline);background:transparent;color:#fff;font-size:16px;cursor:pointer}
 .qcheck.done{background:var(--accent);border-color:var(--accent)}
+/* S1 (audit sisa) — tombol centang qadha/riwayat: visual tetap lingkaran
+   30px (::before), area sentuh 44px. span.qcheck (ikon ringkasan qadha,
+   bukan tombol) tidak berubah. */
+button.qcheck{width:44px;height:44px;min-width:44px;border:0;background:transparent;padding:0;position:relative;display:inline-flex;align-items:center;justify-content:center}
+button.qcheck::before{content:"";position:absolute;top:7px;left:7px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--outline);background:transparent}
+button.qcheck.done{background:transparent}
+button.qcheck.done::before{background:var(--accent);border-color:var(--accent)}
+button.qcheck:active{transform:scale(.92)}
 .qmain{flex:1;min-width:0}
 .qrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .qrow .strike{text-decoration:line-through;color:var(--muted)}
-.qbadge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+.qbadge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
 .qbadge.todo{background:#f9ecee;color:var(--danger)}
 .qbadge.done{background:#e8f4ee;color:var(--accent)}
 .qsub{font-size:13px;color:var(--muted);margin-top:3px}
-.qdel{border:0;background:transparent;color:var(--danger);font-size:16px;cursor:pointer;padding:4px}
+.qdel{border:0;background:transparent;color:var(--danger);font-size:16px;cursor:pointer;min-width:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.qdel:active{background:rgba(158,42,43,.08);border-radius:12px}
 .card-inner.empty{text-align:center;padding:20px 8px;color:var(--muted)}
-.gcard{display:flex;gap:14px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:12px;cursor:pointer}
-.gnum{width:46px;height:46px;min-width:46px;border-radius:10px;background:var(--gold-soft);border:1px solid var(--gold);color:var(--accent-strong);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.gcard{display:flex;gap:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);margin-bottom:12px;cursor:pointer}
+.gcard:active{transform:scale(.99)}
+.gnum{width:46px;height:46px;min-width:46px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold);color:var(--accent-strong);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
 .gnum.sm{width:34px;height:34px;min-width:34px;font-size:13px}
 .gmain{flex:1;min-width:0}
-.gmain p{margin:4px 0 8px;color:var(--muted);font-size:13px;line-height:1.55}
+.gmain p{margin:8px 0;color:var(--muted);font-size:13px;line-height:1.55}
 .grow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .gdot{color:var(--muted)}
 .gsrc{font-size:12px;color:var(--muted)}
 .garrow{font-size:18px;color:var(--accent);padding-top:4px}
-.gdetail{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:12px}
+.gdetail{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);margin-bottom:12px}
 .gdetail p{margin:8px 0;line-height:1.65}
 .gdetail .muted{color:var(--muted);font-size:13px}
 .gdetail hr{border:0;border-top:1px solid var(--line);margin:12px 0}
-.lawbox{background:#f9ecee;border:1px solid #e8a598;border-radius:10px;padding:11px 13px;margin-top:10px}
-.consbox{background:#e8f4ee;border:1px solid var(--accent);border-radius:10px;padding:11px 13px;margin-top:10px}
+.lawbox{background:#f9ecee;border:1px solid #e8a598;border-radius:12px;padding:12px;margin-top:12px}
+.consbox{background:#e8f4ee;border:1px solid var(--accent);border-radius:12px;padding:12px;margin-top:12px}
 .lawbox .lbl,.consbox .lbl{font-size:11px;font-weight:700;letter-spacing:.06em}
 .lawbox .lbl{color:var(--danger)}
 .consbox .lbl{color:var(--accent)}
 .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
-.arabbox{background:var(--card2);border:1px solid var(--gold);border-radius:10px;padding:13px;margin:10px 0}
+.arabbox{background:var(--card2);border:1px solid var(--gold);border-radius:12px;padding:12px;margin:12px 0}
 .arabbox .arab{font-size:21px;line-height:2;text-align:right}
 .lnum{width:30px;height:30px;min-width:30px;border-radius:50%;background:#f9ecee;color:var(--danger);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
 .lnum.ok{background:#e8f4ee;color:var(--accent)}
-.exbox{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.65;color:var(--muted)}
-.qinput{width:100%;padding:11px 13px;border:1px solid var(--outline);border-radius:10px;font:inherit;background:var(--surface);color:var(--ink);box-sizing:border-box}
+.exbox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.65;color:var(--muted)}
+.qinput{width:100%;padding:12px;border:1px solid var(--outline);border-radius:12px;font:inherit;background:var(--surface);color:var(--ink);box-sizing:border-box}
 .linklike{border:0;background:transparent;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:0}
-.site-footer{max-width:1120px;margin:48px auto 0;padding:24px var(--gutter) 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;font-size:15px}
+.site-footer{max-width:1120px;margin:48px auto 0;padding:20px var(--gutter) 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;font-size:15px}
 .site-footer a{color:var(--accent);font-weight:700;text-decoration:none}
 .site-footer a:hover{text-decoration:underline}
 .site-footer span{color:var(--muted)}
@@ -272,7 +286,7 @@
       <!-- ============ LAYAR 1 — Pilih Jenis Kasus (hub, seperti aplikasi) ============ -->
       <section class="calc-screen" id="calcScreenHub" aria-label="Pilih jenis kasus">
       <div class="app-greet" id="greetingCard">
-        <div class="app-avatar"><img id="hubAvatarImg" src="assets/avatar/avatar-arabesque-star.jpg" alt="Foto profil" /></div>
+        <div class="app-avatar"><img id="hubAvatarImg" src="assets/logo-aplikasi.png" alt="Logo aplikasi" /></div>
         <div style="flex:1;min-width:0">
           <div class="app-name"><b id="hubGreeting">Assalamu'alaikum, Muslimah</b></div>
           <p class="app-hello" id="hubBio" style="margin:4px 0 0">Menjaga Kesucian &amp; Ibadah Sesuai Mazhab Syafi'i</p>
@@ -431,7 +445,7 @@
           <span>Data lanjutan — jeda naqa', takmilah, siklus &amp; golongan</span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
-        <p class="hint" style="margin:6px 0 0">Untuk kebanyakan kasus, langkah pokok di atas sudah cukup. Buka bagian ini hanya bila kasusnya memerlukan — misalnya darahnya terputus-putus dalam satu masa, atau ingin rincian qadha shalat di awal/akhir darah.</p>
+        <p class="hint" style="margin:8px 0 0">Untuk kebanyakan kasus, langkah pokok di atas sudah cukup. Buka bagian ini hanya bila kasusnya memerlukan — misalnya darahnya terputus-putus dalam satu masa, atau ingin rincian qadha shalat di awal/akhir darah.</p>
         <div id="advBox" class="hidden">
           <fieldset>
             <legend>Jeda berhenti darah (naqa') manual</legend>
@@ -521,7 +535,7 @@
           <h3 class="calc-cardtitle">Daftar Fase Darah</h3>
           <div id="phases"></div>
           <p class="hint" style="margin-top:8px">Satu fase = satu rentang darah dengan warna yang sama. Bila darah berhenti lalu keluar lagi, buat fase terpisah — jeda bersih di antaranya terdeteksi otomatis. Warna menentukan kekuatan: Hitam (5) &gt; Merah (4) &gt; Coklat (3) &gt; Kuning (2) &gt; Keruh (1). Darah kuat (qawi) = skor ≥ 4.</p>
-          <div class="warnbox hidden" id="smartHint" style="margin-top:10px"></div>
+          <div class="warnbox hidden" id="smartHint" style="margin-top:12px"></div>
         </div>
         <button type="button" class="btn primary" id="addPhaseBtn">+ Tambah Fase Darah</button>
         <div class="card hidden" id="phaseDraft">
@@ -539,7 +553,7 @@
             <div><label class="f" for="draftEnd">Selesai / Berhenti</label><input type="datetime-local" id="draftEnd" /></div>
           </div>
           <div class="err" id="phaseDraftErr" role="alert"></div>
-          <div style="display:flex;gap:10px;margin-top:12px">
+          <div style="display:flex;gap:12px;margin-top:12px">
             <button type="button" class="btn primary" id="draftAddBtn" style="flex:1;margin-top:0">Tambah fase ini</button>
             <button type="button" class="btn" id="draftCancelBtn" style="flex:1">Batal</button>
           </div>
@@ -636,7 +650,7 @@
           <div id="qadhaSummary"></div>
           <div class="qchips app-chiprow" id="qadhaChips"></div>
           <button type="button" class="app-fab" id="qadhaAddBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5v13M5.5 12h13"/></svg>Catat Qadha Baru</button>
-          <div id="qadhaAddForm" class="hidden" style="margin-top:14px">
+          <div id="qadhaAddForm" class="hidden" style="margin-top:16px">
             <h3>Catat Tanggungan Qadha</h3>
             <p class="sub">Masukkan waktu shalat dan tanggal terlewat</p>
             <label class="f" for="qadhaPrayer">Pilih Waktu Shalat:</label>
@@ -652,7 +666,7 @@
               <button type="button" class="btn" id="qadhaCancel">Batal</button>
             </div>
           </div>
-          <div class="card-inner" id="remQadhaCard" style="margin-top:14px">
+          <div class="card-inner" id="remQadhaCard" style="margin-top:16px">
             <div style="display:flex;align-items:center;gap:12px">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#134e3f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 3a5.5 5.5 0 0 0-5.5 5.5c0 3.6-1 5-1.8 6h14.6c-.8-1-1.8-2.4-1.8-6A5.5 5.5 0 0 0 12 3z"/><path d="M9.8 18.5a2.2 2.2 0 0 0 4.4 0"/></svg>
               <div style="flex:1;min-width:0">
@@ -666,15 +680,15 @@
               <div><label class="f">&nbsp;</label><button type="button" class="btn" id="remQadhaTestBtn">Uji pengingat</button></div>
             </div>
           </div>
-          <div id="qadhaList" style="margin-top:14px"></div>
+          <div id="qadhaList" style="margin-top:16px"></div>
         </div>
       </div>
       <div id="viewRiwayat" class="hidden">
         <div class="card app-profilecard" id="profileCard">
           <h2>Profil Saya</h2>
-          <p class="sub">Nama, foto, dan kebiasaan (adat) haid, suci, dan nifas Anda. Adat dipakai sebagai bawaan kalkulator dan kalender bila belum ada adat dari data.</p>
+          <p class="sub">Nama dan kebiasaan (adat) haid, suci, dan nifas Anda. Adat dipakai sebagai bawaan kalkulator dan kalender bila belum ada adat dari data.</p>
           <div class="app-profilerow">
-            <div class="app-profileavatar"><img id="profileAvatarImg" src="assets/avatar/avatar-arabesque-star.jpg" alt="Foto profil" /></div>
+            <div class="app-profileavatar"><img id="profileAvatarImg" src="assets/logo-aplikasi.png" alt="Logo aplikasi" /></div>
             <div style="flex:1;min-width:0">
               <div class="app-profilename" id="profileNameText">Muslimah</div>
               <div class="app-profilebio" id="profileBioText">Menjaga Kesucian &amp; Ibadah Sesuai Mazhab Syafi'i</div>
@@ -689,20 +703,12 @@
           <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
             <button type="button" class="btn" id="profileTourBtn">Mulai Tur Panduan</button>
           </div>
-          <div id="profileEditForm" class="hidden" style="margin-top:14px">
+          <div id="profileEditForm" class="hidden" style="margin-top:16px">
             <label class="f" for="profName">Nama Pengguna</label>
             <input type="text" id="profName" class="qinput" placeholder="Muslimah" maxlength="60" />
             <label class="f" for="profBio">Catatan / Bio</label>
             <input type="text" id="profBio" class="qinput" placeholder="Menjaga Kesucian &amp; Ibadah Sesuai Mazhab Syafi'i" maxlength="120" />
-            <p class="sub" style="margin:14px 0 6px">Foto profil</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-              <img id="profEditPreview" src="assets/avatar/avatar-arabesque-star.jpg" alt="Pratinjau foto profil" style="width:48px;height:48px;border-radius:50%;object-fit:cover" />
-              <button type="button" class="btn small" id="profUseAvatarBtn">Pilih Avatar</button>
-              <button type="button" class="btn small" id="profUsePhotoBtn">Foto dari Perangkat</button>
-              <input type="file" id="profPhotoFile" accept="image/*" class="hidden" />
-            </div>
-            <div id="profAvatarGrid" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
-            <p class="hint">Foto disimpan di perangkat ini saja (sebagai DataURL di penyimpanan lokal), tidak diunggah ke server mana pun. Maksimal 1,5 MB.</p>
+            <p class="sub" style="margin:16px 0 8px">Avatar memakai logo aplikasi.</p>
             <div class="row2">
               <div><label class="f" for="profAdatHaid">Kebiasaan durasi haid (hari)</label><input type="number" id="profAdatHaid" min="1" max="15" value="7" /></div>
               <div><label class="f" for="profAdatSuci">Kebiasaan masa suci (hari)</label><input type="number" id="profAdatSuci" min="15" max="60" value="23" /></div>
@@ -727,14 +733,14 @@
             <button type="button" class="btn" id="backupRestoreBtn">Pulihkan dari Berkas&hellip;</button>
             <input type="file" id="backupFileInput" accept="application/json,.json" class="hidden" />
           </div>
-          <p class="hint" id="backupStatus" style="margin-top:10px">Format cadangan: Kalkulator Fiqih Wanita v1.</p>
+          <p class="hint" id="backupStatus" style="margin-top:12px">Format cadangan: Kalkulator Fiqih Wanita v1.</p>
         </div>
         <div class="card">
           <h2>Riwayat Perhitungan</h2>
           <p class="sub">Setiap hasil perhitungan tersimpan otomatis di sini, jadi tidak hilang bila halaman ditutup atau dimuat ulang. Ketuk entri untuk melihat kembali detail hasilnya.</p>
           <div class="qchips app-chiprow" id="histChips"></div>
           <button type="button" class="btn small danger" id="histClearAll">Hapus Semua Riwayat</button>
-          <div id="histList" style="margin-top:14px"></div>
+          <div id="histList" style="margin-top:16px"></div>
         </div>
         <div class="card">
           <h2>Dashboard Siklus</h2>
@@ -768,7 +774,7 @@
          (hanya garis emas pada target). Pindah markup saja, JS tidak diubah. -->
     <div id="tourOverlay" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;align-items:flex-end;justify-content:center;padding:16px;box-sizing:border-box" role="dialog" aria-label="Tur panduan">
       <div class="card" style="width:100%;max-width:560px;margin:0">
-        <p class="sub" id="tourStepLabel" style="margin:0 0 6px">Langkah 1 dari 7</p>
+        <p class="sub" id="tourStepLabel" style="margin:0 0 8px">Langkah 1 dari 7</p>
         <h2 id="tourTitle" style="margin:0 0 8px">Tur Panduan</h2>
         <p class="sub" id="tourDesc"></p>
         <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -2356,7 +2362,7 @@ function phaseRow(startVal, endVal, color){
       '<span class="dot" style="background:' + COLORS[k].css + '"></span>' + COLORS[k].label + '</button>';
   }).join("");
   div.innerHTML =
-    '<div class="phase-head"><span style="display:flex;align-items:center;gap:10px"><span class="app-phasedrop"><svg viewBox="0 0 24 24"><path d="M12,2.5 C12,2.5 5.5,9.4 5.5,14 A6.5,6.5 0 0,0 18.5,14 C18.5,9.4 12,2.5 12,2.5 Z" fill="#D4AF37"/></svg></span><b>Fase darah</b></span><button type="button" class="btn small danger rm-phase">Hapus</button></div>' +
+    '<div class="phase-head"><span style="display:flex;align-items:center;gap:12px"><span class="app-phasedrop"><svg viewBox="0 0 24 24"><path d="M12,2.5 C12,2.5 5.5,9.4 5.5,14 A6.5,6.5 0 0,0 18.5,14 C18.5,9.4 12,2.5 12,2.5 Z" fill="#D4AF37"/></svg></span><b>Fase darah</b></span><button type="button" class="btn small danger rm-phase">Hapus</button></div>' +
     '<div class="row2"><div><label class="f">Mulai keluar</label><input type="datetime-local" class="p-start" value="' + startVal + '"></div>' +
     '<div><label class="f">Berhenti</label><input type="datetime-local" class="p-end" value="' + endVal + '"></div></div>' +
     '<label class="f">Warna darah (kekuatan)</label>' +
@@ -2515,7 +2521,7 @@ function resultSummaryHtml(r){
     '<div class="sub2">' + (isNifas ? "Nifas maksimal 60 hari" : "Haid maksimal 15 hari") + '</div></div></div>';
   h += '<div class="app-resulttitle">' + esc(resultShortTitle(r)) + '</div>';
   h += '<div style="text-align:center"><span class="app-statuschip">' + esc(r.category) + '</span></div>';
-  if (r.detection) h += '<p class="app-resultdesc" style="margin-top:14px">' + esc(r.detection) + '</p>';
+  if (r.detection) h += '<p class="app-resultdesc" style="margin-top:16px">' + esc(r.detection) + '</p>';
   h += '<button class="app-resultwhy" type="button" id="whyBtn">Kenapa begini?</button>';
   return h;
 }
@@ -4201,7 +4207,7 @@ function histRender(){
       (it.category ? '<div class="app-histsub">' + esc(it.category) + '</div>' : "") +
       '<div class="app-histstats"><div class="app-histstat">' + esc(durLabel) + ':<b>' + esc(histDurText(it.haidHours)) + '</b></div>' +
       '<div class="app-histstat">Jarak Siklus:<b class="gold">' + (it.cycleLengthDays > 0 ? it.cycleLengthDays + " Hari" : "—") + '</b></div></div>' +
-      '<div class="qsub" style="margin-top:10px">Disimpan ' + esc(histFmtDateTime(it.ts)) + (it.istihadhahHours > 0 ? " · Istihadhah: " + esc(histDurText(it.istihadhahHours)) : "") + '</div>' +
+      '<div class="qsub" style="margin-top:12px">Disimpan ' + esc(histFmtDateTime(it.ts)) + (it.istihadhahHours > 0 ? " · Istihadhah: " + esc(histDurText(it.istihadhahHours)) : "") + '</div>' +
       '<button type="button" class="qdel" data-act="del" aria-label="Hapus riwayat">✕</button></div>';
   }).join("");
   var j, el;
@@ -4553,7 +4559,7 @@ function histCompareRender(){
   var cmp = histComparePair(a, b);
   function barRow(label, it, bar){
     return '<div class="qsub">' + label + " · Haid: " + Math.floor((it.haidHours || 0) / 24) + " hari | Isti: " + Math.floor((it.istihadhahHours || 0) / 24) + " hari</div>" +
-      '<div style="background:#e8e0d5;height:10px;border-radius:5px;overflow:hidden;margin:2px 0 8px">' +
+      '<div style="background:#e8e0d5;height:10px;border-radius:8px;overflow:hidden;margin:2px 0 8px">' +
       '<div style="float:left;height:10px;width:' + Math.round(bar.haid * 100) + '%;background:var(--st-haid)"></div>' +
       '<div style="float:left;height:10px;width:' + Math.round(bar.isti * 100) + '%;background:var(--st-istihadhah)"></div></div>';
   }
@@ -4565,7 +4571,7 @@ function histCompareRender(){
   box.innerHTML =
     '<div class="row2"><div><label class="f">Siklus A</label>' + selHtml("histCmpA", histCmpA) + "</div>" +
     '<div><label class="f">Siklus B</label>' + selHtml("histCmpB", histCmpB) + "</div></div>" +
-    '<div class="qrow" style="margin-top:10px"><div style="flex:1"><span class="qsub">Siklus A</span><br/><b>' + esc(histDurTextShort(a.totalHours)) + '</b></div>' +
+    '<div class="qrow" style="margin-top:12px"><div style="flex:1"><span class="qsub">Siklus A</span><br/><b>' + esc(histDurTextShort(a.totalHours)) + '</b></div>' +
     '<span class="pill plain">' + esc(cmp.badge) + '</span>' +
     '<div style="flex:1;text-align:right"><span class="qsub">Siklus B</span><br/><b>' + esc(histDurTextShort(b.totalHours)) + "</b></div></div>" +
     '<div class="qsub">A: ' + esc(a.summary || "") + '</div>' +
@@ -4577,7 +4583,7 @@ function histCompareRender(){
       b.istihadhahHours > 0 ? histDurTextShort(b.istihadhahHours) : "0 Hari") +
     cmpRow("Jarak Antar Siklus", a.cycleLengthDays > 0 ? a.cycleLengthDays + " Hari" : "-",
       b.cycleLengthDays > 0 ? b.cycleLengthDays + " Hari" : "-") +
-    '<div class="warnbox" style="margin-top:10px">' + esc(cmp.note) + "</div>";
+    '<div class="warnbox" style="margin-top:12px">' + esc(cmp.note) + "</div>";
   var sa = $("histCmpA"), sb2 = $("histCmpB");
   if (sa) sa.addEventListener("change", function(){ histCmpA = sa.value; histCompareRender(); });
   if (sb2) sb2.addEventListener("change", function(){ histCmpB = sb2.value; histCompareRender(); });
@@ -4655,13 +4661,13 @@ function histDashboardRender(){
         (st.trend.dir === "naik" ? "Naik " + st.trend.deltaDays + " hari" : "Turun " + Math.abs(st.trend.deltaDays) + " hari")) +
       "</b></div>" +
     '<h3 class="sec">Tren Durasi Haid Terakhir</h3>' +
-    '<div style="display:flex;align-items:flex-end;gap:10px;height:130px">' +
+    '<div style="display:flex;align-items:flex-end;gap:12px;height:130px">' +
     st.chart.map(function(c){
       return '<div style="flex:1;text-align:center"><div class="qsub">' + c.days + " hari</div>" +
-        '<div style="height:' + Math.round(c.frac * 100) + 'px;background:var(--st-suci);border-radius:4px 4px 0 0"></div>' +
+        '<div style="height:' + Math.round(c.frac * 100) + 'px;background:var(--st-suci);border-radius:8px 8px 0 0"></div>' +
         '<div class="qsub">' + esc(c.short) + (c.isSample ? " (Contoh)" : "") + "</div></div>";
     }).join("") + "</div>";
-  if (hasSample) h += '<p style="margin-top:10px"><button type="button" class="btn small" id="histDashDrop">Hapus Contoh</button></p>';
+  if (hasSample) h += '<p style="margin-top:12px"><button type="button" class="btn small" id="histDashDrop">Hapus Contoh</button></p>';
   box.innerHTML = h;
   if (hasSample){
     var ds2 = $("histDashDrop");
@@ -4997,35 +5003,22 @@ function profClamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
 var PROF_STORE_KEY = "kfw_profile_v1";
 var PROF_NAME_DEFAULT = "Muslimah";
 var PROF_BIO_DEFAULT = "Menjaga Kesucian & Ibadah Sesuai Mazhab Syafi'i";
-/* 6 avatar template web (assets/avatar/) — dipetakan berurutan ke
-   6 nama template Android PRESET_AVATAR_TEMPLATES
-   (FiqihModels.kt:232-290): Aisyah, Khadijah, Fathimah, Maryam,
-   Zahra, Ruqayyah. Jangan buat avatar lain. */
-var PROF_AVATARS = [
-  { name: "Aisyah", file: "arabesque-star" },
-  { name: "Khadijah", file: "book-floral" },
-  { name: "Fathimah", file: "clean-modern-drop" },
-  { name: "Maryam", file: "geometric-crescent" },
-  { name: "Zahra", file: "lotus-cycle" },
-  { name: "Ruqayyah", file: "muslimah-profile" }
-];
-var PROF_PHOTO_MAX_CHARS = 2000000; /* ~1,5 MB berkas -> DataURL */
+/* Avatar selalu logo aplikasi (seperti ProfileScreen Android 1.1.7:
+   "Avatar memakai logo aplikasi."). Tidak ada pemilih template. */
 var profMemStore = null;
-/* Keadaan edit (form): */
-var profEditAvatar = 0;
-var profEditUsePhoto = false;
-var profEditPhoto = null;
 
 function profDefault(){
   return { version: 1, userName: PROF_NAME_DEFAULT, userBio: PROF_BIO_DEFAULT,
-    usePersonalPhoto: false, photoDataUrl: null, avatarTemplateIndex: 0,
+    usePersonalPhoto: false, photoDataUrl: null,
     usualHaidDays: 7, usualSuciDays: 23, usualNifasDays: 40,
     isMumayyizah: true, setupDone: false };
 }
 /* Bersihkan/normalisasi profil dari sumber mana pun (localStorage,
    impor cadangan, form) — mengikuti jepit saveFullProfile Android:
    nama kosong -> "Muslimah", bio kosong -> bio bawaan, haid 1-15,
-   suci 15-60, nifas 1-60, avatar 0-5. */
+   suci 15-60, nifas 1-60. Field foto lama (usePersonalPhoto /
+   photoDataUrl) dipertahankan apa adanya untuk kompatibilitas
+   cadangan, tapi tidak lagi dipakai untuk tampilan avatar. */
 function profClean(raw){
   var d = profDefault();
   if (!raw || typeof raw !== "object") return d;
@@ -5041,8 +5034,6 @@ function profClean(raw){
     : (typeof raw.photoUri === "string" ? raw.photoUri : null);
   p.photoDataUrl = (photo && photo.indexOf("data:image/") === 0) ? photo : null;
   if (p.usePersonalPhoto && !p.photoDataUrl) p.usePersonalPhoto = false;
-  var av = parseInt(raw.avatarTemplateIndex, 10);
-  p.avatarTemplateIndex = isNaN(av) ? 0 : profClamp(av, 0, PROF_AVATARS.length - 1);
   var h = parseInt(raw.usualHaidDays, 10);
   p.usualHaidDays = isNaN(h) ? 7 : profClamp(h, 1, 15);
   var sc = parseInt(raw.usualSuciDays, 10);
@@ -5068,10 +5059,11 @@ function profSave(p){
   try{ if (typeof localStorage !== "undefined") localStorage.setItem(PROF_STORE_KEY, JSON.stringify(profMemStore)); }catch(e){}
   return profMemStore;
 }
+/* Avatar selalu logo aplikasi (seperti ProfileScreen Android 1.1.7).
+   Data foto lama di profil (bila ada) tetap tersimpan untuk
+   kompatibilitas cadangan, tapi tidak ditampilkan. */
 function profAvatarSrc(p){
-  if (p.usePersonalPhoto && p.photoDataUrl) return p.photoDataUrl;
-  var av = PROF_AVATARS[profClamp(p.avatarTemplateIndex || 0, 0, PROF_AVATARS.length - 1)];
-  return "assets/avatar/avatar-" + av.file + ".jpg";
+  return "assets/logo-aplikasi.png";
 }
 function profGreeting(p){
   return "Assalamu'alaikum, " + (p.userName || PROF_NAME_DEFAULT);
@@ -5118,29 +5110,8 @@ function profRender(){
   if (asu) asu.textContent = p.usualSuciDays + " Hari";
   if (an) an.textContent = p.usualNifasDays + " Hari";
 }
-function profAvatarGridRender(){
-  var grid = $("profAvatarGrid");
-  if (!grid) return;
-  var h = "";
-  PROF_AVATARS.forEach(function(av, i){
-    var sel = (!profEditUsePhoto && profEditAvatar === i);
-    h += '<button type="button" data-idx="' + i + '" title="' + esc(av.name) + '"' +
-      ' style="border:' + (sel ? "3px solid var(--gold)" : "1px solid var(--line)") +
-      ';border-radius:12px;padding:4px;background:var(--surface);cursor:pointer">' +
-      '<img src="assets/avatar/avatar-' + av.file + '.jpg" alt="Avatar ' + esc(av.name) + '"' +
-      ' style="width:56px;height:56px;border-radius:50%;object-fit:cover;display:block" />' +
-      '<span style="font-size:12px">' + esc(av.name) + "</span></button>";
-  });
-  grid.innerHTML = h;
-  var pv = $("profEditPreview");
-  if (pv) pv.src = (profEditUsePhoto && profEditPhoto) ? profEditPhoto
-    : "assets/avatar/avatar-" + PROF_AVATARS[profClamp(profEditAvatar, 0, PROF_AVATARS.length - 1)].file + ".jpg";
-}
 function profEditOpen(){
   var p = profLoad();
-  profEditAvatar = p.avatarTemplateIndex;
-  profEditUsePhoto = p.usePersonalPhoto;
-  profEditPhoto = p.photoDataUrl;
   var n = $("profName"), b = $("profBio"),
       h = $("profAdatHaid"), s = $("profAdatSuci"), nf = $("profAdatNifas");
   if (n) n.value = p.userName;
@@ -5148,23 +5119,12 @@ function profEditOpen(){
   if (h) h.value = p.usualHaidDays;
   if (s) s.value = p.usualSuciDays;
   if (nf) nf.value = p.usualNifasDays;
-  profAvatarGridRender();
   var f = $("profileEditForm");
   if (f) f.classList.remove("hidden");
 }
 function profEditClose(){
   var f = $("profileEditForm");
   if (f) f.classList.add("hidden");
-}
-/* Terima DataURL foto (dari FileReader). Mengembalikan true bila
-   diterima, false bila bukan gambar / terlalu besar. */
-function profSetPhotoDataUrl(dataUrl){
-  if (typeof dataUrl !== "string" || dataUrl.indexOf("data:image/") !== 0) return false;
-  if (dataUrl.length > PROF_PHOTO_MAX_CHARS) return false;
-  profEditPhoto = dataUrl;
-  profEditUsePhoto = true;
-  profAvatarGridRender();
-  return true;
 }
 function profSaveFromForm(){
   var p = profLoad();
@@ -5174,9 +5134,8 @@ function profSaveFromForm(){
   var next = profClean({
     userName: n ? n.value : p.userName,
     userBio: b ? b.value : p.userBio,
-    usePersonalPhoto: profEditUsePhoto,
-    photoDataUrl: profEditUsePhoto ? profEditPhoto : null,
-    avatarTemplateIndex: profEditAvatar,
+    usePersonalPhoto: p.usePersonalPhoto,
+    photoDataUrl: p.photoDataUrl,
     usualHaidDays: h ? parseInt(h.value, 10) : p.usualHaidDays,
     usualSuciDays: s ? parseInt(s.value, 10) : p.usualSuciDays,
     usualNifasDays: nf ? parseInt(nf.value, 10) : p.usualNifasDays,
@@ -5735,7 +5694,7 @@ function remRenderItems(items, isTest){
   if (!remLastItems.length){ box.innerHTML = ""; return; }
   var h = "";
   remLastItems.forEach(function(it, i){
-    h += '<div class="warnbox" style="margin-bottom:10px"><b>' + esc(it.title) + '</b><br/>' + esc(it.body);
+    h += '<div class="warnbox" style="margin-bottom:12px"><b>' + esc(it.title) + '</b><br/>' + esc(it.body);
     h += '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">';
     if (it.ics) h += '<button type="button" class="btn small" data-rem-ics="' + i + '">Tambah ke Kalender (.ics)</button>';
     if (it.view) h += '<button type="button" class="btn small" data-rem-view="' + esc(it.view) + '">Buka ' + (it.view === "qadha" ? "Qadha" : "Kalender") + '</button>';
@@ -5879,32 +5838,6 @@ function remInit(){
   if (pc) pc.addEventListener("click", function(){ profEditClose(); });
   var pt = $("profileTourBtn");
   if (pt) pt.addEventListener("click", function(){ tourReplay(); });
-  var ua = $("profUseAvatarBtn");
-  if (ua) ua.addEventListener("click", function(){ profEditUsePhoto = false; profAvatarGridRender(); });
-  var up = $("profUsePhotoBtn");
-  if (up) up.addEventListener("click", function(){ var f = $("profPhotoFile"); if (f) f.click(); });
-  var pf = $("profPhotoFile");
-  if (pf) pf.addEventListener("change", function(){
-    var file = pf.files && pf.files[0];
-    if (!file) return;
-    if (file.size > 1500000){
-      var nt = $("profSaveNote");
-      if (nt) nt.textContent = "Foto terlalu besar (maksimal 1,5 MB).";
-      return;
-    }
-    var rd = new FileReader();
-    rd.onload = function(){ if (!profSetPhotoDataUrl(String(rd.result || ""))){ var n2 = $("profSaveNote"); if (n2) n2.textContent = "Foto tidak dapat dipakai (bukan gambar atau terlalu besar)."; } };
-    rd.readAsDataURL(file);
-  });
-  var ag = $("profAvatarGrid");
-  if (ag) ag.addEventListener("click", function(e){
-    var t = e.target;
-    while (t && t !== ag && !t.getAttribute("data-idx")) t = t.parentNode;
-    if (t && t.getAttribute){
-      var idx = parseInt(t.getAttribute("data-idx"), 10);
-      if (!isNaN(idx)){ profEditAvatar = idx; profEditUsePhoto = false; profAvatarGridRender(); }
-    }
-  });
   var bd = $("backupDownloadBtn");
   if (bd) bd.addEventListener("click", function(){ backupDownload(); });
   var br = $("backupRestoreBtn");
@@ -6490,7 +6423,7 @@ function remInit(){
         var y = viewDate.getFullYear(), m = viewDate.getMonth();
         var h = '<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/></svg>Kalender &amp; Rincian Fiqih</h2>' +
           '<p class="sub" style="margin:0 0 12px">Penandaan tanggal &amp; jam hukum</p>';
-        h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">' +
+        h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +
           '<button type="button" class="btn small" id="rincianPrev" aria-label="Bulan lalu">&larr;</button>' +
           '<b>' + (typeof MONTHS_ID !== "undefined" ? MONTHS_ID[m] : (m + 1)) + " " + y + '</b>' +
           '<button type="button" class="btn small" id="rincianNext" aria-label="Bulan depan">&rarr;</button></div>';
@@ -6518,7 +6451,7 @@ function remInit(){
           try{ longDate = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(last.end)); }catch(e){ longDate = ""; }
           var lbl = (typeof STATUS_LABEL !== "undefined" && STATUS_LABEL[last.status]) ? STATUS_LABEL[last.status] : last.status;
           h += '<div class="app-refcard"><b>' + escHtml(longDate) + '</b> <span class="app-chip rose" style="float:right">' + escHtml(lbl) + '</span>' +
-            '<p style="margin:10px 0 0">Waktu Keluarnya Darah:<br/>' +
+            '<p style="margin:12px 0 0">Waktu Keluarnya Darah:<br/>' +
             (typeof fmtDT === "function" ? escHtml(fmtDT(last.start)) + " s/d " + escHtml(fmtDT(last.end)) : "") + '</p>' +
             (last.reason ? '<p style="margin:8px 0 0"><i>' + escHtml(last.reason) + '</i></p>' : "") + '</div>';
         }

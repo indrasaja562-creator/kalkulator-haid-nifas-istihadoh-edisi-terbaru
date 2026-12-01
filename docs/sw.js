@@ -11,7 +11,7 @@
    - Cache ber-versi: naikkan CACHE_VERSION tiap deploy agar cache lama
      dibersihkan di event activate dan tidak menahan versi baru.
    ========================================================================== */
-var CACHE_VERSION = 'kfw-pwa-v3';
+var CACHE_VERSION = 'kfw-pwa-v5';
 var PRECACHE = CACHE_VERSION + '-precache';
 var RUNTIME = CACHE_VERSION + '-runtime';
 
@@ -46,14 +46,7 @@ var PRECACHE_URLS = [
   'assets/ilustrasi-nifas.jpg',
   'assets/img-muslimah-splash.jpg',
   'assets/motif-haid.png',
-  'assets/motif-nifas.png',
-  /* Avatar profil (6 template) */
-  'assets/avatar/avatar-arabesque-star.jpg',
-  'assets/avatar/avatar-book-floral.jpg',
-  'assets/avatar/avatar-clean-modern-drop.jpg',
-  'assets/avatar/avatar-geometric-crescent.jpg',
-  'assets/avatar/avatar-lotus-cycle.jpg',
-  'assets/avatar/avatar-muslimah-profile.jpg'
+  'assets/motif-nifas.png'
 ];
 
 self.addEventListener('install', function (event) {
