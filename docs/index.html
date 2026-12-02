@@ -274,6 +274,64 @@ button.qcheck:active{transform:scale(.92)}
     <link rel="stylesheet" href="app-theme.css" />
   </head>
   <body class="app-theme">
+    <!-- Kunci akses web (2 Des 2026): satu kode untuk semua pembeli.
+         Kode TIDAK disimpan sebagai teks di berkas ini, hanya hash-nya
+         (cyrb53). Pembeli menerima kode lewat WA setelah bayar di Lynk.id.
+         Ganti kode = ganti hash ACCESS_HASH + deploy. -->
+    <div id="accessLock" class="access-lock" role="dialog" aria-modal="true" aria-labelledby="accessLockTitle">
+      <div class="access-lock-card">
+        <h1 id="accessLockTitle">Kalkulator Fiqih Wanita</h1>
+        <p class="access-lock-sub">Masukkan kode akses untuk membuka kalkulator.</p>
+        <label class="access-lock-label" for="accessCodeInput">Kode akses</label>
+        <input id="accessCodeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan kode akses" />
+        <p class="access-lock-error hidden" id="accessCodeError" role="alert">Kode salah. Periksa lagi kode dari pembelian Anda.</p>
+        <button type="button" class="btn primary access-lock-btn" id="accessUnlockBtn">Buka Kalkulator</button>
+        <p class="access-lock-buy">Belum punya kode? <a href="https://lynk.id/iniindra27_" target="_blank" rel="noopener">Beli kode akses di Lynk.id</a></p>
+        <p class="access-lock-note">Kode hanya perlu dimasukkan sekali di perangkat ini.</p>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var ACCESS_HASH = "c133a48eb91145e3";
+      var FLAG = "kfw_access_v1";
+      function cyrb53(str, seed){
+        var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+        for (var i = 0, ch; i < str.length; i++){
+          ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+        h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+        h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+      }
+      function norm(s){ return (s || "").trim().toUpperCase(); }
+      function isUnlocked(){ try { return localStorage.getItem(FLAG) === "1"; } catch (e) { return false; } }
+      function setUnlocked(){ try { localStorage.setItem(FLAG, "1"); } catch (e) {} }
+      function showLock(show){
+        var el = document.getElementById("accessLock");
+        if (el) el.classList.toggle("hidden", !show);
+      }
+      function tryUnlock(){
+        var inp = document.getElementById("accessCodeInput");
+        var err = document.getElementById("accessCodeError");
+        var code = inp ? norm(inp.value) : "";
+        if (!code){ if (err) err.classList.remove("hidden"); return; }
+        if (cyrb53(code, 0) === ACCESS_HASH){ setUnlocked(); showLock(false); }
+        else {
+          if (err) err.classList.remove("hidden");
+          if (inp) inp.select();
+        }
+      }
+      if (isUnlocked()) showLock(false);
+      var btn = document.getElementById("accessUnlockBtn");
+      if (btn) btn.addEventListener("click", tryUnlock);
+      var inp = document.getElementById("accessCodeInput");
+      if (inp) inp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); tryUnlock(); } });
+    })();
+    </script>
     <div class="wrap">
       <header class="top">
         <h1 id="appbarTitle">Kalkulator Fiqih</h1>
@@ -2513,7 +2571,19 @@ var RING_C = 628.3;
 function resultPrimaryStatus(r){
   var c = r.category || "";
   if (c.indexOf("Istihadhah") >= 0 || r.istihadhahSegment) return "Istihadhah";
+  /* Fin-Nifas (aturan pengguna 2 Des 2026, berlaku juga untuk istihadhah
+     fin-nifas): kategori nifas bernomor ("1. ... fin-Nifas" s.d.
+     "5. ... fin-Nifas") adalah golongan istihadhah dalam konteks nifas,
+     jadi judulnya "Istihadhah". Cek ini sebelum "Nifas" umum supaya
+     tidak tertelan. Nifas biasa (tanpa istihadhah) tetap "Nifas". */
+  if (/^\s*\d+\./.test(c) && c.indexOf("fin-Nifas") >= 0) return "Istihadhah";
   if (c.indexOf("Nifas") >= 0) return "Nifas";
+  /* Aturan pengguna 2 Des 2026: 7 golongan mustahadhah (kategori haid
+     bernomor 1-7) -> judul "Istihadhah". Cek diletakkan sesudah "Nifas"
+     supaya kategori nifas bernomor yang bukan fin-Nifas tetap "Nifas".
+     Takmilah sudah tercakup cek "Istihadhah" di atas (kategorinya
+     "Istihadhah Takmilatan lit-Tuhri"). */
+  if (/^\s*[1-7]\./.test(c)) return "Istihadhah";
   if (c.indexOf("Haid") >= 0) return "Haid";
   if (c.indexOf("Suci") >= 0) return "Suci";
   if (c.indexOf("Ihtiyath") >= 0) return "Ihtiyath";
@@ -2645,13 +2715,22 @@ function render(r){
      pindah ke dialog "Kenapa begini?" dan "Kalender & Rincian". */
   var flagged = (r.periods || []).filter(function(p){ return p.needsGhusl || p.needsWudhu || p.needsQadha; });
   if (flagged.length){
-    h += '<div class="app-flags"><b>Tanda yang perlu diperhatikan:</b>';
+    /* Gabung baris bersebelahan berstatus sama (2 Des 2026), seperti
+       Rincian: satu baris per status, supaya tidak ada dua baris
+       "Istihadhah" yang membingungkan. */
+    var flagGroups = [];
     flagged.forEach(function(p){
+      var last = flagGroups[flagGroups.length - 1];
+      if (last && last.status === p.status && last.end === p.start){ if (p.needsGhusl) last.ghusl = true; if (p.needsWudhu) last.wudhu = true; if (p.needsQadha) last.qadha = true; last.end = p.end; }
+      else flagGroups.push({ status: p.status, start: p.start, end: p.end, ghusl: !!p.needsGhusl, wudhu: !!p.needsWudhu, qadha: !!p.needsQadha });
+    });
+    h += '<div class="app-flags"><b>Tanda yang perlu diperhatikan:</b>';
+    flagGroups.forEach(function(g){
       var fl = [];
-      if (p.needsGhusl) fl.push("perlu mandi besar");
-      if (p.needsWudhu) fl.push("perlu wudhu");
-      if (p.needsQadha) fl.push("perlu qadha");
-      h += '<div class="flag">• ' + esc(STATUS_LABEL[p.status] || p.status) + ': ' + esc(fl.join(", ")) + '</div>';
+      if (g.ghusl) fl.push("perlu mandi besar");
+      if (g.wudhu) fl.push("perlu wudhu");
+      if (g.qadha) fl.push("perlu qadha");
+      h += '<div class="flag">• ' + esc(STATUS_LABEL[g.status] || g.status) + ': ' + esc(fl.join(", ")) + '</div>';
     });
     h += '</div>';
   }
@@ -6974,16 +7053,37 @@ function remInit(){
             (last.reason ? '<p style="margin:8px 0 0"><i>' + escHtml(last.reason) + '</i></p>' : "") + '</div>';
         }
         h += '<h3>Rincian Tanggal &amp; Jam Tiap Fase Hukum</h3>';
+        /* Gabung periode bersebelahan berstatus sama (2 Des 2026): satu
+           entri per status, seperti "Segmen Periode" di "Kenapa begini?".
+           Alasan tiap bagian tetap ditampilkan dengan rentang tanggalnya,
+           supaya jelas kapan tiap kewajiban berlaku (mandi/wudhu/qadha). */
+        var rincianGroups = [];
         periods.forEach(function(p){
-          var plbl = (typeof STATUS_LABEL !== "undefined" && STATUS_LABEL[p.status]) ? STATUS_LABEL[p.status] : p.status;
+          var last = rincianGroups[rincianGroups.length - 1];
+          if (last && last.status === p.status && last.end === p.start){ last.parts.push(p); last.end = p.end; }
+          else rincianGroups.push({ status: p.status, start: p.start, end: p.end, parts: [p] });
+        });
+        rincianGroups.forEach(function(g){
+          var plbl = (typeof STATUS_LABEL !== "undefined" && STATUS_LABEL[g.status]) ? STATUS_LABEL[g.status] : g.status;
+          var hasGhusl = false, hasWudhu = false, hasQadha = false;
+          g.parts.forEach(function(p){ if (p.needsGhusl) hasGhusl = true; if (p.needsWudhu) hasWudhu = true; if (p.needsQadha) hasQadha = true; });
           var pflags = [];
-          if (p.needsGhusl) pflags.push("Mandi: Wajib");
-          if (p.needsWudhu) pflags.push("Wudhu: Wajib");
-          if (p.needsQadha) pflags.push("Qadha: Wajib");
-          h += '<div class="app-refcard"><b>' + escHtml(plbl) + '</b> <span class="app-minibadge" style="float:right">' + escHtml(durText ? durText(p.end - p.start) : "") + '</span>' +
-            '<p style="margin:8px 0 0">' + (typeof fmtDT === "function" ? escHtml(fmtDT(p.start)) + " s/d " + escHtml(fmtDT(p.end)) : "") + '</p>' +
+          if (hasGhusl) pflags.push("Mandi: Wajib");
+          if (hasWudhu) pflags.push("Wudhu: Wajib");
+          if (hasQadha) pflags.push("Qadha: Wajib");
+          var reasonHtml = "";
+          if (g.parts.length === 1){
+            if (g.parts[0].reason) reasonHtml = '<p style="margin:8px 0 0">' + escHtml(g.parts[0].reason) + '</p>';
+          } else {
+            reasonHtml = g.parts.map(function(p){
+              var range = (typeof fmtDT === "function") ? escHtml(fmtDT(p.start)) + " s/d " + escHtml(fmtDT(p.end)) : "";
+              return '<p style="margin:8px 0 0">' + (range ? '<b>' + range + ':</b> ' : '') + escHtml(p.reason || "") + '</p>';
+            }).join("");
+          }
+          h += '<div class="app-refcard"><b>' + escHtml(plbl) + '</b> <span class="app-minibadge" style="float:right">' + escHtml(durText ? durText(g.end - g.start) : "") + '</span>' +
+            '<p style="margin:8px 0 0">' + (typeof fmtDT === "function" ? escHtml(fmtDT(g.start)) + " s/d " + escHtml(fmtDT(g.end)) : "") + '</p>' +
             (pflags.length ? '<p style="margin:8px 0 0">' + escHtml(pflags.join(" · ")) + '</p>' : "") +
-            (p.reason ? '<p style="margin:8px 0 0">' + escHtml(p.reason) + '</p>' : "") + '</div>';
+            reasonHtml + '</div>';
         });
         body.innerHTML = h;
         var pv = $("rincianPrev"), nx = $("rincianNext");
