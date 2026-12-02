@@ -64,7 +64,7 @@ body.app-theme{
 /* ---------- 3. Cangkang aplikasi (kolom HP, seperti layar Android) ---------- */
 body.app-theme{
   background:var(--bg); color:var(--ink);
-  font-family:var(--font); font-size:15px; line-height:1.55;
+  font-family:var(--font); font-size:14px; line-height:1.55;
   -webkit-font-smoothing:antialiased; margin:0;
   padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));
 }
@@ -82,7 +82,7 @@ body.app-theme header.top{
 }
 body.app-theme header.top::before{display:none}
 body.app-theme header.top h1{
-  font-size:20px; font-weight:700; line-height:1.25; letter-spacing:0;
+  font-size:22px; font-weight:700; line-height:1.25; letter-spacing:0;
   color:var(--ink); margin:0; max-width:none;
 }
 body.app-theme header.top p{font-size:13px; color:var(--emerald); margin:2px 0 0; max-width:none}
@@ -129,20 +129,20 @@ body.app-theme .card{
   padding:var(--sp-l) var(--sp-xl); box-shadow:0 1px 2px rgba(13,61,50,.05),0 4px 14px rgba(13,61,50,.05);
 }
 body.app-theme .card h2{font-size:22px;font-weight:600;line-height:1.3;margin:0 0 8px;color:var(--ink)}
-body.app-theme .card .sub{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 16px}
+body.app-theme .card .sub{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 16px}
 body.app-theme h3.sec{
   font-size:19px;font-weight:700;line-height:1.3;margin:20px 0 12px;padding-top:16px;
   border-top:1px solid var(--line); color:var(--ink);
 }
 body.app-theme .btn{
-  font-family:var(--font); font-weight:600; font-size:15px; border-radius:var(--r-m);
+  font-family:var(--font); font-weight:600; font-size:14px; border-radius:var(--r-m);
   border:1px solid var(--outline); background:var(--surface); color:var(--ink);
   padding:12px 16px; min-height:48px; cursor:pointer;
 }
 body.app-theme .btn:hover{border-color:var(--emerald);background:var(--emerald-container)}
 body.app-theme .btn.primary{
   background:var(--emerald-deep); border-color:var(--emerald-deep); color:#fff;
-  width:100%; padding:16px; font-size:15px; font-weight:600; min-height:48px;
+  width:100%; padding:16px; font-size:14px; font-weight:600; min-height:48px;
   border-radius:var(--r-xl); box-shadow:0 2px 6px rgba(13,61,50,.25);
   display:flex; align-items:center; justify-content:center; gap:8px;
 }
@@ -151,7 +151,7 @@ body.app-theme .btn.primary img, body.app-theme .btn.primary svg{width:18px;heig
 body.app-theme .btn.danger{color:var(--danger);border-color:var(--st-haid-soft)}
 body.app-theme .btn.small{min-height:44px;padding:12px 16px;font-size:14px}
 body.app-theme .seg-toggle{border:1px solid var(--outline);border-radius:var(--r-m);overflow:hidden;background:var(--surface)}
-body.app-theme .seg-toggle button{font-family:var(--font);font-size:15px;font-weight:600;min-height:50px;color:var(--muted)}
+body.app-theme .seg-toggle button{font-family:var(--font);font-size:14px;font-weight:600;min-height:50px;color:var(--muted)}
 body.app-theme .seg-toggle button.on{background:var(--emerald);color:#fff}
 
 /* Chip / pil kecil */
@@ -230,7 +230,7 @@ body.app-theme .seg-toggle button.on{background:var(--emerald);color:#fff}
 }
 .app-tipcard .app-tiphead{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--emerald);margin-bottom:8px}
 .app-tipcard .app-tiphead img,.app-tipcard .app-tiphead svg{width:22px;height:22px}
-.app-tipcard p{font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+.app-tipcard p{font-size:14px;line-height:1.6;margin:0;color:var(--ink)}
 .app-tipcard .app-tipsrc{font-size:13px;font-style:italic;color:var(--muted);margin-top:12px}
 
 /* ---------- 8. Stepper 3 langkah (Kasus → Input Data → Hasil) ---------- */
@@ -238,7 +238,7 @@ body.app-theme .seg-toggle button.on{background:var(--emerald);color:#fff}
 .app-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
 .app-step .app-dot{
   width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:var(--surface2); color:var(--muted); font-size:15px; font-weight:700; z-index:1;
+  background:var(--surface2); color:var(--muted); font-size:14px; font-weight:700; z-index:1;
 }
 .app-step .app-steplabel{font-size:13px;color:var(--muted);text-align:center}
 .app-step.done .app-dot{background:var(--emerald-deep);color:#fff}
@@ -255,15 +255,15 @@ body.app-theme .seg-toggle button.on{background:var(--emerald);color:#fff}
 /* ---------- 9. Formulir input (fase darah, adat, shalat) ---------- */
 body.app-theme fieldset{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:16px;margin:0 0 16px}
 body.app-theme legend{font-weight:700;font-size:16px;color:var(--ink);padding:0 4px}
-body.app-theme label.f{font-size:14px;font-weight:600;color:var(--ink)}
+body.app-theme label.f{font-size:12px;font-weight:600;color:var(--ink)}
 body.app-theme input,body.app-theme select,body.app-theme textarea{
-  font-family:var(--font); font-size:15px; border:1px solid var(--outline);
+  font-family:var(--font); font-size:14px; border:1px solid var(--outline);
   border-radius:var(--r-m); background:var(--surface); color:var(--ink);
   min-height:50px; padding:12px 16px;
 }
 body.app-theme input:focus,body.app-theme select:focus{outline:3px solid rgba(19,78,63,.28);border-color:var(--emerald)}
-body.app-theme .hint{font-size:13px;color:var(--muted);line-height:1.55}
-body.app-theme .check{font-size:15px}
+body.app-theme .hint{font-size:12px;color:var(--muted);line-height:1.55}
+body.app-theme .check{font-size:14px}
 body.app-theme .check input{width:22px;height:22px;accent-color:var(--emerald)}
 
 /* Pilihan warna darah (5 tingkat) */
@@ -307,7 +307,7 @@ body.app-theme .warnbox{
 .app-voicebtn{
   display:inline-flex;align-items:center;gap:12px;background:var(--surface);
   border:1px solid var(--outline); border-radius:var(--r-pill); padding:12px 20px;
-  font-family:var(--font); font-size:15px; font-weight:600; color:var(--emerald-deep); cursor:pointer;
+  font-family:var(--font); font-size:14px; font-weight:600; color:var(--emerald-deep); cursor:pointer;
 }
 .app-voicebtn img,.app-voicebtn svg{width:22px;height:22px;color:var(--emerald)}
 
@@ -347,7 +347,7 @@ body.app-theme .warnbox{
 .app-ringcenter .sub2{font-size:11px;line-height:1.35;max-width:170px;color:var(--muted-2)}
 
 .app-resulttitle{font-size:32px;font-weight:700;color:var(--emerald-deep);text-align:center;margin:8px 0 12px}
-.app-resultdesc{font-size:15px;line-height:1.7;color:var(--ink);text-align:center;margin:0 0 16px}
+.app-resultdesc{font-size:14px;line-height:1.7;color:var(--ink);text-align:center;margin:0 0 16px}
 
 /* Bagian ringkas halaman hasil (2 Des 2026, gaya aplikasi) */
 .app-flags{margin:4px 0 16px}
@@ -379,7 +379,7 @@ body.app-theme #resultCard{border-top:3px solid var(--gold)}
 .app-minical .cell{
   aspect-ratio:1; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-m);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  font-size:15px; color:var(--ink); position:relative;
+  font-size:14px; color:var(--ink); position:relative;
 }
 .app-minical .cell .cdot{width:6px;height:6px;border-radius:50%;margin-top:3px}
 .app-minical .cell.haid{background:var(--st-haid-bg);border-color:var(--st-haid)}
@@ -462,12 +462,12 @@ body.app-theme #remCycleBody>label{font-size:12px}
 .app-qadhasum .lbl{font-size:14px;color:var(--muted)}
 .app-qadhastats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .app-qadhastat{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 16px;font-size:14px}
-.app-qadhastat b{display:block;font-size:15px;margin-top:2px}
+.app-qadhastat b{display:block;font-size:14px;margin-top:2px}
 .app-qadhastat .qdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
 .app-fab{
   position:fixed; right:20px; bottom:calc(var(--nav-h) + 16px); z-index:45;
   background:var(--emerald-deep); color:#fff; border:0; border-radius:var(--r-pill);
-  font-family:var(--font); font-size:15px; font-weight:600; padding:16px 20px;
+  font-family:var(--font); font-size:14px; font-weight:600; padding:16px 20px;
   display:flex; align-items:center; gap:8px; cursor:pointer;
   box-shadow:0 4px 14px rgba(13,61,50,.35);
 }
@@ -508,28 +508,104 @@ body.app-theme #panduanSearch,body.app-theme input[type="search"]{border-radius:
 .app-guidecard .app-arrow img,.app-guidecard .app-arrow svg{width:20px;height:20px}
 
 /* ---------- 14. Profil & Riwayat ---------- */
-.app-profilecard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:16px 20px}
-.app-profilerow{display:flex;align-items:center;gap:16px}
+.app-pagetitle{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.3px;margin:4px 0}
+.app-pagesub{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 16px}
+.app-profilecard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:16px}
+.app-profilerow{display:flex;align-items:center;gap:14px}
 .app-profileavatar{
-  width:72px;height:72px;border-radius:50%;flex:none;overflow:hidden;
-  border:2.5px solid var(--gold-accent); background:var(--emerald-deep);
+  width:64px;height:64px;border-radius:50%;flex:none;overflow:hidden;
+  border:2px solid var(--gold-accent); background:var(--emerald-deep);
   display:flex;align-items:center;justify-content:center;
 }
 .app-profileavatar img{width:100%;height:100%;object-fit:cover}
-.app-profilename{font-size:20px;font-weight:700}
-.app-profilebio{font-size:14px;color:var(--muted);line-height:1.5;margin-top:2px}
-.app-adatgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.app-adatcard{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 8px;text-align:center}
-.app-adatcard .k{font-size:12px;color:var(--muted)}
-.app-adatcard .v{font-size:17px;font-weight:700;color:var(--emerald-deep);margin-top:2px}
-.app-historycard{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:16px;margin-bottom:12px}
-.app-historycard .app-histhead{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
-.app-historycard h3{font-size:17px;font-weight:700;margin:12px 0 8px}
-.app-historycard .app-histsub{font-size:14px;color:var(--emerald);font-weight:600}
-.app-histstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.app-histstats .app-histstat{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;font-size:13px;color:var(--muted)}
-.app-histstats .app-histstat b{display:block;font-size:15px;color:var(--ink);margin-top:2px}
-.app-histstats .app-histstat b.gold{color:var(--gold)}
+.app-profilename{font-size:17px;font-weight:700;color:var(--ink)}
+.app-profilebio{font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+.app-profileedit{
+  flex:none;display:inline-flex;align-items:center;gap:4px;min-height:0;width:auto;
+  background:var(--accent);color:#fff;border:0;border-radius:var(--r-m);
+  padding:6px 12px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;
+}
+.app-profileedit svg{width:14px;height:14px}
+.app-adatgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.app-adatcard{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:8px 12px;text-align:center}
+.app-adatcard .k{font-size:11px;color:var(--muted)}
+.app-adatcard .v{font-size:14px;font-weight:700;color:var(--accent);margin-top:2px}
+#profAdatAutoNote{margin:12px 0 0;font-size:11.5px}
+
+/* Sub-tab Riwayat / Bandingkan / Tren */
+.app-proftabs{display:flex;gap:8px;margin-top:16px}
+.app-proftab{
+  flex:1;min-width:0;border-radius:var(--r-m);padding:12px 4px;cursor:pointer;
+  font-family:var(--font);font-size:11.5px;font-weight:500;color:#454b46;
+  background:#fff;border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.app-proftab.on{background:var(--accent);border-color:rgba(197,160,89,.6);color:#fff;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#profPanelHistory{margin-top:16px}
+#profPanelCompare,#profPanelTrend{margin-top:16px}
+.app-profpanel{border-radius:var(--r-xl)}
+.app-paneltitle{font-size:16px;font-weight:700;color:var(--ink);margin:0}
+.app-cardtitle{font-size:14px;font-weight:700;color:#6b726c}
+.app-sechead{display:flex;align-items:center;gap:10px}
+.app-secheadicon{width:36px;height:36px;border-radius:50%;background:var(--emerald-container);flex:none;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.app-secheadicon svg{width:20px;height:20px}
+.app-sechead h3{font-size:16px;font-weight:700;color:var(--ink);margin:0}
+.app-sechead p{font-size:12px;color:var(--muted);margin:2px 0 0}
+
+/* Baris filter riwayat + tombol hapus semua (ikon) */
+.app-histfilterrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.app-histfilterrow #histChips{flex:1;min-width:0}
+#histChips .app-chip{font-size:12px;font-weight:600;padding:6px 10px;min-height:0;color:#454b46}
+#histChips .app-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.app-iconbtn{
+  flex:none;width:40px;height:40px;border:0;background:transparent;color:var(--danger);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;padding:0;
+}
+.app-iconbtn svg{width:22px;height:22px}
+
+/* Kartu entri riwayat */
+.app-historycard{position:relative;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:16px;margin-bottom:12px}
+.app-historycard .app-histhead{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);padding-right:28px}
+.app-histhead .app-histdate{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-histpill{display:inline-block;padding:3px 8px;border-radius:var(--r-s);font-size:11px;font-weight:700;flex:none}
+.app-histpill.haid{background:#e8f4ee;color:var(--emerald-deep);border:.5px solid rgba(19,78,63,.4)}
+.app-histpill.nifas{background:#fff8e1;color:#b78103;border:.5px solid rgba(197,160,89,.5)}
+.app-histpill.sample{background:#fef9e7;color:#7e4a00;border:.5px solid rgba(126,74,0,.3)}
+.app-historycard h3{font-size:14px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+.app-historycard .app-histsub{font-size:11px;color:var(--accent);font-weight:500}
+.app-histstats{display:flex;gap:8px;margin-top:10px}
+.app-histstats .app-histstat{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:8px}
+.app-histstat .k{font-size:11px;color:var(--muted)}
+.app-histstat .v{display:block;font-size:12px;font-weight:700;color:var(--accent);margin-top:2px}
+.app-histstat .v.red{color:#d32f2f}
+.app-histstat .v.gold{color:var(--gold)}
+.app-histcompare{
+  display:flex;width:100%;align-items:center;justify-content:center;gap:6px;margin-top:10px;
+  background:transparent;border:1px solid rgba(19,78,63,.5);border-radius:var(--r-m);padding:6px;
+  font-family:var(--font);font-size:11px;font-weight:600;color:var(--accent);cursor:pointer;
+}
+.app-histcompare svg{width:16px;height:16px}
+.app-histdel{
+  position:absolute;top:10px;right:10px;flex:none;width:28px;height:28px;border:0;background:transparent;color:#d32f2f;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;padding:0;
+}
+.app-histdel svg{width:18px;height:18px}
+
+/* Kartu cadangan + dukungan */
+.app-backupbtns{display:flex;gap:10px;margin-top:10px}
+body.app-theme .btn.app-backupbtn{flex:1;min-width:0;width:auto;min-height:0;font-size:12.5px;font-weight:600;padding:10px 6px;border-radius:var(--r-m);white-space:nowrap}
+body.app-theme .app-backupbtn.primary{background:var(--accent);border-color:var(--accent);box-shadow:none}
+.app-supportdiv{border:0;border-top:1px solid var(--line);margin:20px 0 8px}
+.app-supportcard{
+  display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-m);padding:16px;margin-top:8px;text-decoration:none;
+  font-size:14px;font-weight:600;color:var(--ink);
+}
+.app-supportcard svg{width:18px;height:18px;color:var(--accent);flex:none}
+
+/* Keadaan kosong ala aplikasi (permukaan krem, rata tengah) */
+.app-emptysurf{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:16px;text-align:center}
+.app-emptysurf p{font-size:12px;color:var(--muted);margin:0 0 10px}
+body.app-theme .app-emptysurf .btn{font-size:12px;font-weight:600;color:var(--accent);border-color:var(--accent);background:transparent;min-height:0;padding:8px 12px}
 
 /* ---------- 15. Dialog / bottom sheet (Kenapa begini?, Kalender & Rincian) ---------- */
 .app-sheet{
@@ -540,7 +616,7 @@ body.app-theme #panduanSearch,body.app-theme input[type="search"]{border-radius:
 .app-sheet h2{font-size:22px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:10px}
 .app-sheet h2 img,.app-sheet h2 svg{width:26px;height:26px;color:var(--emerald)}
 .app-sheet h3{font-size:16px;font-weight:700;margin:20px 0 8px}
-.app-sheet .app-kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px}
+.app-sheet .app-kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:14px}
 .app-sheet .app-kv b{font-weight:700;text-align:right}
 .app-refcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:16px;margin-bottom:12px;font-size:14px;line-height:1.6}
 .app-refcard b{color:var(--emerald-deep)}
@@ -627,7 +703,7 @@ body.app-theme .calc-screen .card{margin-top:12px}
 .mem-opt.sel span{color:var(--emerald-deep)}
 .stepper-ctl{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:8px 8px 8px 12px;margin-top:12px}
 .stepper-lbl{font-size:13px;font-weight:600;color:var(--muted)}
-.stepper-val{font-size:15px;font-weight:700;color:var(--ink);margin-top:2px}
+.stepper-val{font-size:14px;font-weight:700;color:var(--ink);margin-top:2px}
 .stepper-btns{display:flex;align-items:center;gap:8px}
 .step-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:20px;line-height:1;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-family:var(--font)}
 .onset-box{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;margin-top:12px}
