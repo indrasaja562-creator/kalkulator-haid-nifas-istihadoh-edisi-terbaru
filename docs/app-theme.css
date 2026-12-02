@@ -87,6 +87,10 @@ body.app-theme header.top h1{
 }
 body.app-theme header.top p{font-size:13px; color:var(--emerald); margin:2px 0 0; max-width:none}
 body.app-theme .badge-mazhab{display:none} /* mazhab pindah ke kartu hasil, seperti Android */
+/* Menu tarik-turun titik-tiga (2 Des 2026): tautan footer + tur panduan. */
+body.app-theme .app-menu{position:absolute;top:calc(100% + 4px);right:var(--sp-xl);min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:0 8px 24px rgba(13,61,50,.18);padding:6px;z-index:60}
+body.app-theme .app-menu a,body.app-theme .app-menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 12px;font-family:var(--font);font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:8px;cursor:pointer}
+body.app-theme .app-menu a:hover,body.app-theme .app-menu button:hover{background:var(--emerald-container)}
 
 /* App bar khusus tiap tab (judul + subjudul, ikon titik-tiga di kanan) */
 .app-appbar{

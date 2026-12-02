@@ -279,7 +279,13 @@ button.qcheck:active{transform:scale(.92)}
         <h1 id="appbarTitle">Kalkulator Fiqih</h1>
         <p id="appbarSub">Haid, Istihadhah &amp; Nifas</p>
         <span class="badge-mazhab">Mazhab Syafi'i · Rujukan: Tuhfatun Niswah &amp; 'Uyunul Masa-il</span>
-        <button type="button" class="app-iconbtn" id="appbarMenuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+        <button type="button" class="app-iconbtn" id="appbarMenuBtn" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+        <div class="app-menu hidden" id="appbarMenu" role="menu" aria-label="Menu">
+          <a href="tentang.html" role="menuitem">Tentang</a>
+          <a href="kebijakan-privasi.html" role="menuitem">Kebijakan Privasi</a>
+          <a href="kontak.html" role="menuitem">Kontak</a>
+          <button type="button" id="appbarMenuTour" role="menuitem">Mulai Tur Panduan</button>
+        </div>
       </header>
 
       <div class="seg-toggle tabs" role="tablist" aria-label="Tampilan">
@@ -6283,12 +6289,25 @@ function remInit(){
         var b = $(id);
         if (b) b.addEventListener("click", function(){ if (typeof calShowView === "function") calShowView(NAV_VIEWS[id]); });
       });
-      /* ----- tombol titik-tiga di app bar: gulir ke tautan bawah ----- */
-      var menu = $("appbarMenuBtn");
-      if (menu) menu.addEventListener("click", function(){
-        var f = document.querySelector(".site-footer");
-        if (f) f.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+      /* ----- tombol titik-tiga di app bar: buka menu tarik-turun ----- */
+      var menuBtn = $("appbarMenuBtn"), menuBox = $("appbarMenu");
+      function menuClose(){
+        if (menuBox) menuBox.classList.add("hidden");
+        if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+      }
+      if (menuBtn && menuBox){
+        menuBtn.addEventListener("click", function(e){
+          e.stopPropagation();
+          var open = menuBox.classList.toggle("hidden");
+          menuBtn.setAttribute("aria-expanded", open ? "false" : "true");
+        });
+        document.addEventListener("click", function(e){
+          if (!menuBox.classList.contains("hidden") && !menuBox.contains(e.target)) menuClose();
+        });
+        document.addEventListener("keydown", function(e){ if (e.key === "Escape") menuClose(); });
+        var mt = $("appbarMenuTour");
+        if (mt) mt.addEventListener("click", function(){ menuClose(); if (typeof tourReplay === "function") tourReplay(); });
+      }
       /* ----- hub: kartu kasus = pemilih jenis kasus ----- */
       function syncCaseCards(){
         var haid = $("hubCaseHaid"), nifas = $("hubCaseNifas");

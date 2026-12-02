@@ -11,7 +11,7 @@
    - Cache ber-versi: naikkan CACHE_VERSION tiap deploy agar cache lama
      dibersihkan di event activate dan tidak menahan versi baru.
    ========================================================================== */
-var CACHE_VERSION = 'kfw-pwa-v8';
+var CACHE_VERSION = 'kfw-pwa-v9';
 var PRECACHE = CACHE_VERSION + '-precache';
 var RUNTIME = CACHE_VERSION + '-runtime';
 
