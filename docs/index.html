@@ -155,11 +155,10 @@
 
       /* ===== kalender ===== */
       #viewCal{margin-top:36px}
-      .cal-nav{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
-      .cal-nav .btn{flex:1;padding:12px 8px;font-size:15px}
       .cal-month{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:-.01em;margin:20px 0 12px;text-align:center;line-height:1.1;color:var(--accent-strong)}
       .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-      .cal-dow{text-align:center;font-size:13px;font-weight:700;color:var(--muted);padding:8px 0}
+      .cal-dow{text-align:center;font-size:11px;font-weight:600;color:var(--muted);padding:8px 0}
+      .cal-dow-sun{color:#b3261e}
       /* S2 + overflow Kalender: aspect-ratio:1 + min-height:52px memaksa sel
          selebar 52px, padahal 7 kolom + gap hanya muat 308px — kolom ke-7
          meluber 51px ke luar viewport (scrollWidth 441 di 390px). Tanpa
@@ -169,14 +168,32 @@
       .cal-cell.today{border-color:var(--accent);border-width:2px}
       .cal-cell.sel{outline:3px solid var(--gold);outline-offset:1px}
       .cal-cell.blood{background:color-mix(in srgb, var(--blood) 14%, transparent);border-color:color-mix(in srgb, var(--blood) 45%, transparent);color:var(--blood)}
-      .cal-cell.suci{background:color-mix(in srgb, var(--st-suci) 10%, transparent);border-color:color-mix(in srgb, var(--st-suci) 40%, transparent);color:var(--st-suci)}
-      .cal-cell.pred{background:rgba(158,42,43,.12);border-color:rgba(158,42,43,.4);color:#9e2a2b}
-      .cal-cell.psuci{background:rgba(38,110,82,.10);border-color:rgba(38,110,82,.35);color:#266e52}
+      .cal-cell.suci{background:color-mix(in srgb, #2e7d32 10%, transparent);border-color:color-mix(in srgb, #2e7d32 40%, transparent);color:#2e7d32}
+      .cal-cell.pred{background:rgba(244,143,177,.12);border-color:rgba(240,98,146,.4);color:#c2185b}
+      .cal-cell.psuci{background:rgba(76,175,80,.05);border-color:rgba(76,175,80,.35);color:#388e3c}
       .cal-dot{width:6px;height:6px;border-radius:50%;display:block}
-      .cal-pred{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card2);margin:16px 0}
-      .cal-pred p{margin:8px 0 0}
-      .cal-ep{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--card2)}
-      .cal-ep.sel{border-color:var(--gold);border-width:2px}
+      /* Kartu prediksi dua kotak seperti aplikasi (CalendarScreen.kt). */
+      .cal-predcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card2);margin:16px 0}
+      .cal-predhead{display:flex;align-items:center;gap:8px}
+      .cal-preddot{width:12px;height:12px;border-radius:50%;flex:none}
+      .cal-predtitle{font-size:16px;font-weight:700;flex:1;min-width:0;line-height:1.3}
+      .cal-predinfo{flex:none;width:32px;height:32px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+      .cal-predinfo svg{width:24px;height:24px}
+      .cal-preddiv{border:0;border-top:1px solid rgba(235,229,220,.6);margin:12px 0 14px}
+      .cal-predboxes{display:flex;gap:10px}
+      .cal-predbox{flex:1;min-width:0;background:#fbf9f5;border:1px solid #ebe5dc;border-radius:12px;padding:10px}
+      .cal-predboxlabel{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#6b726c;white-space:nowrap}
+      .cal-predboxlabel svg{flex:none}
+      .cal-predboxdate{display:block;font-size:13px;font-weight:700;color:#1e211f;margin-top:4px;white-space:nowrap}
+      .cal-predboxsub{display:block;font-size:11px;font-weight:600;margin-top:2px;white-space:nowrap}
+      /* Baris ringkas pengingat siklus seperti aplikasi (CalendarScreen.kt). */
+      .rem-head{display:flex;align-items:center;gap:10px}
+      .rem-bell{flex:none;width:36px;height:36px;border-radius:50%;background:#e8f4ee;color:var(--emerald-deep);display:flex;align-items:center;justify-content:center}
+      .rem-bell svg{width:20px;height:20px}
+      .rem-headtxt{flex:1;min-width:0}
+      .rem-headtxt b{display:block;font-size:13.5px;color:#1e211f}
+      .rem-sub{display:block;font-size:11.5px;margin-top:1px;color:var(--emerald-deep)}
+      .rem-chev{flex:none;width:32px;height:32px;border:0;background:transparent;color:#6b726c;font-size:16px;cursor:pointer;padding:0}
       .cal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
       .cal-actions .btn{flex:1}
       .voice-box{margin-top:16px;border:1px dashed var(--outline);border-radius:12px;padding:16px;background:var(--card2)}
@@ -414,8 +431,7 @@ button.qcheck:active{transform:scale(.92)}
         </div>
         <div class="card hidden" id="nifasSection">
           <h3 class="calc-cardtitle">Data persalinan (nifas)</h3>
-          <label class="f" for="deliveryTime">Waktu persalinan</label>
-          <input type="datetime-local" id="deliveryTime" />
+          <div class="dtbox"><span class="dtbox-lbl">Waktu persalinan</span><span class="dtbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="dtbox-date dtbox-empty">Pilih tanggal</span></span><span class="dtbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="dtbox-time dtbox-empty">Pilih jam</span></span><input type="datetime-local" class="dtbox-input" id="deliveryTime" /></div>
           <label class="f" for="deliveryType">Jenis persalinan</label>
           <select id="deliveryType">
             <option value="TUNGGAL">Tunggal — normal / sesar</option>
@@ -423,8 +439,7 @@ button.qcheck:active{transform:scale(.92)}
             <option value="KEGUGURAN">Keguguran (mudhghah/'alaqah — darah sesudahnya tetap nifas)</option>
           </select>
           <div id="twinBox" class="hidden">
-            <label class="f" for="twinTime">Waktu lahir bayi terakhir</label>
-            <input type="datetime-local" id="twinTime" />
+            <div class="dtbox"><span class="dtbox-lbl">Waktu lahir bayi terakhir</span><span class="dtbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="dtbox-date dtbox-empty">Pilih tanggal</span></span><span class="dtbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="dtbox-time dtbox-empty">Pilih jam</span></span><input type="datetime-local" class="dtbox-input" id="twinTime" /></div>
           </div>
           <label class="check"><input type="checkbox" id="hasPrevHaidNifas" /> Sudah pernah haid &amp; suci sebelum nifas ini</label>
           <div id="prevHaidBox" class="hidden">
@@ -496,15 +511,15 @@ button.qcheck:active{transform:scale(.92)}
           <h3 class="calc-cardtitle">Fase baru (draf — belum masuk daftar)</h3>
           <label class="f">Pilih warna darah</label>
           <div class="app-colordots" id="draftDots">
-            <button type="button" class="app-colordot" data-color="HITAM"><span class="dot" style="background:#26221f"></span>Hitam</button>
-            <button type="button" class="app-colordot sel" data-color="MERAH"><span class="dot" style="background:#b3364a"></span>Merah</button>
-            <button type="button" class="app-colordot" data-color="COKLAT"><span class="dot" style="background:#8a5a33"></span>Coklat</button>
-            <button type="button" class="app-colordot" data-color="KUNING"><span class="dot" style="background:#c9a227"></span>Kuning</button>
-            <button type="button" class="app-colordot" data-color="KERUH"><span class="dot" style="background:#b9b3a4"></span>Keruh</button>
+            <button type="button" class="app-colordot" data-color="HITAM"><span class="dot" style="background:#212121"></span>Hitam</button>
+            <button type="button" class="app-colordot sel" data-color="MERAH"><span class="dot" style="background:#d32f2f"></span>Merah</button>
+            <button type="button" class="app-colordot" data-color="COKLAT"><span class="dot" style="background:#795548"></span>Coklat</button>
+            <button type="button" class="app-colordot" data-color="KUNING"><span class="dot" style="background:#f57f17"></span>Kuning</button>
+            <button type="button" class="app-colordot" data-color="KERUH"><span class="dot" style="background:#757575"></span>Keruh</button>
           </div>
-          <div class="row2">
-            <div><label class="f" for="draftStart">Mulai Keluar</label><input type="datetime-local" id="draftStart" /></div>
-            <div><label class="f" for="draftEnd">Selesai / Berhenti</label><input type="datetime-local" id="draftEnd" /></div>
+          <div class="dtbox-pair">
+            <div class="dtbox"><span class="dtbox-lbl">Mulai Keluar</span><span class="dtbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="dtbox-date dtbox-empty">Pilih tanggal</span></span><span class="dtbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="dtbox-time dtbox-empty">Pilih jam</span></span><input type="datetime-local" class="dtbox-input" id="draftStart" /></div>
+            <div class="dtbox"><span class="dtbox-lbl">Selesai / Berhenti</span><span class="dtbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="dtbox-date dtbox-empty">Pilih tanggal</span></span><span class="dtbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="dtbox-time dtbox-empty">Pilih jam</span></span><input type="datetime-local" class="dtbox-input" id="draftEnd" /></div>
           </div>
           <div class="err" id="phaseDraftErr" role="alert"></div>
           <div style="display:flex;gap:12px;margin-top:12px">
@@ -541,7 +556,7 @@ button.qcheck:active{transform:scale(.92)}
         </div>
         <div class="warnbox hidden" id="bridgeNote" style="margin-bottom:12px"></div>
         <div class="card" id="resultCard">
-          <div class="empty-note" id="emptyNote">Hasil perhitungan akan tampil di sini:<br />status darah per periode, ketentuan shalat &amp; puasa, kewajiban mandi, daftar qadha, rincian fase, dan referensi kitabnya.</div>
+          <div class="empty-note" id="emptyNote">Hasil perhitungan akan tampil di sini secara ringkas: status darah, kategori, dan tombol Simpan Riwayat. Rincian lengkap ada di "Kenapa begini?" dan "Kalender &amp; Rincian".</div>
           <div id="resultBody" class="hidden"></div>
         </div>
       </section>
@@ -549,44 +564,53 @@ button.qcheck:active{transform:scale(.92)}
 
       <div id="viewCal" class="hidden">
         <div class="card">
-          <h2>Kalender Darah</h2>
-          <p class="sub">Ketuk tanggal untuk mencatat darah hari itu. Warna tanggal mengikuti catatan dan prediksi siklus Anda.</p>
-          <div class="row2">
-            <div><label class="f" for="calAdatHaid">Adat haid saya (hari)</label><input type="number" id="calAdatHaid" min="1" max="15" value="7" /></div>
-            <div><label class="f" for="calAdatSuci">Adat suci saya (hari, min 15)</label><input type="number" id="calAdatSuci" min="15" max="60" value="23" /></div>
-          </div>
-          <p class="hint">Adat dipakai untuk prediksi siklus berikutnya. Ubah sesuai kebiasaan Anda; tersimpan otomatis.</p>
           <div id="calPrediction"></div>
           <div id="calWarning"></div>
           <div class="card-inner" id="remCycleCard" style="margin-top:12px">
-            <p style="margin:0 0 4px"><b>Pengingat Haid Berikutnya</b></p>
-            <p class="sub" style="margin:0 0 8px">Pengingat muncul saat situs dibuka, beberapa hari sebelum prediksi haid berikutnya. Tanpa server &mdash; bila ingin masuk Kalender HP, pakai tombol &ldquo;Tambah ke Kalender (.ics)&rdquo; pada pengingatnya.</p>
-            <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="remCycleEnabled" class="app-switch" checked /> Aktifkan pengingat haid berikutnya</label>
-            <div class="row2" style="margin-top:8px">
-              <div><label class="f" for="remCycleDaysBefore">Ingatkan (hari sebelum prediksi)</label><input type="number" id="remCycleDaysBefore" class="qinput" min="1" max="5" value="2" /></div>
-              <div><label class="f">&nbsp;</label><button type="button" class="btn" id="remCycleTestBtn">Uji pengingat</button></div>
+            <div class="rem-head">
+              <span class="rem-bell" id="remCycleBell"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></span>
+              <div class="rem-headtxt"><b>Pengingat Siklus Haid</b><span class="rem-sub" id="remCycleSub">Alarm terjadwal (2 hari sebelum haid)</span></div>
+              <input type="checkbox" id="remCycleEnabled" class="app-switch" checked />
+              <button type="button" class="rem-chev" id="remCycleChev" aria-label="Buka pengaturan pengingat">▾</button>
             </div>
-            <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="remMandiEnabled" class="app-switch" checked /> Aktifkan pengingat mandi wajib (saat darah diperkirakan berhenti)</label>
+            <div id="remCycleBody" class="hidden" style="margin-top:10px">
+              <p class="sub" style="margin:0 0 8px">Pengingat muncul saat situs dibuka, beberapa hari sebelum prediksi haid berikutnya. Tanpa server &mdash; bila ingin masuk Kalender HP, pakai tombol &ldquo;Tambah ke Kalender (.ics)&rdquo; pada pengingatnya.</p>
+              <input type="hidden" id="remCycleDaysBefore" value="2" />
+              <p class="rem-chipslbl">Beri tahu saya sebelum siklus tiba:</p>
+              <div class="rem-chips" id="remCycleChips">
+                <button type="button" class="rem-chip" data-days="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>1 Hari</button>
+                <button type="button" class="rem-chip" data-days="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>2 Hari</button>
+                <button type="button" class="rem-chip" data-days="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>3 Hari</button>
+                <button type="button" class="rem-chip" data-days="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>5 Hari</button>
+              </div>
+              <div class="rem-testrow"><button type="button" class="rem-testbtn" id="remCycleTestBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Uji Notifikasi</button></div>
+              <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="remMandiEnabled" class="app-switch" checked /> Aktifkan pengingat mandi wajib (saat darah diperkirakan berhenti)</label>
+            </div>
           </div>
-          <div class="cal-nav">
-            <button type="button" class="btn" id="calPrev">‹ Bulan lalu</button>
-            <button type="button" class="btn" id="calToday">Hari ini</button>
-            <button type="button" class="btn" id="calNext">Bulan depan ›</button>
+          <div class="cal-monthhead">
+            <div class="cal-monthleft">
+              <button type="button" class="cal-monthbtn" id="calPrev" aria-label="Bulan sebelumnya"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+              <h3 class="cal-month" id="calMonthTitle"></h3>
+              <button type="button" class="cal-monthbtn" id="calNext" aria-label="Bulan berikutnya"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z"/></svg></button>
+            </div>
+            <button type="button" class="cal-todaybtn" id="calToday">Hari Ini</button>
           </div>
-          <h3 class="cal-month" id="calMonthTitle"></h3>
           <div class="cal-grid" id="calGrid"></div>
-          <p class="hint cal-legend"><span class="swatch" style="background:var(--st-haid)"></span>darah (warna titik = warna darah) · <span class="swatch" style="background:var(--st-haid)"></span>prediksi haid · <span class="swatch" style="background:var(--st-suci)"></span>suci tercatat · <span class="swatch" style="background:var(--st-suci)"></span>masa suci prediksi · garis hijau = hari ini · bingkai emas = tanggal terpilih</p>
+          <div class="cal-legend">
+            <div class="cal-legendrow">
+              <span class="cal-legitem"><span class="cal-legdot" style="background:#d32f2f"></span>Haid Tercatat</span>
+              <span class="cal-legitem"><span class="cal-legdot" style="background:#f06292"></span>Prediksi Haid</span>
+              <span class="cal-legitem"><span class="cal-legdot" style="background:#2e7d32"></span>Masa Suci</span>
+            </div>
+            <div class="cal-legendlink"><button type="button" id="calLegendLink">Panduan &amp; Simbol <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z"/></svg></button></div>
+          </div>
         </div>
-        <div class="card">
-          <h2 id="calEditorTitle">Pilih tanggal</h2>
+        <div class="card hidden" id="calEditorCard">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <h2 id="calEditorTitle" style="margin:0">Pilih tanggal</h2>
+            <button type="button" class="btn small" id="calEditorCloseBtn">Tutup</button>
+          </div>
           <div id="calEditorBody"><p class="sub">Ketuk salah satu tanggal di kalender untuk mencatat atau mengubah entrinya.</p></div>
-        </div>
-        <div class="card">
-          <h2>Episode &amp; Analisis</h2>
-          <p class="sub">Satu episode = rangkaian hari berdarah yang jedanya kurang dari 15 hari (mengikuti Android). Tekan Analisis untuk memuat fase-fase episode itu ke kalkulator dan menghitungnya.</p>
-          <div id="calEpisodes"></div>
-          <p class="hint" id="calEpisodeNote"></p>
-          <p class="hint">Episode yang sudah selesai otomatis masuk Riwayat dan memperbarui adat saat catatan kalender disimpan (sinkronisasi langkah 5).</p>
         </div>
       </div>
       <div id="viewQadha" class="hidden">
@@ -740,14 +764,15 @@ button.qcheck:active{transform:scale(.92)}
    ============================================================ */
 var HOUR = 3600000, DAY = 86400000, D15 = 15 * DAY, D60 = 60 * DAY;
 var COLORS = {
-  HITAM:  { score: 5, label: "Hitam",  css: "#26221f" },
-  MERAH:  { score: 4, label: "Merah",  css: "#b3364a" },
-  COKLAT: { score: 3, label: "Coklat", css: "#8a5a33" },
-  KUNING: { score: 2, label: "Kuning", css: "#c9a227" },
-  KERUH:  { score: 1, label: "Keruh",  css: "#b9b3a4" }
+  HITAM:  { score: 5, label: "Hitam",  css: "#212121" },
+  MERAH:  { score: 4, label: "Merah",  css: "#d32f2f" },
+  COKLAT: { score: 3, label: "Coklat", css: "#795548" },
+  KUNING: { score: 2, label: "Kuning", css: "#f57f17" },
+  KERUH:  { score: 1, label: "Keruh",  css: "#757575" }
 };
 var PRAYER_LABEL = { SUBUH: "Subuh", DZUHUR: "Dzuhur", ASHAR: "Ashar", MAGHRIB: "Maghrib", ISYA: "Isya" };
 var MONTHS_ID = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+var MONTHS_FULL_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 
 function scoreOf(iv){ return COLORS[iv.color].score; }
 function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
@@ -1346,20 +1371,38 @@ function calculateHaid(inp, ctx){
   var firstBloodBleedMs = blocks.length >= 2
     ? firstBloodBlocks.reduce(function(a, b){ return a + (b.end - b.start); }, 0)
     : firstBloodSpanMs;
-  /* AKAR 6a (HaidEngine.kt:867-876, 892-895): Takmilah hanya bila darah
-     pertama SERAGAM satu skor, dan BUKAN kategori 4 eksplisit (hanya
-     adatMemory LENGKAP saja tidak mematikan 3A). */
+  /* KEPUTUSAN 2 Des 2026 (pengguna, setelah verifikasi Shamela):
+     Takmilah MENANG atas adat maupun tamyiz pada pola ini, termasuk
+     bila kategori Golongan 4 eksplisit. Kunci lama AKAR 6a (Tuhfatun
+     Niswah cet. 43: cabang adat didahulukan, 3A dilewati) DICABUT.
+     Dalil: Tuhfat al-Muhtaj 1/399-400 (mu'tadah 5/14 = 1 hari
+     penyempurna + 5 haid + 15 suci, daur 20); Bughyah hlm. 61
+     (Abu Makhramah: ashahh takmilah juga untuk mu'tadah);
+     Nihayah al-Muhtaj 1/340; al-Ghayah (bab adat + tamyiz).
+     Kenapa tamyiz tidak menang: Hasyiyah asy-Syarwani, "ghairu
+     mumayyizah" di bab ini = mumayyizah yang kehilangan satu syarat
+     tamyiz, karena masa naqa' dihukumi darah lemah dan kurang dari
+     15 hari (minimal suci), jadi tamyiznya cacat.
+     BATAS RUANG LINGKUP (jaga audit Tuhfatun Niswah cet. 43):
+     Takmilah hanya bila darah pertama SUDAH memenuhi adat (atau
+     tidak ada adat). Bila darah pertama LEBIH PENDEK dari adat,
+     episodenya masih terbuka di bawah aturan adat dan 3A tidak
+     berlaku (kasus I27/I28, cet. 43: hari ke-6 tidak bisa dihukumi
+     haid, sebab darah berhenti dan tidak diapit 2 darah haid). */
   var firstBloodScores = {};
   intervals.forEach(function(i){
     if (i.end > minStart && i.start < split.cycle1End) firstBloodScores[scoreOf(i)] = 1;
   });
   var firstBloodUniform = Object.keys(firstBloodScores).length <= 1;
-  var isExplicitGolongan4 = inp.haidCategory === "4";
-  if (split.separated && split.gapDays >= 0.05 && split.gapDays <= 14.99 && totalMs > D15 && firstBloodContinuous && firstBloodUniform && !isExplicitGolongan4 && firstBloodSpanMs <= D15){
+  var firstBloodMeetsAdat = !inp.hasAdat || inp.adatMemory === "BELUM" || !(inp.adatDays > 0) || firstBloodSpanMs >= inp.adatDays * DAY;
+  if (split.separated && split.gapDays >= 0.05 && split.gapDays <= 14.99 && totalMs > D15 && firstBloodContinuous && firstBloodUniform && firstBloodMeetsAdat && firstBloodSpanMs <= D15){
     var gapTxt = (Math.round(split.gapDays * 10) / 10).toString().replace(".", ",");
     var refTakmilah = [
       ref("Tuhfatun Niswah", "Bab Menyempurnakan Masa Suci (Takmilatan lit-Tuhri), cet. 11 / PDF 14", "Contoh: 10 hari darah, 8 hari suci, 12 hari darah: 10 darah = haid, 8 suci = naqa', 7 hari awal darah kedua = penyempurna suci (istihadhah), 5 hari sisa darah kedua = haid baru."),
-      ref("Uyunul Masa-il Linnisa' (Lirboyo)", "Bab II: Batas Minimal Suci Antara Dua Haid, hal. 24", "Jika seorang wanita melihat darah sebelum genapnya masa minimal suci (15 hari), maka darah tersebut mula-mula menyempurnakan masa suci (sebagai istihadhah), dan darah sisanya adalah haid baru jika memenuhi syarat haid.", "فإن رأت دما دون أقل الطهر كملت به الطهر وكان ما بقي حيضا إن صلح له")
+      ref("Uyunul Masa-il Linnisa' (Lirboyo)", "Bab II: Batas Minimal Suci Antara Dua Haid, hal. 24", "Jika seorang wanita melihat darah sebelum genapnya masa minimal suci (15 hari), maka darah tersebut mula-mula menyempurnakan masa suci (sebagai istihadhah), dan darah sisanya adalah haid baru jika memenuhi syarat haid.", "فإن رأت دما دون أقل الطهر كملت به الطهر وكان ما بقي حيضا إن صلح له"),
+      ref("Tuhfat al-Muhtaj fi Syarh al-Minhaj (Ibnu Hajar al-Haitami)", "Juz 1, hal. 399-400", "Contoh kitab untuk mu'tadah (punya adat 5 hari): haid 5 hari, suci 14 hari, darah kembali dan berlanjut. Sehari semalam dari awal darah yang kembali dihukumi suci sebagai penyempurna, lalu 5 hari haid, lalu 15 hari suci, dan daurnya berjalan 20 hari. Berlaku juga untuk mu'tadah yang bisa membedakan warna darah. Dikutip senada dalam Nihayah al-Muhtaj (ar-Ramli) Juz 1 hal. 340.", "فَإِنْ كَانَتْ مُبْتَدَأَةً فَغَيْرُ مُمَيِّزَةٍ أَوْ مُعْتَادَةً عَمِلَتْ بِعَادَتِهَا كَمَا قَالُوهُ فِيمَا لَوْ رَأَتْ خَمْسَتَهَا الْمَعْهُودَةَ أَوَّلَ الشَّهْرِ، ثُمَّ نَقَاءَ أَرْبَعَةَ عَشَرَ، ثُمَّ عَادَ الدَّمُ وَاسْتَمَرَّ فَيَوْمٌ وَلَيْلَةٌ مِنْ أَوَّلِ الْعَائِدِ طُهْرٌ، ثُمَّ تَحِيضُ خَمْسَةَ أَيَّامٍ مِنْهُ وَيَسْتَمِرُّ دَوْرُهَا عِشْرِينَ"),
+      ref("Bughyah al-Mustarsyidin (Ba'alawi)", "Hal. 61, mas'alah ya", "Pernyataan Abu Makhramah yang dinilai ashahh: takmilah berlaku juga untuk mu'tadah. Penulis Bughyah menandai adanya pertentangan dengan fatwa dasar (mu'tadah kembali ke adat) lalu mendamaikannya lewat Tuhfah: kembali ke adat maksudnya adat yang baru, yaitu 15 hari suci dan 5 hari haid.", "فَالْأَصَحُّ أَنَّ يَوْمًا مِنْ أَوَّلِ الْعَائِدِ اسْتِحَاضَةٌ تَكْمِيلًا لِلطُّهْرِ، وَخَمْسَةً بَعْدَهُ حَيْضٌ، وَخَمْسَةَ عَشَرَ طُهْرٌ وَهَكَذَا وَيَصِيرُ دَوْرُهَا عِشْرِينَ"),
+      ref("Hasyiyah asy-Syarwani 'ala Tuhfat al-Muhtaj", "Juz 1, hal. 399-400", "Kenapa tamyiz tidak menang walau darah bisa dibedakan warnanya: 'ghairu mumayyizah' di bab ini artinya perempuan yang bisa membedakan warna tetapi kehilangan satu syarat tamyiz, karena masa naqa' (jeda suci) dihukumi seperti darah lemah dan kurang dari 15 hari, yaitu batas minimal suci. Jadi tamyiznya cacat dan yang berlaku adalah takmilah.", "وَإِنَّمَا كَانَتْ فَاقِدَةَ شَرْطِ تَمْيِيزٍ لِأَنَّ زَمَنَ النَّقَاءِ حُكْمُهُ حُكْمُ الضَّعِيفِ، وَقَدْ نَقَصَ عَنْ أَقَلِّ الطُّهْرِ")
     ];
     if (firstBloodBleedMs < DAY){
       var secondDur = maxEnd - split.cycle2Start;
@@ -1392,7 +1435,7 @@ function calculateHaid(inp, ctx){
     var takEnd = split.cycle2Start + Math.min(yMs, maxEnd - split.cycle2Start);
     var yTxt = (Math.round(yDays * 10) / 10).toString().replace(".", ",");
     r.category = "Istihadhah Takmilatan lit-Tuhri";
-    r.detection = "Terdeteksi adanya jeda suci " + gapTxt + " hari di sela dua darah dalam siklus melampaui 15 hari. Karena jeda suci kurang dari 15 hari, " + yTxt + " hari pertama darah kedua dihukumi Takmilatan lit-Tuhri (Istihadhah) untuk menggenapkan masa suci menjadi 15 hari.";
+    r.detection = "Terdeteksi adanya jeda suci " + gapTxt + " hari di sela dua darah dalam siklus melampaui 15 hari. Karena jeda suci kurang dari 15 hari, " + yTxt + " hari pertama darah kedua dihukumi Takmilatan lit-Tuhri (Istihadhah) untuk menggenapkan masa suci menjadi 15 hari. Takmilah berlaku juga untuk mu'tadah yang bisa membedakan warna darah (Tuhfat al-Muhtaj 1/399-400, Bughyah al-Mustarsyidin hlm. 61), karena masa naqa' yang kurang dari 15 hari membuat tamyiznya cacat (Hasyiyah asy-Syarwani).";
     r.segments = [
       S("Masa Haid Pertama", minStart, split.cycle1End, "HAID", "Darah pertama dihukumi haid sah."),
       S("Masa Suci Pemisah (Naqa')", split.cycle1End, split.cycle2Start, "SUCI", "Jeda suci " + gapTxt + " hari (kurang dari 15 hari)."),
@@ -2291,6 +2334,38 @@ var COLOR_OPTS = Object.keys(COLORS).map(function(k){
   return '<option value="' + k + '">' + COLORS[k].label + " (skor " + COLORS[k].score + ")</option>";
 }).join("");
 
+/* Kotak tanggal/waktu gaya aplikasi: tampilkan nilai datetime-local
+   sebagai "Rab, 02 Des 2026" + "13:07 WIB" (BloodIntervalEditor.kt:
+   "EEE, dd MMM yyyy" + "HH:mm 'WIB"); input aslinya transparan menutupi
+   kotak dan membuka pemilih bawaan browser saat diketuk. */
+var DTBOX_DAYS = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+var DTBOX_MONTHS = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function dtBoxParts(val){
+  var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(val || "");
+  if (!m) return null;
+  var d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return { date: DTBOX_DAYS[d.getDay()] + ", " + m[3] + " " + DTBOX_MONTHS[+m[2] - 1] + " " + m[1], time: m[4] + ":" + m[5] + " WIB" };
+}
+function dtBoxHtml(label, cls, val, idAttr){
+  var p = dtBoxParts(val);
+  return '<div class="dtbox"><span class="dtbox-lbl">' + esc(label) + '</span>' +
+    '<span class="dtbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="dtbox-date' + (p ? "" : " dtbox-empty") + '">' + (p ? esc(p.date) : "Pilih tanggal") + '</span></span>' +
+    '<span class="dtbox-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="dtbox-time' + (p ? "" : " dtbox-empty") + '">' + (p ? esc(p.time) : "Pilih jam") + '</span></span>' +
+    '<input type="datetime-local" class="' + cls + ' dtbox-input"' + (idAttr ? ' id="' + idAttr + '"' : "") + ' value="' + esc(val || "") + '"></div>';
+}
+function dtBoxSync(input){
+  var box = input.closest ? input.closest(".dtbox") : null;
+  if (!box) return;
+  var p = dtBoxParts(input.value);
+  var de = box.querySelector(".dtbox-date");
+  if (de){ de.textContent = p ? p.date : "Pilih tanggal"; de.classList.toggle("dtbox-empty", !p); }
+  var te = box.querySelector(".dtbox-time");
+  if (te){ te.textContent = p ? p.time : "Pilih jam"; te.classList.toggle("dtbox-empty", !p); }
+}
+function dtBoxSyncAll(){
+  var list = document.querySelectorAll(".dtbox-input");
+  for (var i = 0; i < list.length; i++) dtBoxSync(list[i]);
+}
 function phaseRow(startVal, endVal, color){
   var div = document.createElement("div");
   div.className = "phase app-phasecard";
@@ -2301,8 +2376,7 @@ function phaseRow(startVal, endVal, color){
   }).join("");
   div.innerHTML =
     '<div class="phase-head"><span style="display:flex;align-items:center;gap:12px"><span class="app-phasedrop"><svg viewBox="0 0 24 24"><path d="M12,2.5 C12,2.5 5.5,9.4 5.5,14 A6.5,6.5 0 0,0 18.5,14 C18.5,9.4 12,2.5 12,2.5 Z" fill="#D4AF37"/></svg></span><b>Fase darah</b></span><button type="button" class="btn small danger rm-phase">Hapus</button></div>' +
-    '<div class="row2"><div><label class="f">Mulai keluar</label><input type="datetime-local" class="p-start" value="' + startVal + '"></div>' +
-    '<div><label class="f">Berhenti</label><input type="datetime-local" class="p-end" value="' + endVal + '"></div></div>' +
+    '<div class="dtbox-pair">' + dtBoxHtml("Mulai Keluar", "p-start", startVal) + dtBoxHtml("Berhenti", "p-end", endVal) + '</div>' +
     '<label class="f">Warna darah (kekuatan)</label>' +
     '<div class="app-colordots">' + dotsHtml + '</div>' +
     '<select class="p-color" style="display:none" aria-hidden="true" tabindex="-1">' + COLOR_OPTS + "</select>";
@@ -2417,38 +2491,69 @@ var STATUS_DOT = { HAID: "var(--st-haid)", NIFAS: "var(--st-nifas)", ISTIHADHAH:
 
 /* ---------- Merge visual: ringkasan hasil gaya Android ---------- */
 var RING_C = 628.3;
-function resultShortTitle(r){
+/* Status utama hasil — prioritas sama seperti aplikasi (Istihadhah >
+   Nifas > Haid > Suci); dipakai judul, lingkaran, dan deskripsi. */
+function resultPrimaryStatus(r){
   var c = r.category || "";
+  if (c.indexOf("Istihadhah") >= 0 || r.istihadhahSegment) return "Istihadhah";
   if (c.indexOf("Nifas") >= 0) return "Nifas";
-  if (c.indexOf("Istihadhah") >= 0) return "Istihadhah";
+  if (c.indexOf("Haid") >= 0) return "Haid";
+  if (c.indexOf("Suci") >= 0) return "Suci";
   if (c.indexOf("Ihtiyath") >= 0) return "Ihtiyath";
   if (c.indexOf("Fasad") >= 0 || c.indexOf("Rusak") >= 0) return "Fasad";
   return "Haid";
 }
+function resultShortTitle(r){
+  return resultPrimaryStatus(r);
+}
+/* Nama bulan Hijriah ditulis sendiri (bukan dari Intl): nama bulan dari
+   Intl berbeda-beda di tiap HP (pernah muncul "Juni" + era "SM" di
+   Chrome HP), sedangkan angka hari/bulan/tahun-nya benar. */
+var HIJRI_MONTHS_ID = ["Muharram", "Safar", "Rabiul Awal", "Rabiul Akhir", "Jumadil Awal", "Jumadil Akhir", "Rajab", "Syakban", "Ramadan", "Syawal", "Zulkaidah", "Zulhijah"];
 function resultGregHijri(d){
   var greg = "";
   try{ greg = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long" }).format(d); }catch(e){ greg = d.getDate() + " " + MONTHS_ID[d.getMonth()]; }
   var hij = "";
   try{
-    hij = new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(d);
-    hij = hij.replace(/ H$/, "").replace(/Jumadilakhir/i, "Jumadil Akhir").replace(/Jumadilawal/i, "Jumadil Awal")
-      .replace(/Rabiulakhir/i, "Rabiul Akhir").replace(/Rabiulawal/i, "Rabiul Awal");
+    var parts = new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" }).formatToParts(d);
+    var pd = 0, pm = 0, py = 0;
+    parts.forEach(function(p){ if (p.type === "day") pd = parseInt(p.value, 10) || 0; if (p.type === "month") pm = parseInt(p.value, 10) || 0; if (p.type === "year") py = parseInt(p.value, 10) || 0; });
+    if (pd && pm >= 1 && pm <= 12 && py) hij = pd + " " + HIJRI_MONTHS_ID[pm - 1] + " " + py;
   }catch(e){ hij = ""; }
+  if (!hij){
+    try{
+      hij = new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(d);
+      hij = hij.replace(/ H$/, "").replace(/ SM$/, "").replace(/Jumadilakhir/i, "Jumadil Akhir").replace(/Jumadilawal/i, "Jumadil Awal")
+        .replace(/Rabiulakhir/i, "Rabiul Akhir").replace(/Rabiulawal/i, "Rabiul Awal");
+    }catch(e){ hij = ""; }
+  }
   return hij ? greg + " · " + hij : greg;
 }
+/* Strip 14 hari seperti aplikasi: acuan = hari ini atau akhir darah
+   terakhir (mana yang lebih baru); titik berwarna menurut status periode
+   yang paling lama menutupi hari itu. */
+var RESULT_DOT = { HAID: "#C0392B", NIFAS: "#8E44AD", ISTIHADHAH: "#D35400", SUCI: "#266E52", IHTIYATH: "#7F8C8D" };
 function resultWeekStrip(r){
   var periods = r.periods || [];
-  var endMs = periods.length ? periods[periods.length - 1].end : Date.now();
-  var end = new Date(endMs);
+  var latestEnd = periods.length ? periods[periods.length - 1].end : 0;
+  var ref = new Date(Math.max(Date.now(), latestEnd));
   var dowNames = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
   var out = "";
-  for (var i = 6; i >= 0; i--){
-    var d = new Date(end.getFullYear(), end.getMonth(), end.getDate() - i);
+  for (var i = 13; i >= 0; i--){
+    var d = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() - i);
     var dayStart = d.getTime(), dayEnd = dayStart + DAY;
-    var st = "";
-    periods.forEach(function(p){ if (p.start < dayEnd && p.end > dayStart) st = p.status; });
-    var cls = "app-daychip" + ((st === "HAID" || st === "NIFAS") ? " haid" : (st ? " suci" : ""));
-    out += '<div class="' + cls + '"><div class="dow">' + dowNames[d.getDay()] + '</div><div class="dnum">' + d.getDate() + '</div><div class="ddot"></div></div>';
+    var best = "", bestOv = 0, hasBlood = false;
+    periods.forEach(function(p){
+      if (p.start < dayEnd && p.end > dayStart){
+        var ov = Math.min(p.end, dayEnd) - Math.max(p.start, dayStart);
+        if (ov > bestOv){ bestOv = ov; best = p.status; }
+        if (p.status === "HAID" || p.status === "NIFAS" || p.status === "ISTIHADHAH") hasBlood = true;
+      }
+    });
+    var dot = RESULT_DOT[best] || "#BDC3C7";
+    var cls = "app-daychip" + (hasBlood ? " bleed" : "");
+    var border = hasBlood ? ' style="border-color:' + dot + '88"' : "";
+    out += '<div class="' + cls + '"' + border + '><div class="dow">' + dowNames[d.getDay()] + '</div><div class="dnum">' + d.getDate() + '</div><div class="ddot" style="background:' + dot + '"></div></div>';
   }
   return '<div class="app-weekstrip">' + out + '</div>';
 }
@@ -2462,24 +2567,50 @@ function resultSummaryHtml(r){
     '<a href="#" id="resultCalLink">Kalender &amp; Rincian &rsaquo;</a></div>';
   h += resultWeekStrip(r);
   var periods = r.periods || [];
-  var isNifas = (r.category || "").indexOf("Nifas") >= 0;
-  var maxDays = isNifas ? 60 : 15;
-  var spanMs = periods.length ? (periods[periods.length - 1].end - periods[0].start) : DAY;
-  var days = Math.max(1, Math.ceil(spanMs / DAY));
-  var p = Math.min(1, days / maxDays);
-  var arc = Math.round(RING_C * p);
+  var primary = resultPrimaryStatus(r);
+  /* Durasi hero dari hasil engine (jam persis), seperti aplikasi. */
+  var heroHours = 0;
+  periods.forEach(function(p){ heroHours += (p.end - p.start) / 3600000; });
+  var days = Math.floor(heroHours / 24);
+  var remHours = Math.floor(heroHours % 24);
+  var subLabel = primary === "Istihadhah" ? "Istihadhah tidak memiliki batas maksimal" :
+    primary === "Nifas" ? "Nifas maksimal 60 hari" :
+    primary === "Haid" ? "Haid maksimal 15 hari" :
+    primary === "Suci" ? "Masa suci minimal 15 hari" :
+    "Berdasarkan kaidah fiqih Syafi'iyyah";
+  var sweepDeg = primary === "Istihadhah" ? 270 :
+    primary === "Nifas" ? Math.max(30, Math.min(360, days / 60 * 360)) :
+    (primary === "Haid" || primary === "Suci") ? Math.max(30, Math.min(360, days / 15 * 360)) : 180;
+  var arc = Math.round(RING_C * sweepDeg / 360);
+  /* Knob di ujung busur (busur mulai dari jam 3 di koordinat SVG). */
+  var knobAng = (arc / RING_C) * 2 * Math.PI;
+  var kx = (115 + 100 * Math.cos(knobAng)).toFixed(1);
+  var ky = (115 + 100 * Math.sin(knobAng)).toFixed(1);
   h += '<div class="app-ringwrap">' +
     '<svg class="app-ring" viewBox="0 0 230 230" aria-hidden="true">' +
     '<circle class="track" cx="115" cy="115" r="100"></circle>' +
-    '<circle class="arc" cx="115" cy="115" r="100" stroke-dasharray="' + arc + ' ' + (628 - arc) + '" stroke-dashoffset="256"></circle></svg>' +
+    '<g class="app-ring-spin">' +
+    '<circle class="arc" cx="115" cy="115" r="100" stroke-dasharray="' + arc + ' ' + (628 - arc) + '" stroke-dashoffset="0"></circle>' +
+    '<circle class="knob" cx="' + kx + '" cy="' + ky + '" r="5"></circle>' +
+    '<circle class="knob-in" cx="' + kx + '" cy="' + ky + '" r="2.5"></circle>' +
+    '</g></svg>' +
     '<div class="app-ringcenter">' +
     '<svg class="ringicon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg>' +
     '<div class="num">' + days + '</div>' +
-    '<div class="lbl">hari berjalan</div>' +
-    '<div class="sub2">' + (isNifas ? "Nifas maksimal 60 hari" : "Haid maksimal 15 hari") + '</div></div></div>';
-  h += '<div class="app-resulttitle">' + esc(resultShortTitle(r)) + '</div>';
+    '<div class="lbl">' + (remHours > 0 ? "hari " + remHours + " jam berjalan" : "hari berjalan") + '</div>' +
+    '<div class="sub2">' + esc(subLabel) + '</div></div></div>';
+  h += '<div class="app-resulttitle">' + esc(primary) + '</div>';
   h += '<div style="text-align:center"><span class="app-statuschip">' + esc(r.category) + '</span></div>';
-  if (r.detection) h += '<p class="app-resultdesc" style="margin-top:16px">' + esc(r.detection) + '</p>';
+  /* Deskripsi singkat tetap per status, seperti aplikasi (bukan teks
+     deteksi yang panjang; deteksi lengkap ada di "Kenapa begini?"). */
+  var RESULT_DESC = {
+    "Istihadhah": "Ini darah penyakit, bukan haid. Shalat dan puasa tetap wajib. Sebelum setiap shalat: bersihkan darah, sumpal bila perlu, wudhu setelah masuk waktu shalat, lalu segera shalat.",
+    "Haid": "Darah yang keluar memenuhi syarat haid. Shalat dan puasa haram dikerjakan dan tidak sah. Setelah darah berhenti sempurna, wajib mandi besar sebelum kembali menunaikan shalat.",
+    "Nifas": "Darah yang keluar setelah melahirkan dihukumi sebagai darah nifas. Shalat dan puasa haram dikerjakan. Wajib mandi besar setelah darah nifas berhenti sempurna.",
+    "Suci": "Masa jeda bersih dihukumi sebagai masa suci yang sah. Shalat dan puasa wajib ditunaikan seperti biasa."
+  };
+  var desc = RESULT_DESC[primary] || r.statusSummary || r.shalatConsequence || "";
+  if (desc) h += '<p class="app-resultdesc" style="margin-top:16px">' + esc(desc) + '</p>';
   h += '<button class="app-resultwhy" type="button" id="whyBtn">Kenapa begini?</button>';
   return h;
 }
@@ -2491,87 +2622,43 @@ function render(r){
   b.classList.remove("hidden");
   var h = "";
   h += resultSummaryHtml(r);
-  if (r.tamyiz){
-    h += '<div class="tamyiz-box"><b>Pemeriksaan Tamyiz: ' + (r.tamyiz.valid ? '<span class="ok">SAH</span>' : '<span class="no">TIDAK SAH</span>') + "</b>" +
-      esc(r.tamyiz.reason) +
-      (r.tamyiz.strong ? "<br/>Total darah kuat: " + durText(r.tamyiz.strong) + (r.tamyiz.hasSecond ? " · Ada darah kuat kedua" + (r.tamyiz.weakGap ? " · Jeda darah lemah: " + durText(r.tamyiz.weakGap) : "") : "") : "") + "</div>";
-  }
-
-  if (r.segments && r.segments.length){
-    h += '<h3 class="sec">Segmen Periode</h3>';
-    r.segments.forEach(function(s){
-      h += '<div class="segitem"><span class="dot" style="background:' + (STATUS_DOT[s.status] || "#888") + '"></span><div>' +
-        '<span class="t">' + esc(s.title) + '</span> <span class="st st-' + s.status + '">' + (STATUS_LABEL[s.status] || s.status) + "</span>" +
-        '<div class="r">' + fmtRange(s.start, s.end) + " · " + durText(s.end - s.start) + "</div>" +
-        (s.desc ? '<div class="d">' + esc(s.desc) + "</div>" : "") + "</div></div>";
+  /* Halaman hasil ringkas gaya aplikasi: hanya ringkasan + tanda +
+     daftar qadha + tombol simpan/bagi + disclaimer. Rincian lengkap
+     (segmen, konsekuensi, referensi, tamyiz, gol. 6, panduan, fase)
+     pindah ke dialog "Kenapa begini?" dan "Kalender & Rincian". */
+  var flagged = (r.periods || []).filter(function(p){ return p.needsGhusl || p.needsWudhu || p.needsQadha; });
+  if (flagged.length){
+    h += '<div class="app-flags"><b>Tanda yang perlu diperhatikan:</b>';
+    flagged.forEach(function(p){
+      var fl = [];
+      if (p.needsGhusl) fl.push("perlu mandi besar");
+      if (p.needsWudhu) fl.push("perlu wudhu");
+      if (p.needsQadha) fl.push("perlu qadha");
+      h += '<div class="flag">• ' + esc(STATUS_LABEL[p.status] || p.status) + ': ' + esc(fl.join(", ")) + '</div>';
     });
-  }
-
-  h += '<h3 class="sec">Konsekuensi Ibadah</h3><div class="kv">';
-  if (r.shalat) h += '<p><span class="lbl">Shalat</span>' + esc(r.shalat) + "</p>";
-  if (r.puasa) h += '<p><span class="lbl">Puasa</span>' + esc(r.puasa) + "</p>";
-  if (r.mandi) h += '<p><span class="lbl">Mandi Wajib</span>' + esc(r.mandi) + "</p>";
-  if (r.mandiArab) h += '<div class="arab" lang="ar">' + esc(r.mandiArab) + "</div>";
-  h += "</div>";
-
-  if (r.qadhaList && r.qadhaList.length){
-    h += '<h3 class="sec">Daftar Shalat Qadha / Ada\'</h3><ul class="qadha">' +
-      r.qadhaList.map(function(q){ return "<li>" + esc(q) + "</li>"; }).join("") + "</ul>";
+    h += '</div>';
   }
   if (r.qadhaList && r.qadhaList.length){
-    h += '<button type="button" class="btn primary" id="qadhaSaveBtn">Simpan ke Daftar Qadha</button>' +
-      '<p class="hint" id="qadhaSaveNote">Menyimpan seluruh daftar di atas ke halaman Qadha (tanggal shalat yang terlewat, alasan: hasil kalkulator ini).</p>';
+    h += '<div class="app-qadhalist"><b>Shalat yang wajib diqadha (' + r.qadhaList.length + ' waktu):</b>';
+    r.qadhaList.forEach(function(q){ h += '<div class="flag">• ' + esc(q) + '</div>'; });
+    h += '<p class="hint">Daftar ini akan dicatat ke menu Qadha saat Anda menekan Simpan Riwayat.</p></div>';
   }
-
-  if (r.periods && r.periods.length){
-    h += '<h3 class="sec">Rincian Periode</h3>';
-    r.periods.forEach(function(p){
-      h += '<div class="period"><div class="ph"><span class="st st-' + p.status + '">' + (STATUS_LABEL[p.status] || p.status) + "</span>" +
-        '<span><span class="need ' + (p.needsGhusl ? "yes" : "") + '">Mandi: ' + (p.needsGhusl ? "Wajib" : "—") + "</span> " +
-        '<span class="need ' + (p.needsWudhu ? "yes" : "") + '">Wudhu: ' + (p.needsWudhu ? "Wajib" : "—") + "</span> " +
-        '<span class="need ' + (p.needsQadha ? "yes" : "") + '">Qadha: ' + (p.needsQadha ? "Wajib" : "—") + "</span></span></div>" +
-        '<div class="pr">' + fmtRange(p.start, p.end) + " · " + durText(p.end - p.start) + "</div>" +
-        (p.reason ? '<div class="rs">' + esc(p.reason) + "</div>" : "") + "</div>";
-    });
-  }
-
-  if (r.cat6 && r.cat6.valid){
-    h += '<h3 class="sec">Detail Perhitungan Golongan 6</h3><div class="kv"><p>' + esc(r.cat6.summary) + "</p>" +
-      '<p class="hint">Kandidat posisi haid yang sah: ' + r.cat6.validCandidates.map(function(c){ return "hari " + c.start + "–" + c.end; }).join("; ") +
-      " · Tereliminasi oleh hari suci: " + r.cat6.elimPure.length + " · Tereliminasi oleh hari haid: " + r.cat6.elimHaid.length + "</p></div>";
-  }
-
-  if (r.careGuide){
-    h += '<h3 class="sec">Panduan Bersuci Mustahadhah</h3>';
-    var parts = r.careGuide.split("\n");
-    h += '<div class="guide">' + parts.map(function(line){
-      if (/^[؀-ۿ]/.test(line)) return '<span class="arab" style="display:block" lang="ar">' + esc(line) + "</span>";
-      return esc(line);
-    }).join("\n") + "</div>";
-  }
-
-  if (r.advice) h += '<h3 class="sec">Catatan Medis &amp; Ruhani</h3><div class="warnbox">' + esc(r.advice) + "</div>";
-
-  if (r.phaseBreakdowns && r.phaseBreakdowns.length){
-    h += '<h3 class="sec">Rincian Fase Darah</h3><ul class="phase-list">' +
-      r.phaseBreakdowns.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
-  }
-
-  if (r.references && r.references.length){
-    h += '<h3 class="sec">Referensi Kitab</h3>';
-    r.references.forEach(function(x){
-      h += '<div class="ref"><span class="k">' + esc(x.kitab) + '</span> <span class="p">— ' + esc(x.page) + "</span>" +
-        (x.explain ? '<div>' + esc(x.explain) + "</div>" : "") +
-        (x.arab ? '<div class="arab" lang="ar">' + esc(x.arab) + "</div>" : "") + "</div>";
-    });
-  }
+  h += '<div class="app-resultactions">' +
+    '<button type="button" class="btn primary" id="resultSaveBtn">Simpan Riwayat</button>' +
+    '<button type="button" class="app-sharebtn" id="resultShareBtn" aria-label="Bagikan hasil"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4"/></svg></button></div>';
+  h += '<div class="app-savebanner hidden" id="resultSaveBanner">✓ Riwayat berhasil disimpan</div>';
+  h += '<div class="app-disclaimer"><span aria-hidden="true">ⓘ</span> Belum ditinjau ulama. <button type="button" class="linklike" id="resultDisclaimerBtn">Selengkapnya</button></div>';
   b.innerHTML = h;
   var wb = $("whyBtn");
   if (wb) wb.addEventListener("click", function(){ if (typeof openWhyDialog === "function") openWhyDialog(); });
   var rcl = $("resultCalLink");
   if (rcl) rcl.addEventListener("click", function(ev){ if (ev) ev.preventDefault(); if (typeof openRincianDialog === "function") openRincianDialog(); });
-  var qsb = $("qadhaSaveBtn");
-  if (qsb){ qsb.addEventListener("click", function(){ qadhaSaveFromResult(r, qsb); }); }
+  var rsb = $("resultSaveBtn");
+  if (rsb) rsb.addEventListener("click", function(){ saveResultToHistory(rsb); });
+  var rsh = $("resultShareBtn");
+  if (rsh) rsh.addEventListener("click", function(){ shareResult(r); });
+  var rdb = $("resultDisclaimerBtn");
+  if (rdb) rdb.addEventListener("click", function(){ if (typeof openDisclaimerDialog === "function") openDisclaimerDialog(); });
   if (typeof showCalcScreen === "function") showCalcScreen(4);
   else $("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -2586,11 +2673,37 @@ function doCalculate(){
   }
   errBox.classList.remove("show");
   var r = calculate(rd.inp);
-  /* Langkah 3 — Riwayat: simpan sinkron di sini, SEBELUM render, supaya
-     hasil tidak hilang bila pengguna menutup halaman sebelum render selesai. */
-  histSaveFromResult(rd.inp, r);
+  /* Simpan manual seperti aplikasi: tombol "Simpan Riwayat" di layar
+     hasil (saveResultToHistory). Dulu otomatis di sini, tapi tiap hitung
+     ulang menambah entri riwayat baru yang sama. */
+  window.__kfwLastInput = rd.inp;
   render(r);
   return r;
+}
+
+/* Simpan hasil ke Riwayat + daftar Qadha, sekali saja (tombol lalu
+   nonaktif supaya tidak ganda), seperti tombol Simpan Riwayat aplikasi. */
+function saveResultToHistory(btn){
+  var inp = window.__kfwLastInput, r = window.__kfwLastResult;
+  if (!inp || !r) return;
+  histSaveFromResult(inp, r);
+  if (typeof qadhaSaveFromResult === "function") qadhaSaveFromResult(r, null);
+  if (btn){ btn.disabled = true; btn.textContent = "Tersimpan ✓"; }
+  var b = $("resultSaveBanner");
+  if (b) b.classList.remove("hidden");
+}
+function shareResult(r){
+  var text = "Hasil Fiqih Wanita:\nStatus: " + (r.category || "") + "\nRingkasan: " + (r.statusSummary || "") + "\nPanduan: " + (r.shalatConsequence || "");
+  if (navigator.share){ navigator.share({ title: "Hasil Fiqih Wanita", text: text }).catch(function(){}); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      var b = $("resultSaveBanner");
+      if (b){ b.textContent = "✓ Hasil disalin ke papan klip"; b.classList.remove("hidden"); }
+    }).catch(function(){});
+    return;
+  }
+  var b2 = $("resultSaveBanner");
+  if (b2){ b2.textContent = "Bagikan tidak tersedia di peramban ini"; b2.classList.remove("hidden"); }
 }
 $("calcBtn").addEventListener("click", function(){ doCalculate(); });
 
@@ -2620,6 +2733,15 @@ function updateHints(){
 $("phases").addEventListener("input", updateHints);
 $("phases").addEventListener("change", updateHints);
 $("phases").addEventListener("click", function(){ setTimeout(updateHints, 0); });
+/* Kotak tanggal/waktu: bila nilai input datetime-local berubah, perbarui
+   tampilannya ("Rab, 02 Des 2026" + "13:07 WIB"). Fase memakai delegasi
+   (baris dibuat dinamis); draf + nifas diikat langsung (statis). */
+$("phases").addEventListener("input", function(e){ if (e.target && e.target.classList && e.target.classList.contains("dtbox-input")) dtBoxSync(e.target); });
+$("phases").addEventListener("change", function(e){ if (e.target && e.target.classList && e.target.classList.contains("dtbox-input")) dtBoxSync(e.target); });
+["draftStart","draftEnd","deliveryTime","twinTime"].forEach(function(id){
+  var el = $(id);
+  if (el){ el.addEventListener("input", function(){ dtBoxSync(el); }); el.addEventListener("change", function(){ dtBoxSync(el); }); }
+});
 
 /* ---- tampil/sembunyi bagian formulir ---- */
 function syncVisibility(){
@@ -2688,6 +2810,11 @@ function calTodayDayNum(){
 function calFmtDayNum(n){
   var d = new Date(n * DAY + 12 * HOUR);
   return d.getDate() + " " + MONTHS_ID[d.getMonth()] + " " + d.getFullYear();
+}
+/* Format tanggal kartu prediksi seperti aplikasi: "03 Desember 2026". */
+function calFmtDayNumFull(n){
+  var d = new Date(n * DAY + 12 * HOUR);
+  return pad2(d.getDate()) + " " + MONTHS_FULL_ID[d.getMonth()] + " " + d.getFullYear();
 }
 function calDefaultDay(){
   return { hasBlood: true, color: "MERAH", intensity: "SEDANG", start: "08:00", stop: "20:00", intervals: "", notes: "" };
@@ -3388,47 +3515,55 @@ function calShiftMonth(d){
   calView.m = m; calView.y = y;
   calRender();
 }
-function calAdatChanged(){
-  var st = calStoreGet();
-  var h = parseInt($("calAdatHaid").value, 10);
-  var s = parseInt($("calAdatSuci").value, 10);
-  st.adat.haid = isNaN(h) ? 7 : clamp(h, 1, 15);
-  st.adat.suci = isNaN(s) ? 23 : Math.max(15, s);
-  $("calAdatHaid").value = st.adat.haid;
-  $("calAdatSuci").value = st.adat.suci;
-  calStoreSet(st);
-  /* Langkah 5: adat berubah -> parameter beku episode berubah, jadi
-     sinkronisasi ulang kalender -> riwayat/adat + qadha. */
-  if (typeof histSyncCalendar === "function") histSyncCalendar();
-  calRender();
-}
 function calRender(){
   var s = calStoreGet();
   var today = calTodayDayNum();
   var pred = calComputePrediction(s, today);
-  var ph = '<div class="cal-pred"><b>' + esc(pred.title) + '</b><p>' + esc(pred.desc) + '</p>';
-  if (pred.isRough){
-    ph += '<p class="hint">Perkiraan kasar (ghalib), bukan dari datamu.</p>';
-  } else {
-    ph += '<p>Haid berikutnya: <b>' + esc(pred.nextText) + '</b> s/d <b>' + esc(pred.nextStopText) + '</b>';
-    if (pred.daysUntilNext > 0) ph += ' (sekitar ' + pred.daysUntilNext + ' hari lagi)';
-    else if (pred.daysUntilNext === 0) ph += ' (hari ini)';
-    ph += '.</p>';
-    if (pred.isActive && pred.stopText) ph += '<p>Perkiraan berhenti: <b>' + esc(pred.stopText) + '</b>.</p>';
-  }
-  ph += '<p class="hint">' + esc(pred.note) + '</p></div>';
-  $("calPrediction").innerHTML = ph;
+  /* Kartu prediksi dua kotak seperti aplikasi (CalendarScreen.kt:350-545):
+     judul status + peringatan + "Prediksi Berhenti/Datang" + "Siklus
+     Berikutnya/Prediksi Selesai". Paragraf prosa dibuang (duplikat kotak). */
+  var active = !!pred.isActive;
+  var dotColor = active ? "#9e2a2b" : "var(--emerald)";
+  var c1Label = active ? "Prediksi Berhenti" : "Prediksi Datang";
+  var c1Icon = active
+    ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#9e2a2b" stroke-width="2"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" fill="#9e2a2b" stroke="none"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="16" height="16" fill="var(--emerald-deep)"><path d="M8 5v14l11-7z"/></svg>';
+  var c1Num = active ? pred.activeStop : pred.nextStart;
+  var c1Date = (c1Num != null) ? calFmtDayNumFull(c1Num) : (active ? (pred.stopText || "-") : (pred.nextText || "-"));
+  var c1Sub = (!active && pred.daysUntilNext > 0)
+    ? '<span class="cal-predboxsub" style="color:var(--emerald-deep)">' + pred.daysUntilNext + ' hari lagi</span>' : "";
+  var c2Label = active ? "Siklus Berikutnya" : "Prediksi Selesai";
+  var c2Icon = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#c5a059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
+  var c2Num = active ? pred.nextStart : pred.nextStop;
+  var c2Date = (c2Num != null) ? calFmtDayNumFull(c2Num) : (active ? (pred.nextText || "-") : (pred.nextStopText || "-"));
   var w = calDetectWarning(s);
-  var wh = $("calWarning");
+  var ph = '<div class="cal-predcard">' +
+    '<div class="cal-predhead"><span class="cal-preddot" style="background:' + dotColor + '"></span>' +
+    '<b class="cal-predtitle" style="color:' + dotColor + '">' + esc(pred.title) + '</b>' +
+    '<button type="button" class="cal-predinfo" id="calPredInfoBtn" aria-label="Penjelasan prediksi"><svg viewBox="0 0 24 24" fill="none" stroke="#6b726c" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="8" r="1" fill="#6b726c" stroke="none"/></svg></button></div>';
   if (w){
-    wh.innerHTML = '<div class="warnbox"><b>Peringatan: kasus ini perlu dihitung di kalkulator</b><br/>' + esc(w.detail) +
-      '<br/><button type="button" class="btn small" id="calWarnAnalyze" style="margin-top:8px">Analisis Fiqih Lengkap di Kalkulator</button></div>';
-    $("calWarnAnalyze").addEventListener("click", function(){ calAnalyzeSelectedOrLast(); });
-  } else wh.innerHTML = "";
-  $("calMonthTitle").textContent = MONTHS_ID[calView.m] + " " + calView.y;
+    ph += '<div class="warnbox cal-warnbox" style="margin-top:12px"><div class="cal-warntitle"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z" fill="#fef3c7"/><path d="M12 10v4" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#b45309" stroke="none"/></svg><b>Peringatan: kasus ini perlu dihitung di kalkulator</b></div>' +
+      '<span style="color:#78350f">' + esc(w.detail) + '</span>' +
+      '<br/><button type="button" class="btn small cal-warnbtn" id="calWarnAnalyze" style="margin-top:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 18H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V8h2v2zm4 8H9v-2h2v2zm0-4H9v-2h2v2zm0-4H9V8h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V8h2v2z"/></svg>Analisis Fiqih Lengkap di Kalkulator</button></div>';
+  }
+  ph += '<hr class="cal-preddiv"/>' +
+    '<div class="cal-predboxes">' +
+    '<div class="cal-predbox"><div class="cal-predboxlabel">' + c1Icon + '<span>' + c1Label + '</span></div>' +
+    '<b class="cal-predboxdate">' + esc(c1Date) + '</b>' + c1Sub + '</div>' +
+    '<div class="cal-predbox"><div class="cal-predboxlabel">' + c2Icon + '<span>' + c2Label + '</span></div>' +
+    '<b class="cal-predboxdate">' + esc(c2Date) + '</b>' +
+    '<span class="cal-predboxsub" style="color:#8a908a;font-size:10.5px">Kaidah Mazhab Syafi\'i</span></div>' +
+    '</div></div>';
+  $("calPrediction").innerHTML = ph;
+  var pib = $("calPredInfoBtn");
+  if (pib) pib.addEventListener("click", function(){ if (typeof window.openCalPredInfoDialog === "function") window.openCalPredInfoDialog(); });
+  var cwa = $("calWarnAnalyze");
+  if (cwa) cwa.addEventListener("click", function(){ calAnalyzeSelectedOrLast(); });
+  $("calWarning").innerHTML = "";
+  $("calMonthTitle").textContent = MONTHS_FULL_ID[calView.m] + " " + calView.y;
   var cells = calMonthCells(calView.y, calView.m);
   var g = "";
-  ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"].forEach(function(d){ g += '<div class="cal-dow">' + d + '</div>'; });
+  ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"].forEach(function(d, i){ g += '<div class="cal-dow' + (i === 0 ? ' cal-dow-sun' : '') + '">' + d + '</div>'; });
   cells.forEach(function(c){
     var iso = c.y + "-" + pad2(c.m + 1) + "-" + pad2(c.d);
     var dayNum = calDayNum(c.y, c.m + 1, c.d);
@@ -3444,28 +3579,38 @@ function calRender(){
     else if (recordedSuci) cls += " suci";
     else if (fl.predHaid) cls += " pred";
     else if (fl.predSuci) cls += " psuci";
+    if (fl.predStop && !hasBlood) cls += " stop";
     var dot = "";
     if (hasBlood) dot = '<span class="cal-dot" style="background:' + COLORS[e.color].css + '"></span>';
-    else if (fl.predStop) dot = '<span class="cal-dot" style="background:#5c4300"></span>';
-    else if (fl.predHaid) dot = '<span class="cal-dot" style="background:#9e2a2b"></span>';
-    else if (recordedSuci) dot = '<span class="cal-dot" style="background:var(--st-suci)"></span>';
-    else if (fl.predSuci) dot = '<span class="cal-dot" style="background:#266e52"></span>';
+    else if (fl.predStop) dot = '<span class="cal-dot" style="background:#d81b60"></span>';
+    else if (fl.predHaid) dot = '<span class="cal-dot" style="background:#f06292"></span>';
+    else if (recordedSuci) dot = '<span class="cal-dot" style="background:#2e7d32"></span>';
+    else if (fl.predSuci) dot = '<span class="cal-dot" style="background:rgba(102,187,106,.7)"></span>';
+    if (e && e.notes && String(e.notes).trim()) dot += '<span class="cal-dot cal-dot-note" style="background:#ffa000"></span>';
+    var dots = dot ? '<span class="cal-dots">' + dot + '</span>' : "";
     g += '<button type="button" class="' + cls + '" data-iso="' + iso + '"' +
       (hasBlood ? ' style="--blood:' + COLORS[e.color].css + '"' : '') +
-      '><span>' + c.d + '</span>' + dot + '</button>';
+      '><span>' + c.d + '</span>' + dots + '</button>';
   });
   $("calGrid").innerHTML = g;
   $("calGrid").querySelectorAll(".cal-cell").forEach(function(btn){
     btn.addEventListener("click", function(){ calView.sel = btn.getAttribute("data-iso"); calRender(); });
   });
   calRenderEditor(false);
-  calRenderEpisodes();
 }
 function calRenderEditor(force){
   var body = $("calEditorBody");
+  var card = $("calEditorCard");
   var iso = calView.sel;
   $("calEditorTitle").textContent = iso ? "Catatan " + calFmtDayNum(calDayNumFromIso(iso)) : "Pilih tanggal";
-  if (!iso){ body.innerHTML = '<p class="sub">Ketuk salah satu tanggal di kalender untuk mencatat atau mengubah entrinya.</p>'; calEditorFor = null; return; }
+  /* Kartu editor hanya tampil bila ada tanggal terpilih (seperti
+     bottom sheet aplikasi yang baru muncul saat tanggal diketuk). */
+  if (!iso){ body.innerHTML = '<p class="sub">Ketuk salah satu tanggal di kalender untuk mencatat atau mengubah entrinya.</p>'; calEditorFor = null; if (card) card.classList.add("hidden"); return; }
+  if (card){
+    var wasHidden = card.classList.contains("hidden");
+    card.classList.remove("hidden");
+    if (wasHidden && typeof card.scrollIntoView === "function") card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   if (!force && calEditorFor === iso) return;
   calEditorFor = iso;
   var s = calStoreGet();
@@ -3648,29 +3793,6 @@ function calSaveDay(iso){
   var msg = $("calEditorMsg");
   if (msg) msg.textContent = "Tersimpan.";
 }
-function calRenderEpisodes(){
-  var st = calStoreGet();
-  var eps = calBuildEpisodes(st);
-  var box = $("calEpisodes");
-  if (!eps.length){ box.innerHTML = '<p class="sub">Belum ada catatan darah. Episode akan muncul setelah Anda mencatat darah di kalender.</p>'; $("calEpisodeNote").textContent = ""; return; }
-  var selDay = calView.sel ? calDayNumFromIso(calView.sel) : null;
-  var h = "";
-  eps.forEach(function(ep, i){
-    var a = ep[0], b = ep[ep.length - 1];
-    var range = a.iso === b.iso ? calFmtDayNum(a.day) : calFmtDayNum(a.day) + " s.d. " + calFmtDayNum(b.day);
-    var colors = [];
-    ep.forEach(function(d){ if (colors.indexOf(d.color) < 0) colors.push(d.color); });
-    var sel = selDay !== null && selDay >= a.day && selDay <= b.day;
-    h += '<div class="cal-ep' + (sel ? " sel" : "") + '"><div><b>Episode ' + (i + 1) + '</b> · ' + esc(range) + ' · ' + ep.length + ' hari · ' +
-      colors.map(function(c){ return esc(COLORS[c].label); }).join(", ") + '</div>' +
-      '<button type="button" class="btn small" data-ep="' + i + '">Analisis Fiqih Lengkap di Kalkulator</button></div>';
-  });
-  box.innerHTML = h;
-  box.querySelectorAll("[data-ep]").forEach(function(btn){
-    btn.addEventListener("click", function(){ calAnalyzeEpisode(parseInt(btn.getAttribute("data-ep"), 10)); });
-  });
-  $("calEpisodeNote").textContent = "Episode dihitung dari catatan darah haid; jeda 15 hari atau lebih memisahkan episode baru.";
-}
 function calAnalyzeSelectedOrLast(){
   var st = calStoreGet();
   var info = calView.sel ? calEpisodeForDay(st, calDayNumFromIso(calView.sel)) : { episode: null, index: -1, episodes: calBuildEpisodes(st) };
@@ -3693,14 +3815,22 @@ function calAnalyzeEpisode(idx){
     calShowBridgeNote("Episode ini tidak menghasilkan fase darah" + (conv.dropped.length ? " (warna tidak dikenali: " + conv.dropped.join(", ") + ")." : "."));
     calShowView("cal"); return;
   }
-  var cycle = st.adat.haid + st.adat.suci;
+  /* Siklus untuk deteksi offset dibaca dari formulir kalkulator
+     (backing adatCycle, jatuh ke profil bila kosong/rusak — sama
+     seperti readInput dan seperti _adatCycleDays Android).
+     Adat form TIDAK ditimpa dari episode (loadCalendarEpisodeIntoCalculator
+     Android tidak menyentuh adat form; nilainya tetap dari profil/reset). */
+  var cycle = num("adatCycle", 0);
+  if (!(cycle >= 15 && cycle <= 60)){
+    try { var pp0 = profLoad(); cycle = profClamp(pp0.usualHaidDays + pp0.usualSuciDays, 15, 60); }
+    catch (e){ cycle = 28; }
+  }
   var offset = calOffsetForEpisode(eps, idx, cycle);
   state.caseType = "HAID";
   $("ctHaid").classList.add("on"); $("ctNifas").classList.remove("on");
   $("phases").innerHTML = "";
   conv.phases.forEach(function(p){ addPhase(toLocalInput(p.start), toLocalInput(p.end), p.color); });
   $("hasAdat").value = "ya";
-  $("adatDays").value = st.adat.haid;
   /* Siklus TIDAK ditimpa dari episode (loadCalendarEpisodeIntoCalculator
      Android tidak menyentuh siklus; nilainya tetap dari profil). */
   $("adatOffset").value = offset;
@@ -3727,8 +3857,10 @@ function calInit(){
   var t = new Date();
   calView.y = t.getFullYear(); calView.m = t.getMonth(); calView.sel = null;
   var s = calStoreGet();
-  $("calAdatHaid").value = s.adat.haid;
-  $("calAdatSuci").value = s.adat.suci;
+  var cll = $("calLegendLink");
+  if (cll) cll.addEventListener("click", function(){ if (typeof window.openCalPredInfoDialog === "function") window.openCalPredInfoDialog(); });
+  var ec = $("calEditorCloseBtn");
+  if (ec) ec.addEventListener("click", function(){ calView.sel = null; calRender(); });
   $("tabCalc").addEventListener("click", function(){ calShowView("calc"); });
   $("tabCal").addEventListener("click", function(){ calShowView("cal"); });
   $("tabRiwayat").addEventListener("click", function(){ calShowView("riwayat"); });
@@ -3738,8 +3870,6 @@ function calInit(){
     var n = new Date(); calView.y = n.getFullYear(); calView.m = n.getMonth();
     calView.sel = calIsoFromDayNum(calTodayDayNum()); calRender();
   });
-  $("calAdatHaid").addEventListener("change", calAdatChanged);
-  $("calAdatSuci").addEventListener("change", calAdatChanged);
   calRender();
 }
 calInit();
@@ -3749,7 +3879,7 @@ calInit();
    QADHA + PANDUAN (Tahap 2) — blok terpisah; mesin hitung dan
    logika kalender tidak diubah. Sumber perilaku: QadhaScreen.kt
    (daftar dari repository, simpan eksplisit, toggle, hapus) dan
-   FiqihGuideScreen.kt + FiqihGuideData.kt (5 modul panduan).
+   FiqihGuideScreen.kt + FiqihGuideData.kt (6 modul panduan).
    ============================================================ */
 /* ============================================================
    TIPS FIQIH HARIAN (Langkah 4) — port verbatim dari
@@ -4244,8 +4374,9 @@ function histShowDetail(id){
    :2206-2235 (buildCalendarEpisodes — sudah ada di web sebagai
    calBuildEpisodes) + :2263 (episodeIntervals — sudah ada sebagai
    calEpisodeToPhases).
-   Dipanggil tiap log kalender berubah (calSaveDay, hapus entri,
-   calAdatChanged) dan sekali saat halaman dimuat (ujung blok ini).
+   Dipanggil tiap log kalender berubah (calSaveDay, hapus entri);
+   perubahan adat kini lewat Profil (profApplyAdat menulis store)
+   dan sekali saat halaman dimuat (ujung blok ini).
    Aturan:
    - Hanya episode SELESAI (hari terakhir episode < hari ini) yang
      disinkronkan; episode yang masih berjalan tidak masuk riwayat.
@@ -4278,14 +4409,18 @@ function histIsAutoEntry(it){
   return !!it && !!it.note && (it.note === HIST_AUTO_NOTE || it.note.indexOf(HIST_AUTO_NOTE + " —") === 0);
 }
 /* Input hitung episode dengan parameter beku (port
-   calculateEpisodeResult): adat dari kalender tersimpan, kategori
-   adat "Ingat Lengkap" (Golongan 4, ditulis eksplisit "4" seperti
-   aplikasi — G4 mematikan gerbang Takmilah 3A), offset 0. */
-function histEpisodeInput(phases, store){
+   calculateEpisodeResult FiqihViewModel.kt:2439-2484): adat dari
+   PROFIL tersimpan (satu-satunya sumber adat, seperti aplikasi —
+   usualHaidDays dijepit 1-15, usualSuciDays 15-60, siklus =
+   haid+suci dijepit 15-60), kategori adat "Ingat Lengkap"
+   (Golongan 4, ditulis eksplisit "4" seperti aplikasi — G4
+   mematikan gerbang Takmilah 3A), offset 0. */
+function histEpisodeInput(phases){
   var startMs = Math.min.apply(null, phases.map(function(p){ return p.start; }));
   var endMs = Math.max.apply(null, phases.map(function(p){ return p.end; }));
-  var haid = clamp(store.adat.haid, 1, 15);
-  var suci = Math.max(15, store.adat.suci);
+  var pp = (typeof profLoad === "function") ? profLoad() : { usualHaidDays: 7, usualSuciDays: 23 };
+  var haid = clamp(pp.usualHaidDays, 1, 15);
+  var suci = clamp(pp.usualSuciDays, 15, 60);
   var cycle = clamp(haid + suci, 15, 60);
   return {
     caseType: "HAID", intervals: phases, startMs: startMs, endMs: endMs,
@@ -4309,7 +4444,8 @@ function histSyncCalendar(){
   var s = histLoad();
   var kept = s.items.filter(function(it){ return !histIsAutoEntry(it); });
   var removed = s.items.length - kept.length;
-  var fallbackCycle = clamp(store.adat.haid + store.adat.suci, 15, 60);
+  var pp0 = (typeof profLoad === "function") ? profLoad() : { usualHaidDays: 7, usualSuciDays: 23 };
+  var fallbackCycle = clamp(pp0.usualHaidDays + pp0.usualSuciDays, 15, 60);
   var dateStr = histFmtDate(Date.now());
   var autoEntries = [];
   var outcomes = [];
@@ -4317,7 +4453,7 @@ function histSyncCalendar(){
   eps.forEach(function(ep){
     var conv = calEpisodeToPhases(ep);
     if (!conv.phases.length) return;
-    var inp = histEpisodeInput(conv.phases, store);
+    var inp = histEpisodeInput(conv.phases);
     var r = calculate(inp);
     if (!r || !r.periods || !r.periods.length) return;
     var entry = histBuildEntry(inp, r);
@@ -4337,17 +4473,29 @@ function histSyncCalendar(){
     outcomes.push({ startMs: inp.startMs, bloodEndMs: inp.endMs, haidHours: entry.haidHours });
     prevStartMs = inp.startMs;
   });
-  /* Adat diperbarui dari episode selesai terakhir. */
+  /* Adat diperbarui dari episode selesai terakhir — ke PROFIL
+     (satu-satunya sumber adat, seperti syncCalendarHistoryAndAdat
+     Android yang saveProfile; lastPeriod tidak ada padanan web —
+     prediksi web membaca hari kalender langsung). profApplyAdat
+     menyalinnya ke store kalender + kalkulator + tampilan profil. */
   var adatChanged = false;
   var latest = outcomes.length ? outcomes[outcomes.length - 1] : null;
   if (latest && latest.haidHours > 0){
-    var newHaid = clamp(Math.floor((latest.haidHours + 12) / 24), 1, 15);
-    if (newHaid !== store.adat.haid){ store.adat.haid = newHaid; adatChanged = true; }
-    if (outcomes.length >= 2){
-      var prev = outcomes[outcomes.length - 2];
-      var suciDays = Math.floor((latest.startMs - prev.bloodEndMs) / DAY);
-      if (suciDays >= 15 && suciDays <= 60 && suciDays !== store.adat.suci){
-        store.adat.suci = suciDays; adatChanged = true;
+    var pp = (typeof profLoad === "function") ? profLoad() : null;
+    if (pp){
+      var newHaid = clamp(Math.floor((latest.haidHours + 12) / 24), 1, 15);
+      var newSuci = pp.usualSuciDays;
+      if (outcomes.length >= 2){
+        var prev = outcomes[outcomes.length - 2];
+        var suciDays = Math.floor((latest.startMs - prev.bloodEndMs) / DAY);
+        if (suciDays >= 15 && suciDays <= 60) newSuci = suciDays;
+      }
+      if (newHaid !== pp.usualHaidDays || newSuci !== pp.usualSuciDays){
+        pp.usualHaidDays = newHaid; pp.usualSuciDays = newSuci;
+        if (typeof profSave === "function") profSave(pp);
+        if (typeof profApplyAdat === "function") profApplyAdat(pp);
+        if (typeof profRender === "function") profRender();
+        adatChanged = true;
       }
     }
   }
@@ -4361,14 +4509,9 @@ function histSyncCalendar(){
   if (items.length > HIST_MAX_ENTRIES) items.length = HIST_MAX_ENTRIES;
   var changed = removed > 0 || autoEntries.length > 0 || items.length !== s.items.length;
   if (changed){ histSave({ version: 1, items: items }); histRender(); }
-  if (adatChanged){
-    if (typeof calStoreSet === "function") calStoreSet(store);
-    var hEl = $("calAdatHaid"), sEl = $("calAdatSuci");
-    if (hEl) hEl.value = store.adat.haid;
-    if (sEl) sEl.value = store.adat.suci;
-  }
+  var profAdat = (typeof profLoad === "function") ? profLoad() : { usualHaidDays: 7, usualSuciDays: 23 };
   return { synced: autoEntries.length, removed: removed, adatChanged: adatChanged,
-    adat: { haid: store.adat.haid, suci: store.adat.suci } };
+    adat: { haid: profAdat.usualHaidDays, suci: profAdat.usualSuciDays } };
 }
 
 /* ============================================================
@@ -4833,6 +4976,96 @@ var GUIDE_MODULES = [
         desc: "Semua hari puasa fardhu bulan Ramadhan yang ditinggalkan selama masa haid atau nifas WAJIB DIQADHA sejumlah hari yang ditinggalkan sebelum datang Ramadhan berikutnya. Berbeda dengan shalat yang gugur dan tidak diqadha selama masa haid/nifas sah.",
         ex: "Berdasarkan hadits Sayyidah Aisyah RA: 'Kami diperintahkan untuk mengqadha puasa dan tidak diperintahkan mengqadha shalat.' (HR. Muslim no. 335)",
         ref: "Shahih Muslim no. 335 & I'anatuth Thalibin Juz 1" }
+    ] },
+  { id: "khusus", num: "06", title: "Kasus Khusus yang Tidak Dihitung Kalkulator",
+    subtitle: "17 kasus Tuhfatun Niswah yang tidak bisa dihitung karena kalkulator tidak punya datanya, beserta hukumnya dari kitab",
+    source: "Tuhfatun Niswah", kind: "golongan",
+    items: [
+      { title: "H1: Darah 20 Hari Sebelum Ulang Tahun ke-9",
+        ref: "Tuhfatun Niswah cet. 2 / PDF 5",
+        def: "Batas minimal usia haid adalah 9 tahun qamariyah kurang 16 hari kurang sedikit (15 hari 23 jam 59 menit 59 detik). Seorang anak mengeluarkan darah selama 10 hari, mulai 20 hari sebelum ulang tahunnya ke-9.",
+        law: "4 hari pertama (kurang sedikit) bukan haid karena belum masuk usia minimal haid; 6 hari terakhir (kurang sedikit) adalah haid.",
+        cons: "Darah sebelum usia minimal haid bukan haid, jadi shalat dan puasa tetap wajib. Kalkulator tidak menghitung kasus ini karena tidak ada kolom usia." },
+      { title: "H2: Usia 10 Tahun, Darah 3 Hari",
+        ref: "Tuhfatun Niswah cet. 2 / PDF 5",
+        def: "Anak usia 10 tahun mengeluarkan darah selama 3 hari.",
+        law: "Haid semua, karena sudah melewati usia minimal haid (9 tahun) dan darahnya mencapai minimal 24 jam.",
+        cons: "Shalat gugur selama 3 hari darah haid. Kalkulator tidak menghitung kasus ini karena tidak ada kolom usia." },
+      { title: "H3: Usia 8 Tahun, Darah 3 Hari",
+        ref: "Tuhfatun Niswah cet. 2 / PDF 5",
+        def: "Anak usia 8 tahun mengeluarkan darah selama 3 hari.",
+        law: "Bukan haid semua, karena belum mencapai usia minimal haid (9 tahun).",
+        cons: "Darah sebelum usia 9 tahun dihukumi darah rusak (fasad), shalat dan puasa tetap wajib. Kalkulator tidak menghitung kasus ini karena tidak ada kolom usia." },
+      { title: "H7: Menghitung Lama Darah (Cek Jam 05.00 dan 12.00)",
+        ref: "Tuhfatun Niswah cet. 6 / PDF 9",
+        def: "Darah dicek jam 05.00 pagi ternyata ada, dicek lagi jam 12.00 siang ternyata masih ada.",
+        law: "Dihitung sudah mengeluarkan darah selama 7 jam (dari jam 05.00 sampai jam 12.00).",
+        cons: "Hitungan ini dipakai untuk menentukan apakah darah mencapai 24 jam (syarat minimal haid). Kalkulator tidak menghitung kasus ini karena tidak ada kolom jam pengecekan; kalkulator menghitung dari tanggal dan jam mulai serta berhenti yang dimasukkan." },
+      { title: "H10: Cek Jam 12.00 Berdarah, Jam 17.00 Bersih",
+        ref: "Tuhfatun Niswah cet. 6 / PDF 9",
+        def: "Darah dicek jam 12.00 siang masih keluar, dicek jam 17.00 sudah bersih.",
+        law: "Dihitung keluar darah selama 5 jam kurang sedikit (berhenti sesaat sebelum jam 17.00).",
+        cons: "Kalkulator tidak menghitung kasus ini karena tidak ada kolom jam pengecekan." },
+      { title: "H11: Tidur Berdarah, Bangun Masih Berdarah",
+        ref: "Tuhfatun Niswah cet. 6 / PDF 9",
+        def: "Saat akan tidur sedang keluar darah, ketika bangun ternyata masih keluar darah.",
+        law: "Dihukumi keluar darah selama tidur.",
+        cons: "Selama tidur dihukumi keluar darah. Kalkulator tidak menghitung kasus ini karena tidak ada parameter tidur." },
+      { title: "H12: Tidur Berdarah, Bangun Bersih",
+        ref: "Tuhfatun Niswah cet. 6 / PDF 9",
+        def: "Saat akan tidur sedang keluar darah, ketika bangun ternyata sudah bersih.",
+        law: "Dihukumi keluar darah selama tidur, dan diyakini bersihnya baru saja (sesaat sebelum bangun).",
+        cons: "Darah dihukumi keluar selama tidur, bersihnya baru saja. Kalkulator tidak menghitung kasus ini karena tidak ada parameter tidur." },
+      { title: "H13: Tidur Bersih, Bangun Berdarah",
+        ref: "Tuhfatun Niswah cet. 6 / PDF 9",
+        def: "Saat akan tidur bersih, ketika bangun ternyata keluar darah.",
+        law: "Dihukumi bersih selama tidur, dan darah keluar baru saja (sesaat sebelum bangun).",
+        cons: "Bersih selama tidur, darah baru saja keluar. Kalkulator tidak menghitung kasus ini karena tidak ada parameter tidur." },
+      { title: "H14: Tidur Bersih, Bangun Masih Bersih",
+        ref: "Tuhfatun Niswah cet. 6 / PDF 9",
+        def: "Saat akan tidur bersih, ketika bangun ternyata masih bersih.",
+        law: "Dihukumi bersih selama tidur.",
+        cons: "Bersih selama tidur. Kalkulator tidak menghitung kasus ini karena tidak ada parameter tidur." },
+      { title: "H24: Darah Saat Hamil, Haid atau Bukan?",
+        ref: "Tuhfatun Niswah cet. 12 / PDF 15",
+        def: "Perempuan hamil mengeluarkan darah yang memenuhi karakter haid.",
+        law: "Khilaf ulama: pendapat pertama darah itu haid, sehingga tidak wajib shalat dan puasa; pendapat kedua bukan haid, sehingga tetap wajib shalat dan puasa.",
+        cons: "Karena hukumnya khilaf, tanyakan kepada ustadz atau guru yang diikuti untuk memilih salah satu pendapat. Kalkulator tidak menghitung kasus ini karena tidak ada kolom kehamilan." },
+      { title: "H25: Puasa Hampir Maghrib Lalu Keluar Darah",
+        ref: "Tuhfatun Niswah cet. 12 / PDF 15",
+        def: "Saat puasa dan hampir maghrib, keluar darah. Belum pasti apakah darah itu haid karena belum mencapai 24 jam.",
+        law: "Jangan langsung berbuka (makan atau minum). Bila ternyata darah tidak mencapai 24 jam, puasanya sah. Bila darah mencapai 24 jam, terbukti darah itu haid dan puasa hari itu otomatis batal terhitung sejak hari pertama keluar darah, tanpa harus membatalkannya sendiri.",
+        cons: "Bila darah mencapai 24 jam, puasa hari itu batal dan wajib diqadha. Kalkulator tidak menghitung kasus ini karena aturannya kondisional (menunggu total darah 24 jam)." },
+      { title: "H26: Pil Pencegah Haid untuk Puasa atau Haji",
+        ref: "Tuhfatun Niswah cet. 13 / PDF 16",
+        def: "Perempuan mengonsumsi pil pencegah haid agar bisa puasa Ramadhan atau haji dan umrah.",
+        law: "Boleh, selama tidak ada efek bahaya baginya. Yang utama, sebelum mengonsumsinya berkonsultasilah dahulu dengan dokter khusus, kecuali bila sudah terbiasa dan memang tidak pernah ada efek bahaya.",
+        cons: "Konsultasikan ke dokter sebelum memakai pil. Kalkulator tidak menghitung kasus ini karena bukan hitungan darah." },
+      { title: "I22: Adat Haid Berputar 4-6-7",
+        ref: "Tuhfatun Niswah cet. 41 / PDF 44",
+        def: "Adat haid berubah-ubah dan berulang hingga dua putaran berurutan: putaran pertama (bulan 1-3) 4-6-7 hari, putaran kedua (bulan 4-6) 4-6-7 hari. Kemudian mengalami istihadhah selama 3 bulan.",
+        law: "Haidnya selama 4-6-7 hari (bulan 7-9), disesuaikan dengan dua putaran adat sebelumnya.",
+        cons: "Ikuti putaran adat 4-6-7 per bulan. Kalkulator tidak menghitung kasus ini karena tidak ada parameter adat berputar; kalkulator memakai satu nilai adat saja." },
+      { title: "I25: Lupa Urutan Adat, Ingat Bilangannya (3, 5, 7)",
+        ref: "Tuhfatun Niswah cet. 42 / PDF 45",
+        def: "Perempuan lupa masa haid terakhir dalam 1 atau 2 putaran sebelum istihadhah, tetapi ingat bilangan-bilangan haid sebelumnya, yaitu 3, 5, dan 7 hari.",
+        law: "Wajib mandi besar di setiap akhir bilangan haid yang diingat, yaitu 3 kali dalam sebulan selama istihadhah: mandi di akhir hari ke-3, ke-5, dan ke-7.",
+        cons: "Di antara mandi pertama sampai ketiga, tetap shalat seperti orang suci, tetapi tidak boleh berhubungan badan dan membaca Al-Qur'an seperti orang haid. Kalkulator tidak menghitung kasus ini karena tidak ada output mandi berganda." },
+      { title: "I29: Puasa Ramadhan Mutahayyirah 29 Hari",
+        ref: "Tuhfatun Niswah cet. 45 / PDF 48",
+        def: "Mustahadhah mutahayyirah (lupa sama sekali adatnya) berpuasa Ramadhan 29 hari. Caranya: wajib puasa sebulan penuh di Ramadhan, lalu puasa 30 hari berturut-turut.",
+        law: "Puasa yang sah secara yakin adalah 13 hari (29 dikurangi 16). Seandainya haidnya mulai tanggal 1 siang, haid itu berakhir tanggal 16 siang; bila mulai tanggal 2, berakhir tanggal 17, dan seterusnya, sehingga puasa yang sah tetap 13 hari.",
+        cons: "Sisa puasa yang tidak yakin sahnya diqadha dengan cara pada kasus I31. Kalkulator tidak menghitung kasus ini karena hanya memberi status IHTIYATH, tidak menghitung jumlah puasa yang sah secara yakin." },
+      { title: "I30: Puasa Ramadhan Mutahayyirah 30 Hari",
+        ref: "Tuhfatun Niswah cet. 46 / PDF 49",
+        def: "Mustahadhah mutahayyirah berpuasa Ramadhan 30 hari, dengan cara yang sama: puasa sebulan penuh lalu 30 hari berturut-turut.",
+        law: "Puasa yang sah secara yakin adalah 14 hari (30 dikurangi 16).",
+        cons: "Sisa puasa yang tidak yakin sahnya diqadha dengan cara pada kasus I31. Kalkulator tidak menghitung kasus ini karena hanya memberi status IHTIYATH, tidak menghitung jumlah puasa yang sah secara yakin." },
+      { title: "I31: Qadha 2 Hari Puasa Mutahayyirah (Skema 3-12-3)",
+        ref: "Tuhfatun Niswah cet. 46 / PDF 49",
+        def: "Setelah cara puasa pada kasus I29 dan I30, mutahayyirah masih punya hutang puasa 2 hari, baik Ramadhan 29 maupun 30 hari.",
+        law: "Salah satu cara mengqadhanya: berpuasa 3 hari berturut-turut (hari ke-1, 2, 3), lalu tidak puasa (ifthar) 12 hari berturut-turut, lalu berpuasa lagi 3 hari (hari ke-4, 5, 6). Skema ini menjamin 2 hari puasa sah: bila haid sebenarnya mulai pada puasa ke-1, maka puasa ke-5 dan ke-6 sah; bila mulai pada puasa ke-2, maka puasa ke-1 dan ke-6 sah; bila mulai pada puasa ke-3, maka puasa ke-1 dan ke-2 sah.",
+        cons: "Dengan skema ini hutang 2 hari terpenuhi. Kalkulator tidak menghitung kasus ini karena hanya memberi status IHTIYATH, tidak menghitung skema qadha puasa." }
     ] }
 ];
 
@@ -4849,7 +5082,7 @@ function panduanModuleById(id){
 function panduanRenderChips(){
   var chips = $("panduanChips");
   if (!chips) return;
-  var defs = [["ALL", "Semua"], ["istihadhah", "Istihadhah"], ["nifas", "Nifas"], ["niat", "Niat Mandi"], ["larangan", "Larangan"], ["qadha", "Qadha"]];
+  var defs = [["ALL", "Semua"], ["istihadhah", "Istihadhah"], ["nifas", "Nifas"], ["niat", "Niat Mandi"], ["larangan", "Larangan"], ["qadha", "Qadha"], ["khusus", "Kasus Khusus"]];
   chips.innerHTML = defs.map(function(d){
     return '<button type="button" class="app-chip' + (panduanFilter === d[0] ? " on" : "") + '" data-f="' + d[0] + '">' + esc(d[1]) + "</button>";
   }).join("");
@@ -5028,15 +5261,12 @@ function profGreeting(p){
   return "Assalamu'alaikum, " + (p.userName || PROF_NAME_DEFAULT);
 }
 /* Terapkan adat profil sebagai bawaan kalkulator & kalender:
-   input kalender (calAdatHaid/Suci + store kfw_calendar_v1) dan
-   input kalkulator (adatDays + adatCycle = haid+suci, dijepit
-   15-60 seperti updateAdatDays Android). Dipanggil saat profil
-   DISIMPAN; sinkronisasi kalender langkah 5 tetap berwenang
-   memperbarui adat kalender sesudahnya dari episode. */
+   store kalender (kfw_calendar_v1) dan input kalkulator (adatDays +
+   adatCycle = haid+suci, dijepit 15-60 seperti updateAdatDays
+   Android). Dipanggil saat profil DISIMPAN; sinkronisasi kalender
+   langkah 5 tetap berwenang memperbarui adat kalender sesudahnya
+   dari episode. */
 function profApplyAdat(p){
-  var hEl = $("calAdatHaid"), sEl = $("calAdatSuci");
-  if (hEl) hEl.value = p.usualHaidDays;
-  if (sEl) sEl.value = p.usualSuciDays;
   if (typeof calStoreGet === "function" && typeof calStoreSet === "function"){
     try{
       var st = calStoreGet();
@@ -5107,6 +5337,12 @@ function profSaveFromForm(){
   profEditClose();
   var note = $("profSaveNote");
   if (note) note.textContent = "Profil tersimpan di perangkat ini.";
+  /* Adat berubah -> parameter beku episode berubah, jadi sinkronisasi
+     ulang kalender -> riwayat/adat + qadha (dulu di calAdatChanged,
+     dihapus 2 Des 2026 saat input adat pindah dari tab kalender ke
+     Profil). Hanya bila adat berubah, supaya simpan nama/bio saja
+     tidak memicu sinkronisasi. */
+  if ((next.usualHaidDays !== p.usualHaidDays || next.usualSuciDays !== p.usualSuciDays) && typeof histSyncCalendar === "function") histSyncCalendar();
   /* Setup pertama selesai -> tur jalan otomatis (sekali saja),
      seperti MainActivity: setup awal -> tur bila belum selesai. */
   if (!wasSetup) tourMaybeAutoStart();
@@ -5249,6 +5485,20 @@ function backupImportJson(text, mode){
       if (typeof calStoreSet === "function") calStoreSet(cur2);
       else { try{ localStorage.setItem("kfw_calendar_v1", JSON.stringify(cur2)); }catch(e){} }
     }
+  }
+  /* Profil adalah satu-satunya sumber adat (seperti aplikasi):
+     bila profil ikut dipulihkan, ia yang menang atas adat kalender
+     cadangan; bila cadangan tidak memuat profil, adat kalender yang
+     dipulihkan disalin ke profil supaya keduanya tidak renggang. */
+  if (root.profile){
+    if (typeof profApplyAdat === "function") profApplyAdat(profLoad());
+  } else if (root.bloodLogs){
+    var cs = backupCalStoreRaw();
+    var pp2 = profLoad();
+    pp2.usualHaidDays = profClamp(cs.adat.haid, 1, 15);
+    pp2.usualSuciDays = profClamp(cs.adat.suci, 15, 60);
+    profSave(pp2);
+    if (typeof profApplyAdat === "function") profApplyAdat(pp2);
   }
   if (root.qadha){
     var qitems = root.qadha.items.filter(function(it){ return it && typeof it === "object" && it.prayerName && it.dateString; });
@@ -5734,6 +5984,14 @@ function remTestShow(kind){
   remRenderItems(items, true);
   return items;
 }
+function remSyncChips(){
+  var s = remLoad();
+  if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
+  var list = document.querySelectorAll("#remCycleChips .rem-chip");
+  for (var i = 0; i < list.length; i++){
+    list[i].classList.toggle("sel", parseInt(list[i].getAttribute("data-days"), 10) === s.daysBefore);
+  }
+}
 function remRenderSettings(){
   var s = remLoad();
   var qe = $("remQadhaEnabled"); if (qe) qe.checked = !!s.qadhaEnabled;
@@ -5741,6 +5999,24 @@ function remRenderSettings(){
   var ce = $("remCycleEnabled"); if (ce) ce.checked = !!s.cycleEnabled;
   var cd = $("remCycleDaysBefore"); if (cd) cd.value = String(s.daysBefore);
   var me = $("remMandiEnabled"); if (me) me.checked = !!s.mandiEnabled;
+  remSyncChips();
+  remSyncCycleHeader();
+}
+/* Baris ringkas pengingat siklus seperti aplikasi: subjudul + warna
+   lonceng mengikuti saklar ("Alarm terjadwal (N hari sebelum haid)" /
+   "Pengingat dinonaktifkan"). */
+function remSyncCycleHeader(){
+  var s = remLoad();
+  var sub = $("remCycleSub");
+  if (sub){
+    sub.textContent = s.cycleEnabled ? ("Alarm terjadwal (" + s.daysBefore + " hari sebelum haid)") : "Pengingat dinonaktifkan";
+    sub.style.color = s.cycleEnabled ? "var(--emerald-deep)" : "#8a908a";
+  }
+  var bell = $("remCycleBell");
+  if (bell){
+    bell.style.background = s.cycleEnabled ? "#e8f4ee" : "#f0ece6";
+    bell.style.color = s.cycleEnabled ? "var(--emerald-deep)" : "#8a908a";
+  }
 }
 function remSaveFromForm(){
   var s = remLoad();
@@ -5752,6 +6028,8 @@ function remSaveFromForm(){
   var me = $("remMandiEnabled"); if (me) s.mandiEnabled = !!me.checked;
   s = remCleanSettings(s);
   remSave(s);
+  remSyncCycleHeader();
+  remSyncChips();
   return s;
 }
 function remInit(){
@@ -5761,8 +6039,24 @@ function remInit(){
   var ce = $("remCycleEnabled"); if (ce) ce.addEventListener("change", function(){ remSaveFromForm(); });
   var cd = $("remCycleDaysBefore"); if (cd) cd.addEventListener("change", function(){ remSaveFromForm(); });
   var me = $("remMandiEnabled"); if (me) me.addEventListener("change", function(){ remSaveFromForm(); });
+  var chips = (typeof document !== "undefined" && typeof document.querySelectorAll === "function") ? document.querySelectorAll("#remCycleChips .rem-chip") : [];
+  chips.forEach(function(ch){
+    ch.addEventListener("click", function(){
+      var cd2 = $("remCycleDaysBefore");
+      if (cd2) cd2.value = ch.getAttribute("data-days");
+      remSaveFromForm();
+    });
+  });
   var qb = $("remQadhaTestBtn"); if (qb) qb.addEventListener("click", function(){ remTestShow("qadha"); });
   var cb = $("remCycleTestBtn"); if (cb) cb.addEventListener("click", function(){ remTestShow("cycle"); });
+  var cv = $("remCycleChev");
+  if (cv) cv.addEventListener("click", function(){
+    var b = $("remCycleBody");
+    if (!b) return;
+    var open = b.classList.toggle("hidden") === false;
+    cv.textContent = open ? "▴" : "▾";
+    cv.setAttribute("aria-label", open ? "Tutup pengaturan pengingat" : "Buka pengaturan pengingat");
+  });
   remCheckAndShow(Date.now());
 }
 
@@ -5877,6 +6171,18 @@ function remInit(){
       <div class="app-sheet" style="width:100%;max-height:88vh;overflow:auto">
         <div id="rincianSheetBody"></div>
         <button type="button" class="btn primary" id="rincianCloseBtn" style="margin-top:16px">Tutup</button>
+      </div>
+    </div>
+    <div id="disclaimerOverlay" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0;box-sizing:border-box" role="dialog" aria-label="Disclaimer">
+      <div class="app-sheet" style="width:100%;max-height:88vh;overflow:auto">
+        <div id="disclaimerSheetBody"></div>
+        <button type="button" class="btn primary" id="disclaimerCloseBtn" style="margin-top:16px">Tutup</button>
+      </div>
+    </div>
+    <div id="calPredInfoOverlay" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0;box-sizing:border-box" role="dialog" aria-label="Penjelasan prediksi">
+      <div class="app-sheet" style="width:100%;max-height:88vh;overflow:auto">
+        <div id="calPredInfoBody"></div>
+        <button type="button" class="btn primary" id="calPredInfoCloseBtn" style="margin-top:16px">Tutup</button>
       </div>
     </div>
     <script>
@@ -6134,6 +6440,7 @@ function remInit(){
         var dt = $("deliveryTime"); if (dt) dt.value = "";
         setBacking("deliveryType", "TUNGGAL");
         var tw = $("twinTime"); if (tw) tw.value = "";
+        if (typeof dtBoxSyncAll === "function") dtBoxSyncAll();
         var hph = $("hasPrevHaidNifas"); if (hph) hph.checked = false;
         setBacking("prevHaidAdat", "7");
         setBacking("prayerStart", "");
@@ -6417,15 +6724,48 @@ function remInit(){
       showCalcScreen(1);
       /* ----- dialog: buka/tutup ----- */
       function closeOverlays(){
-        ["whyOverlay", "rincianOverlay"].forEach(function(id){ var o = $(id); if (o) o.classList.add("hidden"); });
+        ["whyOverlay", "rincianOverlay", "disclaimerOverlay", "calPredInfoOverlay"].forEach(function(id){ var o = $(id); if (o) o.classList.add("hidden"); });
       }
-      ["whyOverlay", "rincianOverlay"].forEach(function(id){
+      ["whyOverlay", "rincianOverlay", "disclaimerOverlay", "calPredInfoOverlay"].forEach(function(id){
         var o = $(id);
         if (o) o.addEventListener("click", function(ev){ if (ev.target === o) closeOverlays(); });
       });
       var wc = $("whyCloseBtn"); if (wc) wc.addEventListener("click", closeOverlays);
       var rc = $("rincianCloseBtn"); if (rc) rc.addEventListener("click", closeOverlays);
+      var dc = $("disclaimerCloseBtn"); if (dc) dc.addEventListener("click", closeOverlays);
+      var pic = $("calPredInfoCloseBtn"); if (pic) pic.addEventListener("click", closeOverlays);
+      /* ----- dialog Disclaimer (teks sama seperti aplikasi) ----- */
+      window.openDisclaimerDialog = function(){
+        var body = $("disclaimerSheetBody");
+        if (!body) return;
+        body.innerHTML = '<h2>Disclaimer</h2><p style="margin:0">Hasil perhitungan aplikasi ini didasarkan pada formulasi kitab fiqih Mazhab Syafi\'i (seperti Safinatun Naja, Fathul Qarib, Uyunul Masa\'il, dan Tuhfatul Muhtaj). Hasil ini berfungsi sebagai panduan hisab mandiri dan bukan fatwa mengikat. Jika kondisi pendarahan tidak biasa atau menimbulkan keraguan mendalam, silakan berkonsultasi langsung dengan ustazah atau ulama yang kompeten.</p>';
+        var o = $("disclaimerOverlay"); if (o) o.classList.remove("hidden");
+      };
       document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closeOverlays(); });
+      /* ----- dialog info kartu prediksi (tombol i; isi = dialog Panduan
+         Warna & Prediksi Fiqih aplikasi + catatan kaidah keadaan saat ini) ----- */
+      window.openCalPredInfoDialog = function(){
+        var body = $("calPredInfoBody");
+        if (!body) return;
+        var note = "";
+        try{
+          var s = calStoreGet();
+          var pred = calComputePrediction(s, calTodayDayNum());
+          note = pred.note || "";
+        }catch(e){}
+        var h = '<h2>Penjelasan Prediksi</h2>';
+        if (note) h += '<p style="margin:0 0 12px">' + escHtml(note) + '</p>';
+        h += '<h3>Panduan Warna</h3>' +
+          '<p style="margin:0 0 6px"><span class="swatch" style="background:#d32f2f"></span><b>Haid Tercatat:</b> Darah telah dicatat keluar (warna sesuai catatan). Shalat &amp; puasa gugur.</p>' +
+          '<p style="margin:0 0 6px"><span class="swatch" style="background:#f06292"></span><b>Prediksi Haid:</b> Perkiraan hari haid berikutnya berdasarkan adat siklus Anda.</p>' +
+          '<p style="margin:0 0 12px"><span class="swatch" style="background:#2e7d32"></span><b>Masa Suci:</b> Hari suci/bersih dari darah. Wajib melaksanakan shalat dan sah berpuasa.</p>';
+        h += '<h3>Kaidah Prediksi Kalender</h3>' +
+          '<p style="margin:0 0 12px">• Prediksi berhenti dihitung dari hari pertama keluar ditambah adat kebiasaan haid Anda.<br/>• Prediksi haid berikutnya dihitung berdasarkan siklus (adat haid + adat suci).<br/>• Hari tanpa catatan dan belum 15 hari dari darah terakhir tampil netral, bukan suci.</p>' +
+          '<h3>Tanda Lain di Kalender</h3>' +
+          '<p style="margin:0">Garis hijau = hari ini · Bingkai emas = tanggal terpilih.</p>';
+        body.innerHTML = h;
+        var o = $("calPredInfoOverlay"); if (o) o.classList.remove("hidden");
+      };
       /* ----- dialog "Kenapa begini?" (isi dari hasil terakhir) ----- */
       window.openWhyDialog = function(){
         var r = window.__kfwLastResult;
@@ -6456,6 +6796,36 @@ function remInit(){
         h += '<h3>Konsekuensi Ibadah:</h3><p style="margin:0">' +
           (r.shalat ? escHtml(r.shalat) + '<br/>' : "") +
           (r.puasa ? escHtml(r.puasa) : "") + '</p>';
+        if (r.mandi) h += '<h3>Mandi Wajib:</h3><p style="margin:0">' + escHtml(r.mandi) + '</p>';
+        /* Rincian yang dulu tampil panjang di halaman hasil (2 Des 2026):
+           pindah ke dialog ini supaya halaman hasil tetap ringkas. */
+        if (r.tamyiz){
+          h += '<h3>Pemeriksaan Tamyiz:</h3><p style="margin:0"><b>' + (r.tamyiz.valid ? 'SAH' : 'TIDAK SAH') + '</b> ' + escHtml(r.tamyiz.reason) + '</p>';
+        }
+        if (r.segments && r.segments.length){
+          h += '<h3>Segmen Periode:</h3>';
+          r.segments.forEach(function(s){
+            h += '<div class="app-refcard"><b>' + escHtml(s.title) + '</b> <span class="app-minibadge" style="float:right">' + escHtml((typeof STATUS_LABEL !== "undefined" && STATUS_LABEL[s.status]) ? STATUS_LABEL[s.status] : s.status) + '</span>' +
+              '<p style="margin:8px 0 0">' + escHtml(fmtRange(s.start, s.end)) + ' · ' + escHtml(durText(s.end - s.start)) + '</p>' +
+              (s.desc ? '<p style="margin:8px 0 0">' + escHtml(s.desc) + '</p>' : '') + '</div>';
+          });
+        }
+        if (r.cat6 && r.cat6.valid){
+          h += '<h3>Detail Perhitungan Golongan 6:</h3><p style="margin:0">' + escHtml(r.cat6.summary) + '</p>' +
+            '<p class="hint">Kandidat posisi haid yang sah: ' + r.cat6.validCandidates.map(function(c){ return "hari " + c.start + "–" + c.end; }).join("; ") +
+            ' · Tereliminasi oleh hari suci: ' + r.cat6.elimPure.length + ' · Tereliminasi oleh hari haid: ' + r.cat6.elimHaid.length + '</p>';
+        }
+        if (r.careGuide){
+          h += '<h3>Panduan Bersuci Mustahadhah:</h3><div class="guide">' + r.careGuide.split("\n").map(function(line){
+            if (/^[؀-ۿ]/.test(line)) return '<span class="arab" style="display:block" lang="ar">' + escHtml(line) + '</span>';
+            return escHtml(line);
+          }).join("\n") + '</div>';
+        }
+        if (r.advice) h += '<h3>Catatan Medis &amp; Ruhani:</h3><div class="warnbox">' + escHtml(r.advice) + '</div>';
+        if (r.phaseBreakdowns && r.phaseBreakdowns.length){
+          h += '<h3>Rincian Fase Darah:</h3><ul class="phase-list">' +
+            r.phaseBreakdowns.map(function(x){ return '<li>' + escHtml(x) + '</li>'; }).join('') + '</ul>';
+        }
         body.innerHTML = h;
         var o = $("whyOverlay"); if (o) o.classList.remove("hidden");
       };
@@ -6507,8 +6877,13 @@ function remInit(){
         h += '<h3>Rincian Tanggal &amp; Jam Tiap Fase Hukum</h3>';
         periods.forEach(function(p){
           var plbl = (typeof STATUS_LABEL !== "undefined" && STATUS_LABEL[p.status]) ? STATUS_LABEL[p.status] : p.status;
+          var pflags = [];
+          if (p.needsGhusl) pflags.push("Mandi: Wajib");
+          if (p.needsWudhu) pflags.push("Wudhu: Wajib");
+          if (p.needsQadha) pflags.push("Qadha: Wajib");
           h += '<div class="app-refcard"><b>' + escHtml(plbl) + '</b> <span class="app-minibadge" style="float:right">' + escHtml(durText ? durText(p.end - p.start) : "") + '</span>' +
             '<p style="margin:8px 0 0">' + (typeof fmtDT === "function" ? escHtml(fmtDT(p.start)) + " s/d " + escHtml(fmtDT(p.end)) : "") + '</p>' +
+            (pflags.length ? '<p style="margin:8px 0 0">' + escHtml(pflags.join(" · ")) + '</p>' : "") +
             (p.reason ? '<p style="margin:8px 0 0">' + escHtml(p.reason) + '</p>' : "") + '</div>';
         });
         body.innerHTML = h;
