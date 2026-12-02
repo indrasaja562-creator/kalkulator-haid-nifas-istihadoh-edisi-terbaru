@@ -7,7 +7,7 @@
     <meta name="description" content="Kalkulator haid, nifas, dan istihadhah menurut Mazhab Syafi'i — lengkap dengan kalender pencatatan darah, daftar qadha shalat, dan panduan fiqih wanita." />
     <link rel="icon" href="assets/ic-launcher.png" />
     <title>Kalkulator Fiqih Wanita</title>
-    <meta name="theme-color" content="#0d3d32" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -33,7 +33,7 @@
         --accent:#134e3f; --accent-strong:#0d3d32; --accent-soft:#e2ede6; --gold:#c5a059;
         --line:#ebe5dc; --outline:#c9c1b6; --card2:#fcf9f5; --danger:#9e2a2b; --warn-bg:#f9f1df; --warn-line:#c5a059;
         --rose:#b86b77; --rose-soft:#f7e9ec; --gold-soft:#f9f3e5;
-        --st-haid:#9e2a2b; --st-nifas:#882944; --st-istihadhah:#8a4d15; --st-suci:#266e52;
+        --st-haid:#c62828; --st-nifas:#882944; --st-istihadhah:#b45309; --st-suci:#266e52;
         --st-ihtiyath:#38618c; --st-fasad:#66707a;
         --radius:16px;
         --serif:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -576,10 +576,13 @@ button.qcheck:active{transform:scale(.92)}
           <button type="button" class="btn app-voicebtn" id="phaseVoiceBtn"><svg viewBox="0 0 24 24"><path d="M12,14c1.66,0 3,-1.34 3,-3V5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v6c0,1.66 1.34,3 3,3zM17.91,11c-0.49,0 -0.9,0.36 -0.98,0.85C16.52,14.2 14.47,16 12,16s-4.52,-1.8 -4.93,-4.15c-0.08,-0.49 -0.49,-0.85 -0.98,-0.85 -0.61,0 -1.09,0.54 -1,1.14 0.49,3 2.89,5.35 5.91,5.78V20c0,0.55 0.45,1 1,1s1,-0.45 1,-1v-2.08c3.02,-0.43 5.42,-2.78 5.91,-5.78 0.09,-0.6 -0.39,-1.14 -1,-1.14z" fill="#134E3F"/></svg>Isi dengan suara</button>
           <span class="hint" id="phaseVoiceState" aria-live="polite"></span>
           <p class="hint" id="phaseVoiceMsg" role="alert"></p>
-          <label class="f" for="phaseVoiceText">Atau ketik ucapan</label>
-          <input type="text" id="phaseVoiceText" placeholder="cth: dari tanggal 1 Oktober sampai tanggal 5 Oktober, darah merah jam 8 pagi sampai jam 2 siang" />
-          <p class="hint">Ketik ucapan seperti saat berbicara — parser yang sama memprosesnya. Berjalan di semua browser, termasuk Safari di iPhone.</p>
-          <button type="button" class="btn" id="phaseVoiceParseBtn">Proses ucapan</button>
+          <details class="voice-type">
+            <summary>Ketik ucapan (bila suara tidak bisa)</summary>
+            <label class="f" for="phaseVoiceText">Atau ketik ucapan</label>
+            <input type="text" id="phaseVoiceText" placeholder="cth: dari tanggal 1 Oktober sampai tanggal 5 Oktober, darah merah jam 8 pagi sampai jam 2 siang" />
+            <p class="hint">Ketik ucapan seperti saat berbicara — parser yang sama memprosesnya. Berjalan di semua browser, termasuk Safari di iPhone.</p>
+            <button type="button" class="btn" id="phaseVoiceParseBtn">Proses ucapan</button>
+          </details>
           <div id="phaseVoiceConfirm"></div>
         </div>
         <div class="card" id="phaseTimelineCard">
@@ -590,7 +593,6 @@ button.qcheck:active{transform:scale(.92)}
         <div class="card">
           <h3 class="calc-cardtitle">Daftar Fase Darah</h3>
           <div id="phases"></div>
-          <p class="hint" style="margin-top:8px">Satu fase = satu rentang darah dengan warna yang sama. Bila darah berhenti lalu keluar lagi, buat fase terpisah — jeda bersih di antaranya terdeteksi otomatis. Warna menentukan kekuatan: Hitam (5) &gt; Merah (4) &gt; Coklat (3) &gt; Kuning (2) &gt; Keruh (1). Darah kuat (qawi) = skor ≥ 4.</p>
           <div class="warnbox hidden" id="smartHint" style="margin-top:12px"></div>
         </div>
         <button type="button" class="btn primary" id="addPhaseBtn">+ Tambah Fase Darah</button>
@@ -2462,6 +2464,37 @@ function dtBoxSyncAll(){
   var list = document.querySelectorAll(".dtbox-input");
   for (var i = 0; i < list.length; i++) dtBoxSync(list[i]);
 }
+function fmtDateOnly(ms){
+  var d = new Date(ms);
+  return pad2(d.getDate()) + " " + MONTHS_ID[d.getMonth()] + " " + d.getFullYear();
+}
+/* Ringkasan kartu fase (seperti aplikasi): titik warna + "Fase N - Warna",
+   rentang tanggal, durasi. Diperbarui tiap input berubah (via updateHints). */
+function syncPhaseSummary(div){
+  var sum = div.querySelector(".phase-summary");
+  if (!sum) return;
+  var s = parseDT(div.querySelector(".p-start").value);
+  var e = parseDT(div.querySelector(".p-end").value);
+  var c = div.querySelector(".p-color").value || "MERAH";
+  var dot = sum.querySelector(".phase-sumdot");
+  if (dot) dot.style.background = COLORS[c].css;
+  var title = sum.querySelector(".phase-sumtitle");
+  var idx = Array.prototype.indexOf.call(document.querySelectorAll(".phase"), div) + 1;
+  if (title) title.textContent = "Fase " + idx + " - " + COLORS[c].label;
+  var sub = sum.querySelector(".phase-sumsub");
+  if (sub){
+    if (s !== null && e !== null && e > s){
+      sub.textContent = fmtDateOnly(s) + " – " + fmtDateOnly(e) + " · " + durText(e - s) + " • " + COLORS[c].label;
+    } else if (s !== null){
+      sub.textContent = fmtDateOnly(s) + " · " + COLORS[c].label;
+    } else {
+      sub.textContent = COLORS[c].label + " · isi tanggal mulai & berhenti";
+    }
+  }
+}
+function syncPhaseSummaries(){
+  document.querySelectorAll(".phase").forEach(function(ph){ syncPhaseSummary(ph); });
+}
 function phaseRow(startVal, endVal, color){
   var div = document.createElement("div");
   div.className = "phase app-phasecard";
@@ -2471,11 +2504,19 @@ function phaseRow(startVal, endVal, color){
       '<span class="dot" style="background:' + COLORS[k].css + '"></span>' + COLORS[k].label + '</button>';
   }).join("");
   div.innerHTML =
+    '<button type="button" class="phase-summary" aria-expanded="false">' +
+      '<span class="phase-sumdot" style="background:' + COLORS[selColor].css + '"></span>' +
+      '<span class="phase-sumtext"><b class="phase-sumtitle">Fase darah 1 - ' + COLORS[selColor].label + '</b>' +
+      '<span class="phase-sumsub"></span></span>' +
+      '<span class="phase-sumchev" aria-hidden="true">›</span>' +
+    '</button>' +
+    '<div class="phase-body hidden">' +
     '<div class="phase-head"><span style="display:flex;align-items:center;gap:12px"><span class="app-phasedrop"><svg viewBox="0 0 24 24"><path d="M12,2.5 C12,2.5 5.5,9.4 5.5,14 A6.5,6.5 0 0,0 18.5,14 C18.5,9.4 12,2.5 12,2.5 Z" fill="#D4AF37"/></svg></span><b>Fase darah</b></span><button type="button" class="btn small danger rm-phase">Hapus</button></div>' +
     '<div class="dtbox-pair">' + dtBoxHtml("Mulai Keluar", "p-start", startVal) + dtBoxHtml("Berhenti", "p-end", endVal) + '</div>' +
     '<label class="f">Warna darah (kekuatan)</label>' +
     '<div class="app-colordots">' + dotsHtml + '</div>' +
-    '<select class="p-color" style="display:none" aria-hidden="true" tabindex="-1">' + COLOR_OPTS + "</select>";
+    '<select class="p-color" style="display:none" aria-hidden="true" tabindex="-1">' + COLOR_OPTS + "</select>" +
+    '</div>';
   div.querySelector(".p-color").value = selColor;
   div.querySelectorAll(".app-colordot").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -2487,10 +2528,18 @@ function phaseRow(startVal, endVal, color){
   div.querySelector(".rm-phase").addEventListener("click", function(){
     if (document.querySelectorAll(".phase").length > 1){ div.remove(); renumberPhases(); }
   });
+  div.querySelector(".phase-summary").addEventListener("click", function(){
+    var body = div.querySelector(".phase-body");
+    var open = body.classList.toggle("hidden");
+    this.setAttribute("aria-expanded", String(!open));
+    div.classList.toggle("open", !open);
+  });
+  syncPhaseSummary(div);
   return div;
 }
 function renumberPhases(){
   document.querySelectorAll(".phase .phase-head b").forEach(function(b, i){ b.textContent = "Fase darah " + (i + 1); });
+  syncPhaseSummaries();
 }
 function addPhase(startVal, endVal, color){
   $("phases").appendChild(phaseRow(startVal, endVal, color));
@@ -2844,6 +2893,8 @@ function updateHints(){
   box.innerHTML = msgs.join("<br/>");
   box.classList.toggle("hidden", !msgs.length);
   if (typeof renderPhaseTimeline === "function") renderPhaseTimeline();
+  /* Segarkan ringkasan kartu fase (judul + tanggal + durasi). */
+  if (typeof syncPhaseSummaries === "function") syncPhaseSummaries();
   /* Segarkan pertanyaan shalat bila jam fase berubah (deteksi otomatis). */
   if (typeof syncAsharCard === "function") syncAsharCard();
 }
@@ -6317,9 +6368,9 @@ function remInit(){
   if (ts) ts.addEventListener("click", function(){ tourSkip(); });
   /* Langkah 8: pengingat ringan (pengaturan + cek saat dibuka). */
   remInit();
-  /* Profil belum pernah di-setup -> buka form edit (non-blokir,
-     padanan dialog setup awal Android) agar pengguna melengkapinya. */
-  if (!profLoad().setupDone) profEditOpen();
+  /* Profil: form edit HANYA dibuka lewat tombol Edit (pensil), tidak
+     otomatis saat halaman dibuka — supaya tampilan Profil ringkas seperti
+     aplikasi (kartu + adat + Riwayat + Data & Cadangan). */
   tourMaybeAutoStart();
 })();
 
@@ -6676,7 +6727,8 @@ function remInit(){
         });
         rows.sort(function(a, b){ return a.start - b.start; });
         var chip = $("phaseCountChip");
-        if (chip) chip.textContent = rows.length + " fase";
+        var totalDays = rows.length ? Math.max(1, Math.ceil((rows[rows.length - 1].end - rows[0].start) / DAY)) : 0;
+        if (chip) chip.textContent = totalDays + " hari (" + rows.length + " Fase)";
         var ban = $("phaseEmptyBanner");
         if (ban) ban.classList.toggle("hidden", rows.length > 0);
         var note = $("phaseTimelineNote");
@@ -6696,7 +6748,8 @@ function remInit(){
           /* Label gelap di segmen terang (Kuning/Keruh): putih di atasnya
              hanya 2,1–2,4:1; ink 6,7–7,8:1. */
           var darkLabel = rows[i].color === "KUNING" || rows[i].color === "KERUH";
-          h += '<div class="seg" style="width:' + w + '%;background:' + COLORS[rows[i].color].css + (darkLabel ? ';color:#1e211f' : '') + '">F' + (i + 1) + '</div>';
+          var segDays = Math.max(1, Math.round((rows[i].end - rows[i].start) / DAY));
+          h += '<div class="seg" style="width:' + w + '%;background:' + COLORS[rows[i].color].css + (darkLabel ? ';color:#1e211f' : '') + '">' + COLORS[rows[i].color].label + ' (' + segDays + 'h)</div>';
         }
         wrap.innerHTML = h;
         if (note){

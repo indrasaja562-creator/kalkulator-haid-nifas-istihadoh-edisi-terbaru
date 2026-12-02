@@ -45,10 +45,12 @@ body.app-theme{
   --bg:#faf7f2; --surface:#ffffff; --card:#fcf9f5; --surface2:#f0ece6;
   --line:#ebe5dc; --outline:#d3ccc3; --track:#e6efea;
   --ink:#1e211f; --muted:#535a55; --muted-2:#5b615c; --muted-3:#535a55;
-  /* Status fiqih */
-  --st-haid:#9e2a2b; --st-haid-bg:#f9ecee; --st-haid-soft:#fadbd8; --st-haid-text:#7a1a14;
+  /* Status fiqih: haid MERAH terang, istihadhah KUNING AMBER — dua rona
+     yang jelas berbeda (dulu merah tua vs coklat, latarnya sama-sama krem
+     pucat sehingga sekilas hampir sama di kalender & rincian hasil). */
+  --st-haid:#c62828; --st-haid-bg:#fce4ec; --st-haid-soft:#f8bbd0; --st-haid-text:#7a1a14;
   --st-nifas:#882944; --st-nifas-bg:#f7ebf0;
-  --st-istihadhah:#8a4d15; --st-istihadhah-bg:#faf0e6;
+  --st-istihadhah:#b45309; --st-istihadhah-bg:#fef3c7;
   --st-suci:#266e52; --st-suci-bg:#e8f4ee; --st-suci-soft:#d9ede3;
   --st-dekat-bg:#fbefd0; --st-dekat-text:#5c4300;
   --danger:#9e2a2b; --danger-bright:#d35400;
@@ -282,7 +284,7 @@ body.app-theme .check input{width:22px;height:22px;accent-color:var(--emerald)}
 .app-colordot.sel .dot{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--st-haid)}
 
 /* Kartu fase + visualisasi kronologi */
-.app-phasecard{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:16px;margin-bottom:12px}
+.app-phasecard{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:14px;margin-bottom:10px}
 .app-phasecard .app-phasetitle{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px}
 .app-phasecard .app-phasedrop{
   width:44px;height:44px;border-radius:50%;background:var(--st-haid-bg);
@@ -290,6 +292,23 @@ body.app-theme .check input{width:22px;height:22px;accent-color:var(--emerald)}
 }
 .app-phasecard .app-phasedrop img,.app-phasecard .app-phasedrop svg{width:24px;height:24px}
 .app-phasecard .app-phasemeta{font-size:14px;color:var(--muted);margin-top:2px}
+/* Ringkasan kartu fase (seperti aplikasi): ketuk untuk membuka formulir. */
+.phase-summary{
+  display:flex;align-items:center;gap:12px;width:100%;padding:0;background:none;border:0;
+  font-family:var(--font);text-align:left;cursor:pointer;color:var(--ink);
+}
+.phase-sumdot{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.08)}
+.phase-sumtext{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.phase-sumtitle{font-size:15px;font-weight:700;line-height:1.3}
+.phase-sumsub{font-size:13px;color:var(--muted);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phase-sumchev{font-size:22px;color:var(--muted);flex:none;line-height:1;transition:transform .15s}
+.app-phasecard.open .phase-sumchev{transform:rotate(90deg)}
+.phase-body{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.phase-body .phase-head{margin-bottom:12px}
+/* Ketik ucapan: tersembunyi di balik toggle supaya kartu suara tetap ringkas. */
+.voice-type{margin-top:12px}
+.voice-type summary{font-size:13px;font-weight:600;color:var(--emerald-deep);cursor:pointer;padding:4px 0}
+.voice-type summary::marker{color:var(--emerald-deep)}
 .app-timelinebar{height:34px;border-radius:var(--r-s);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600}
 .app-timelinebar.haid{background:var(--st-haid)}
 .app-timelinebar.istihadhah{background:var(--st-istihadhah)}
