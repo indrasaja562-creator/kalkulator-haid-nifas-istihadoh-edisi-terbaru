@@ -738,8 +738,7 @@ body.app-theme .calc-screen .card{margin-top:12px}
 .phase-timeline{display:flex;gap:2px;min-height:34px;border-radius:var(--r-s);overflow:hidden;margin:8px 0 4px}
 .phase-timeline .seg{height:34px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700}
 .phase-timeline .seg.gap{background:#e8f4ee;color:#266e52}
-.ashar-q{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:var(--emerald-deep);margin:0 0 8px}
-.ashar-q svg{width:24px;height:24px;flex:none;color:var(--emerald-deep)}
+.ashar-q{font-size:17px;font-weight:700;color:var(--emerald-deep);margin:0 0 8px}
 .ashar-unanswered{font-size:13px;font-weight:600;color:#9e2a2b;margin:0 0 12px}
 
 /* ---------- 21. Audit sisa T3/S1–S3 (1 Des 2026) ---------- */
