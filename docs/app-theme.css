@@ -162,7 +162,7 @@ body.app-theme .seg-toggle button.on{background:var(--emerald);color:#fff}
 .app-chip{
   display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600;
   color:var(--ink); background:var(--surface); border:1px solid var(--line);
-  border-radius:var(--r-m); padding:12px 16px; min-height:44px; cursor:pointer;
+  border-radius:var(--r-m); padding:10px 14px; min-height:40px; cursor:pointer;
   font-family:var(--font); white-space:nowrap;
 }
 .app-chip img,.app-chip svg{width:18px;height:18px}
@@ -492,24 +492,24 @@ body.app-theme #remCycleBody>label{font-size:12px}
 .app-switch:checked::after{left:24px}
 
 /* ---------- 13. Panduan (viewPanduan) ---------- */
-body.app-theme #panduanSearch,body.app-theme input[type="search"]{border-radius:var(--r-l);min-height:56px;padding:14px 16px 14px 44px}
+body.app-theme #panduanSearch,body.app-theme input[type="search"]{border-radius:var(--r-l);min-height:52px;padding:12px 16px 12px 44px}
 .app-guidecard{
-  display:flex; gap:16px; background:var(--surface); border:1px solid var(--line);
-  border-radius:var(--r-l); padding:16px; margin-bottom:12px; align-items:flex-start;
+  display:flex; gap:12px; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--r-l); padding:14px; margin-bottom:10px; align-items:flex-start;
 }
 .app-guidenum{
-  width:56px;height:56px;flex:none;border-radius:var(--r-m);background:var(--gold-light);
-  border:1px solid #ecd9a8;color:var(--emerald-deep);font-size:20px;font-weight:700;
+  width:48px;height:48px;flex:none;border-radius:var(--r-m);background:var(--gold-light);
+  border:1px solid #ecd9a8;color:var(--emerald-deep);font-size:18px;font-weight:700;
   display:flex;align-items:center;justify-content:center;
 }
-.app-guidecard h3{font-size:17px;font-weight:700;margin:0 0 4px;line-height:1.35}
-.app-guidecard p{font-size:14px;color:var(--muted);line-height:1.55;margin:0}
-.app-guidecard .app-guidemeta{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--muted)}
+.app-guidecard h3{font-size:15px;font-weight:700;margin:0 0 2px;line-height:1.3}
+.app-guidecard p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.app-guidecard .app-guidemeta{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--muted)}
 .app-guidecard .app-arrow{
-  margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;background:var(--bg);
+  margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;background:var(--bg);
   display:flex;align-items:center;justify-content:center;color:var(--ink);
 }
-.app-guidecard .app-arrow img,.app-guidecard .app-arrow svg{width:20px;height:20px}
+.app-guidecard .app-arrow img,.app-guidecard .app-arrow svg{width:18px;height:18px}
 
 /* ---------- 14. Profil & Riwayat ---------- */
 .app-pagetitle{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.3px;margin:4px 0}
@@ -678,9 +678,11 @@ body.app-theme .card .app-resulthead h2{font-size:16px;white-space:nowrap}
 body.app-theme input.app-switch{width:52px;height:32px;min-height:32px;padding:0}
 /* Baris chip (qadha/panduan/riwayat): gulir horizontal seperti Android */
 body.app-theme .app-chiprow{flex-wrap:nowrap}
-/* Meta kartu panduan: sumber dipotong elipsis, bukan membungkus kolom */
-.app-guidecard .app-guidemeta{flex-wrap:wrap}
-.app-guidecard .app-guidemeta span:last-child{flex:1 1 100%;min-width:0;white-space:normal}
+/* Meta kartu panduan: pil + sumber tetap satu baris seperti aplikasi;
+   sumber dipotong elipsis bila tidak muat, bukan turun ke baris baru. */
+.app-guidecard .app-guidemeta{flex-wrap:nowrap;min-width:0}
+.app-guidecard .app-guidemeta .app-chip{padding:6px 10px;min-height:0;font-size:12px;flex:none}
+.app-guidecard .app-guidemeta span:last-child{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- 20. Layar bertahap Kalkulator (1 Des 2026) ---------- */
 .calc-screen{margin-top:0}
