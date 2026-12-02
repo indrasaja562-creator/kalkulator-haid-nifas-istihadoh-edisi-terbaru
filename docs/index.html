@@ -616,12 +616,11 @@ button.qcheck:active{transform:scale(.92)}
             <button type="button" class="btn" id="draftCancelBtn" style="flex:1">Batal</button>
           </div>
         </div>
-        <div class="card" id="asharCard">
-          <h3 class="calc-cardtitle">Shalat di Awal &amp; Akhir Darah</h3>
-          <p class="hint" id="prayerStartNote" style="margin:0 0 4px">Waktu shalat saat darah mulai keluar terdeteksi otomatis dari jam fase pertama.</p>
+        <div class="card hidden" id="asharCard">
           <input type="hidden" id="prayerStart" value="" />
-          <div id="asharQuestion" class="hidden">
-            <p class="ashar-q" id="asharQTitle">Sudah shalat Ashar belum?</p>
+          <input type="hidden" id="prayerStop" value="" />
+          <div id="asharQuestion">
+            <p class="ashar-q" id="asharQTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Sudah shalat Ashar belum?</span></p>
             <p class="hint" id="asharQDesc">Darah mulai keluar pada waktu Ashar. Jika belum sempat shalat saat waktu sudah masuk, shalat ini wajib diqadha setelah suci.</p>
             <p class="ashar-unanswered" id="asharUnanswered">Belum dijawab — pilih Sudah/Belum di bawah.</p>
             <div class="opt-row">
@@ -629,9 +628,6 @@ button.qcheck:active{transform:scale(.92)}
               <button type="button" class="opt-chip" id="asharNoBtn">Belum</button>
             </div>
           </div>
-          <p class="hint" id="prayerStopNote" style="margin:12px 0 0">Waktu shalat saat darah berhenti terdeteksi otomatis dari jam fase terakhir.</p>
-          <input type="hidden" id="prayerStop" value="" />
-          <p class="hint">Dipakai untuk menentukan shalat yang wajib diqadha, termasuk kaidah jamak takhir Syafi'i (suci di waktu Ashar → Dzuhur diqadha; suci di waktu Isya → Maghrib diqadha).</p>
           <input type="checkbox" id="hadPrayed" class="hidden" aria-hidden="true" />
         </div>
         <div class="err" id="formError" role="alert"></div>
@@ -6942,14 +6938,21 @@ function remInit(){
       window.syncAsharCard = function(){
         detectPrayerTimes();
         var ps = $("prayerStart");
+        var card = $("asharCard");
         var q = $("asharQuestion");
-        if (!ps || !q) return;
+        if (!ps || !card || !q) return;
         var v = ps.value || "";
+        /* Kartu hanya tampil bila ada pertanyaan (darah mulai di waktu
+           shalat); bila darah mulai di luar waktu shalat, kartu disembunyikan
+           seluruhnya seperti aplikasi (tidak ada yang ditanyakan). */
+        card.classList.toggle("hidden", !v);
         q.classList.toggle("hidden", !v);
         if (!v) return;
         var lbl = PRAYER_LABEL[v] || v;
         var t = $("asharQTitle");
-        if (t) t.textContent = "Sudah shalat " + lbl + " belum?";
+        var tSpan = t ? t.querySelector("span") : null;
+        if (tSpan) tSpan.textContent = "Sudah shalat " + lbl + " belum?";
+        else if (t) t.textContent = "Sudah shalat " + lbl + " belum?";
         var d = $("asharQDesc");
         if (d) d.textContent = "Darah mulai keluar pada waktu " + lbl + ". Jika belum sempat shalat saat waktu sudah masuk, shalat ini wajib diqadha setelah suci.";
         var un = $("asharUnanswered");
