@@ -1477,6 +1477,23 @@ function calculateHaid(inp, ctx){
      mumayyizah" di bab ini = mumayyizah yang kehilangan satu syarat
      tamyiz, karena masa naqa' dihukumi darah lemah dan kurang dari
      15 hari (minimal suci), jadi tamyiznya cacat.
+     KOREKSI 3 Des 2026 (verifikasi langsung Tuhfatun Niswah Edisi
+     Revisi cet. 10-11 / PDF 13-14): generalisasi 2 Des ("total
+     rentang awal darah pertama s.d. akhir darah kedua > 15 hari =
+     takmilah") SALAH. Kitab membagi dua skenario: "Pertama", darah
+     kedua keluar SEBELUM 15 hari terhitung dari darah pertama —
+     bila terus keluar melewati 15 hari, hukumnya istihadhah
+     (mustahadhah), contoh kitab (6 darah, 7 suci, 4 darah);
+     "Kedua", darah kedua keluar SETELAH 15 hari terhitung dari
+     darah pertama — barulah sucinya disempurnakan (takmilah),
+     contoh (3, 12, 10) dan (9, 6, 36). Jadi patokan takmilah
+     adalah darah pertama + jeda suci >= 15 hari (darah kedua
+     mulai setelah 15 hari terhitung dari darah pertama), BUKAN
+     total rentang. 2 syarat kitab: (1) darah pertama tidak
+     putus-putus, (2) darah pertama 24 jam-15 hari. Pola
+     (10, 8, 12) tetap takmilah (10 + 8 = 18 >= 15); pola
+     (6, 7, 4) dan (13, 1, 26,58) = mustahadhah (13 < 15
+     dan 14 < 15).
      BATAS RUANG LINGKUP (jaga audit Tuhfatun Niswah cet. 43):
      Takmilah hanya bila darah pertama SUDAH memenuhi adat (atau
      tidak ada adat). Bila darah pertama LEBIH PENDEK dari adat,
@@ -1489,7 +1506,11 @@ function calculateHaid(inp, ctx){
   });
   var firstBloodUniform = Object.keys(firstBloodScores).length <= 1;
   var firstBloodMeetsAdat = !inp.hasAdat || inp.adatMemory === "BELUM" || !(inp.adatDays > 0) || firstBloodSpanMs >= inp.adatDays * DAY;
-  if (split.separated && split.gapDays >= 0.05 && split.gapDays <= 14.99 && totalMs > D15 && firstBloodContinuous && firstBloodUniform && firstBloodMeetsAdat && firstBloodSpanMs <= D15){
+  /* Syarat koreksi 3 Des: darah pertama + jeda >= 15 hari (darah kedua
+     mulai setelah 15 hari terhitung dari darah pertama). Tanpa syarat
+     ini, pola (6,7,4) dan (13,1,26,58) lolos sebagai takmilah padahal
+     kitab menghukuminya mustahadhah. */
+  if (split.separated && split.gapDays >= 0.05 && split.gapDays <= 14.99 && totalMs > D15 && firstBloodContinuous && firstBloodUniform && firstBloodMeetsAdat && firstBloodSpanMs <= D15 && (firstBloodSpanMs + split.gapDays * DAY) >= D15){
     var gapTxt = (Math.round(split.gapDays * 10) / 10).toString().replace(".", ",");
     var refTakmilah = [
       ref("Tuhfatun Niswah", "Bab Menyempurnakan Masa Suci (Takmilatan lit-Tuhri), cet. 11 / PDF 14", "Contoh: 10 hari darah, 8 hari suci, 12 hari darah: 10 darah = haid, 8 suci = naqa', 7 hari awal darah kedua = penyempurna suci (istihadhah), 5 hari sisa darah kedua = haid baru."),
@@ -1529,7 +1550,7 @@ function calculateHaid(inp, ctx){
     var takEnd = split.cycle2Start + Math.min(yMs, maxEnd - split.cycle2Start);
     var yTxt = (Math.round(yDays * 10) / 10).toString().replace(".", ",");
     r.category = "Istihadhah Takmilatan lit-Tuhri";
-    r.detection = "Terdeteksi adanya jeda suci " + gapTxt + " hari di sela dua darah dalam siklus melampaui 15 hari. Karena jeda suci kurang dari 15 hari, " + yTxt + " hari pertama darah kedua dihukumi Takmilatan lit-Tuhri (Istihadhah) untuk menggenapkan masa suci menjadi 15 hari. Takmilah berlaku juga untuk mu'tadah yang bisa membedakan warna darah (Tuhfat al-Muhtaj 1/399-400, Bughyah al-Mustarsyidin hlm. 61), karena masa naqa' yang kurang dari 15 hari membuat tamyiznya cacat (Hasyiyah asy-Syarwani).";
+    r.detection = "Terdeteksi adanya jeda suci " + gapTxt + " hari di sela dua darah dalam siklus melampaui 15 hari. Darah kedua mulai setelah 15 hari terhitung dari darah pertama (darah pertama + jeda suci ≥ 15 hari). Karena jeda suci kurang dari 15 hari, " + yTxt + " hari pertama darah kedua dihukumi Takmilatan lit-Tuhri (Istihadhah) untuk menggenapkan masa suci menjadi 15 hari. Takmilah berlaku juga untuk mu'tadah yang bisa membedakan warna darah (Tuhfat al-Muhtaj 1/399-400, Bughyah al-Mustarsyidin hlm. 61), karena masa naqa' yang kurang dari 15 hari membuat tamyiznya cacat (Hasyiyah asy-Syarwani).";
     r.segments = [
       S("Masa Haid Pertama", minStart, split.cycle1End, "HAID", "Darah pertama dihukumi haid sah."),
       S("Masa Suci Pemisah (Naqa')", split.cycle1End, split.cycle2Start, "SUCI", "Jeda suci " + gapTxt + " hari (kurang dari 15 hari)."),
